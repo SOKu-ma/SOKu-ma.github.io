@@ -150,23 +150,27 @@
       var SCHEME = 'soccerlineupboard';
       var PACKAGE = 'com.sokuma.soccerlineupboard';
       var PLAY = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+      // Google ドライブのファイルの ID：英数字と - _
+      var FILE_ID = /^[A-Za-z0-9_-]{25,}$/;
       var GUIDE = {
         ja: 'https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html#member',
         // 英語のガイドはまだないので、リンクを出さない
         en: null
       };
 
-      // # の後ろ：f=<ファイルの ID>&t=<チーム名>
+      // # の後ろ：f=<閲覧用のファイルの ID>&e=<編集用のファイルの ID>&t=<チーム名>
+      // e は無いことがある（前の版のリンク・閲覧だけの共有）。形が合わなければ渡さない
       function readInvite() {
         var hash = location.hash.replace(/^#/, '');
-        var out = { f: null, t: null };
+        var out = { f: null, e: null, t: null };
         hash.split('&').forEach(function (part) {
           var i = part.indexOf('=');
           if (i < 0) return;
           var key = part.slice(0, i);
           var value;
           try { value = decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { return; }
-          if (key === 'f' && /^[A-Za-z0-9_-]{25,}$/.test(value)) out.f = value;
+          if (key === 'f' && FILE_ID.test(value)) out.f = value;
+          if (key === 'e' && FILE_ID.test(value)) out.e = value;
           if (key === 't') {
             var name = value.replace(/\s+/g, ' ').trim();
             if (name) out.t = Array.from(name).slice(0, 40).join('');
@@ -191,6 +195,7 @@
 
       function appQuery() {
         var q = 'f=' + encodeURIComponent(invite.f);
+        if (invite.e) q += '&e=' + encodeURIComponent(invite.e);
         if (invite.t) q += '&t=' + encodeURIComponent(invite.t);
         return q;
       }
