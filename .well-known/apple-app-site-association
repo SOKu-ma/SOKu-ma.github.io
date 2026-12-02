@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["56D5SSHUHW.com.sokuma.soccerlineupboard"],
+        "components": [
+          { "/": "/soccer-lineup-board/join", "comment": "Soccer Lineup Board: team invite" },
+          { "/": "/soccer-lineup-board/join/*", "comment": "Soccer Lineup Board: team invite" }
+        ]
+      }
+    ]
+  }
+}

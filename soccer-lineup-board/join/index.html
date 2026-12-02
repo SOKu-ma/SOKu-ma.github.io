@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Team invite - Soccer Lineup Board</title>
+  <meta name="description" content="Join a team on Soccer Lineup Board.">
+  <!-- 招待のリンクの # の後ろ（ファイルの ID・チーム名）は、検索・解析に載せない -->
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <style>
+    /* アプリの明るいテーマに合わせる：薄い灰色の地、白い面、黒のボタン、チームプランの金 */
+    :root {
+      color-scheme: light;
+      --bg: #f2f2f7;
+      --paper: #ffffff;
+      --fg: #111111;
+      --muted: #6e6e73;
+      --line: #e5e5ea;
+      --gold: #d8a928;
+      --gold-soft: #fbf3dc;
+      --error-soft: #fdecea;
+      --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body);
+      line-height: 1.6; font-size: 15px; -webkit-font-smoothing: antialiased;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-block: 28px 40px;
+    }
+    main { max-width: 440px; margin: 0 auto; display: grid; gap: 16px; }
+    .card { background: var(--paper); border-radius: 20px; padding: 24px 20px; display: grid; gap: 14px; }
+    .hero { text-align: center; justify-items: center; }
+    .app { font-size: 13px; color: var(--muted); margin: 0; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--gold-soft); color: #6b4f0c; }
+    h1 { font-size: 22px; line-height: 1.4; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+    .lead { margin: 0; color: var(--muted); font-size: 14px; }
+    .btn {
+      display: block; width: 100%; text-align: center; text-decoration: none; border: 0; cursor: pointer;
+      border-radius: 999px; padding: 14px 16px; font-size: 16px; font-weight: 700; font-family: inherit;
+    }
+    .btn.fill { background: var(--fg); color: var(--paper); }
+    .btn.tonal { background: var(--bg); color: var(--fg); }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .stores .btn { font-size: 14px; padding: 11px 8px; }
+    .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+    h2 { font-size: 16px; margin: 0; }
+    ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: s; }
+    ol li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; }
+    ol li::before {
+      content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: var(--paper);
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    }
+    ol small { display: block; color: var(--muted); font-size: 12.5px; }
+    .error { background: var(--error-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+    .langs { text-align: center; font-size: 13px; color: var(--muted); }
+    .langs a { color: var(--muted); }
+    .copied { font-size: 12.5px; color: var(--muted); text-align: center; min-height: 1em; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="card hero">
+      <p class="app">Soccer Lineup Board</p>
+      <span class="tag" data-t="tag">Team invite</span>
+      <h1 id="title" data-t="titleNoName">You’re invited to a team</h1>
+      <p class="lead" data-t="lead">Open the invite in the app to join.</p>
+      <p class="error" id="invalid" hidden data-t="invalid">This invite link looks incomplete. Ask the person who invited you to send it again.</p>
+      <a class="btn fill" id="open" href="#" data-t="open">Open in the app</a>
+      <p class="note" data-t="openNote">If nothing happens, install the app first.</p>
+      <div class="stores">
+        <a class="btn tonal" id="ios" href="https://apps.apple.com/app/id6768674146" rel="noopener">App Store</a>
+        <a class="btn tonal" id="android" href="https://play.google.com/store/apps/details?id=com.sokuma.soccerlineupboard" rel="noopener">Google Play</a>
+      </div>
+      <p class="note" data-t="free">Joining is free.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-t="stepsTitle">How to join</h2>
+      <ol>
+        <li><div><span data-t="step1">Install the app</span><small data-t="step1Note">Skip this if you already have it.</small></div></li>
+        <li><div><span data-t="step2">Tap “Open in the app” above</span><small data-t="step2Note">The app shows the invite.</small></div></li>
+        <li><div><span data-t="step3">Tap “Request access” on the Google screen</span><small data-t="step3Note">Use the Google account you use in the app.</small></div></li>
+        <li><div><span data-t="step4">Join when the owner approves</span><small data-t="step4Note">Tap “Join” on the app’s Home screen.</small></div></li>
+      </ol>
+      <button class="btn tonal" id="copy" type="button" data-t="copy">Copy the invite link</button>
+      <p class="copied" id="copied" aria-live="polite"></p>
+      <p class="note" data-t="copyNote">If the app doesn’t open, paste this link in the app: team → “Join with an invite” → “Paste a link”.</p>
+      <a class="note" id="guide" href="#" hidden data-t="guide">Read the full guide</a>
+    </section>
+
+    <p class="langs"><a href="#" data-lang="ja">日本語</a> ・ <a href="#" data-lang="en">English</a></p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var TEXT = {
+        en: {
+          title: 'You’re invited to “{team}”',
+          titleNoName: 'You’re invited to a team',
+          tag: 'Team invite',
+          lead: 'Open the invite in the app to join.',
+          invalid: 'This invite link looks incomplete. Ask the person who invited you to send it again.',
+          open: 'Open in the app',
+          openNote: 'If nothing happens, install the app first.',
+          free: 'Joining is free.',
+          stepsTitle: 'How to join',
+          step1: 'Install the app', step1Note: 'Skip this if you already have it.',
+          step2: 'Tap “Open in the app” above', step2Note: 'The app shows the invite.',
+          step3: 'Tap “Request access” on the Google screen', step3Note: 'Use the Google account you use in the app.',
+          step4: 'Join when the owner approves', step4Note: 'Tap “Join” on the app’s Home screen.',
+          copy: 'Copy the invite link',
+          copied: 'Copied',
+          copyFailed: 'Couldn’t copy. Copy the address in the address bar instead.',
+          copyNote: 'If the app doesn’t open, paste this link in the app: team → “Join with an invite” → “Paste a link”.',
+          guide: 'Read the full guide',
+          pageTitle: 'Team invite - Soccer Lineup Board',
+          app: 'Soccer Lineup Board'
+        },
+        ja: {
+          title: '「{team}」に招待されました',
+          titleNoName: 'チームに招待されました',
+          tag: 'チームへの招待',
+          lead: 'アプリで招待を開いて、参加します。',
+          invalid: '招待のリンクが途中で切れているようです。招待した人に、もう一度送ってもらってください。',
+          open: 'アプリで開く',
+          openNote: '開かないときは、先にアプリを入れてください。',
+          free: '参加は無料です。',
+          stepsTitle: '参加の手順',
+          step1: 'アプリを入れる', step1Note: '入っていれば飛ばします。',
+          step2: '上の［アプリで開く］を押す', step2Note: 'アプリに招待が出ます。',
+          step3: 'Google の画面で［アクセス権限をリクエスト］', step3Note: 'アプリで使う Google アカウントで依頼します。',
+          step4: 'オーナーが承認したら参加', step4Note: 'アプリのホームの［参加する］を押します。',
+          copy: '招待のリンクをコピー',
+          copied: 'コピーしました',
+          copyFailed: 'コピーできませんでした。アドレスバーのリンクをコピーしてください。',
+          copyNote: 'アプリが開かないときは、アプリのチーム →［招待で参加］→［リンクを貼る］に、このリンクを貼ってください。',
+          guide: 'くわしい使い方を見る',
+          pageTitle: 'チームへの招待 - サッカーフォーメーションボード',
+          app: 'サッカーフォーメーションボード'
+        }
+      };
+      var SCHEME = 'soccerlineupboard';
+      var PACKAGE = 'com.sokuma.soccerlineupboard';
+      var PLAY = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+      var GUIDE = {
+        ja: 'https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html#member',
+        // 英語のガイドはまだないので、リンクを出さない
+        en: null
+      };
+
+      // # の後ろ：f=<ファイルの ID>&t=<チーム名>
+      function readInvite() {
+        var hash = location.hash.replace(/^#/, '');
+        var out = { f: null, t: null };
+        hash.split('&').forEach(function (part) {
+          var i = part.indexOf('=');
+          if (i < 0) return;
+          var key = part.slice(0, i);
+          var value;
+          try { value = decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { return; }
+          if (key === 'f' && /^[A-Za-z0-9_-]{25,}$/.test(value)) out.f = value;
+          if (key === 't') {
+            var name = value.replace(/\s+/g, ' ').trim();
+            if (name) out.t = Array.from(name).slice(0, 40).join('');
+          }
+        });
+        return out;
+      }
+
+      function pickLang() {
+        var saved = null;
+        try { saved = localStorage.getItem('joinLang'); } catch (e) { }
+        if (saved === 'ja' || saved === 'en') return saved;
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i]).toLowerCase().split('-')[0];
+          if (TEXT[code]) return code;
+        }
+        return 'en';
+      }
+
+      var invite = readInvite();
+
+      function appQuery() {
+        var q = 'f=' + encodeURIComponent(invite.f);
+        if (invite.t) q += '&t=' + encodeURIComponent(invite.t);
+        return q;
+      }
+
+      function render(lang) {
+        var tx = TEXT[lang];
+        document.documentElement.lang = lang;
+        document.title = tx.pageTitle;
+        document.querySelectorAll('[data-t]').forEach(function (el) {
+          var key = el.getAttribute('data-t');
+          if (tx[key] != null) el.textContent = tx[key];
+        });
+        document.querySelector('.app').textContent = tx.app;
+        var title = document.getElementById('title');
+        title.textContent = (invite.f && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
+        var guide = document.getElementById('guide');
+        guide.hidden = !GUIDE[lang];
+        if (GUIDE[lang]) guide.href = GUIDE[lang];
+      }
+
+      var open = document.getElementById('open');
+      if (!invite.f) {
+        document.getElementById('invalid').hidden = false;
+        open.hidden = true;
+        document.querySelector('[data-t="openNote"]').hidden = true;
+        document.getElementById('copy').hidden = true;
+        document.querySelector('[data-t="copyNote"]').hidden = true;
+      } else {
+        var ua = navigator.userAgent || '';
+        if (/Android/i.test(ua)) {
+          // Android：アプリがあれば開き、なければ Play へ
+          open.href = 'intent://join?' + appQuery() + '#Intent;scheme=' + SCHEME + ';package=' + PACKAGE +
+            ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+        } else {
+          // iOS ほか：同じドメインの中では Universal Links が効かないので、カスタムスキームで開く
+          open.href = SCHEME + '://join?' + appQuery();
+        }
+      }
+
+      var lang = pickLang();
+      render(lang);
+
+      document.querySelectorAll('[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          lang = a.getAttribute('data-lang');
+          try { localStorage.setItem('joinLang', lang); } catch (err) { }
+          render(lang);
+        });
+      });
+
+      document.getElementById('copy').addEventListener('click', function () {
+        var msg = document.getElementById('copied');
+        var url = location.href;
+        var done = function () { msg.textContent = TEXT[lang].copied; };
+        var fail = function () { msg.textContent = TEXT[lang].copyFailed; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, fail);
+        } else {
+          fail();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
