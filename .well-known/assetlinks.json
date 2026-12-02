@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sokuma.soccerlineupboard",
+      "sha256_cert_fingerprints": [
+        "06:D5:8C:42:67:08:66:39:5C:2F:C6:C9:8A:77:B8:E1:D9:99:D3:73:15:6A:FD:7B:20:ED:A3:21:BB:D3:81:71",
+        "8D:75:62:47:6F:EB:DA:1D:7E:CA:D0:82:55:A7:EC:F7:11:42:6A:1F:E1:BD:80:FE:60:54:FA:DD:0A:3F:D3:FF"
+      ]
+    }
+  }
+]

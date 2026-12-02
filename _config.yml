@@ -1,0 +1,4 @@
+# GitHub Pages（Jekyll）は、ドットで始まるフォルダを既定で公開しない。
+# アプリのリンク（Universal Links・App Links）の確認ファイルを置く .well-known だけを公開に含める。
+include:
+  - .well-known
