@@ -116,6 +116,8 @@
           step2: 'Tap “Open in the app” above', step2Note: 'The app shows the invite.',
           step3: 'Tap “Request access” on the Google screen', step3Note: 'Use the Google account you use in the app.',
           step4: 'Once the owner confirms, join from the banner on Home', step4Note: 'You’ll get a notice when the owner confirms.',
+          step3Relay: 'Enter your name and tap “Ask to join”', step3RelayNote: 'No Google account needed.',
+          step4Relay: 'Once the owner confirms, you join automatically', step4RelayNote: 'You’ll get a notice when the owner confirms.',
           copy: 'Copy the invite link',
           copied: 'Copied',
           copyFailed: 'Couldn’t copy. Copy the address in the address bar instead.',
@@ -138,6 +140,8 @@
           step2: '上の［アプリで開く］を押す', step2Note: 'アプリに招待が出ます。',
           step3: 'Google の画面で［アクセス権限をリクエスト］', step3Note: 'アプリで使う Google アカウントで押します。',
           step4: '確認されたら、ホームの帯から入る', step4Note: 'オーナーが確認すると、連絡が届きます。',
+          step3Relay: '名前を入れて［参加をお願いする］', step3RelayNote: 'Google のアカウントは要りません。',
+          step4Relay: 'オーナーが確認すると、自動で参加', step4RelayNote: '確認されたら、通知が届きます。',
           copy: '招待のリンクをコピー',
           copied: 'コピーしました',
           copyFailed: 'コピーできませんでした。アドレスバーのリンクをコピーしてください。',
@@ -152,23 +156,28 @@
       var PLAY = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
       // Google ドライブのファイルの ID：英数字と - _
       var FILE_ID = /^[A-Za-z0-9_-]{25,}$/;
+      // 中継の招待のコード：128ビットの乱数を base64url にした22文字
+      var INVITE_CODE = /^[A-Za-z0-9_-]{22}$/;
       var GUIDE = {
         ja: 'https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html#member',
         // 英語のガイドはまだないので、リンクを出さない
         en: null
       };
 
-      // # の後ろ：f=<閲覧用のファイルの ID>&e=<編集用のファイルの ID>&t=<チーム名>
-      // e は無いことがある（前の版のリンク・閲覧だけの共有）。形が合わなければ渡さない
+      // # の後ろ（サーバーへは送られない）：
+      // - 中継の招待：c=<招待のコード>
+      // - 前の形：f=<閲覧用のファイルの ID>&e=<編集用のファイルの ID>&t=<チーム名>
+      //   e は無いことがある（前の版のリンク・閲覧だけの共有）。形が合わなければ渡さない
       function readInvite() {
         var hash = location.hash.replace(/^#/, '');
-        var out = { f: null, e: null, t: null };
+        var out = { c: null, f: null, e: null, t: null };
         hash.split('&').forEach(function (part) {
           var i = part.indexOf('=');
           if (i < 0) return;
           var key = part.slice(0, i);
           var value;
           try { value = decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { return; }
+          if (key === 'c' && INVITE_CODE.test(value)) out.c = value;
           if (key === 'f' && FILE_ID.test(value)) out.f = value;
           if (key === 'e' && FILE_ID.test(value)) out.e = value;
           if (key === 't') {
@@ -192,8 +201,14 @@
       }
 
       var invite = readInvite();
+      // 中継の招待のコードがあれば、そちらを使う（前の形の値は渡さない）
+      var relay = !!invite.c;
+      var valid = relay || !!invite.f;
 
+      // アプリへ渡すクエリ。形はアプリの team_invite_link.dart に合わせる
+      // （中継：soccerlineupboard://join?c=<コード>、前の形：?f=&e=&t=）
       function appQuery() {
+        if (relay) return 'c=' + encodeURIComponent(invite.c);
         var q = 'f=' + encodeURIComponent(invite.f);
         if (invite.e) q += '&e=' + encodeURIComponent(invite.e);
         if (invite.t) q += '&t=' + encodeURIComponent(invite.t);
@@ -210,14 +225,22 @@
         });
         document.querySelector('.app').textContent = tx.app;
         var title = document.getElementById('title');
-        title.textContent = (invite.f && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
+        title.textContent = (!relay && invite.f && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
         var guide = document.getElementById('guide');
         guide.hidden = !GUIDE[lang];
         if (GUIDE[lang]) guide.href = GUIDE[lang];
       }
 
+      if (relay) {
+        // 中継の招待では、参加する人は Google を使わない
+        ['step3', 'step3Note', 'step4', 'step4Note'].forEach(function (key) {
+          var el = document.querySelector('[data-t="' + key + '"]');
+          if (el) el.setAttribute('data-t', key.replace(/^(step\d)/, '$1Relay'));
+        });
+      }
+
       var open = document.getElementById('open');
-      if (!invite.f) {
+      if (!valid) {
         document.getElementById('invalid').hidden = false;
         open.hidden = true;
         document.querySelector('[data-t="openNote"]').hidden = true;
