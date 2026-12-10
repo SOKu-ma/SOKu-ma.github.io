@@ -165,7 +165,7 @@
       };
 
       // # の後ろ（サーバーへは送られない）：
-      // - 中継の招待：c=<招待のコード>
+      // - 中継の招待：c=<招待のコード>&t=<チーム名>（t は無いことがある）
       // - 前の形：f=<閲覧用のファイルの ID>&e=<編集用のファイルの ID>&t=<チーム名>
       //   e は無いことがある（前の版のリンク・閲覧だけの共有）。形が合わなければ渡さない
       function readInvite() {
@@ -206,9 +206,9 @@
       var valid = relay || !!invite.f;
 
       // アプリへ渡すクエリ。形はアプリの team_invite_link.dart に合わせる
-      // （中継：soccerlineupboard://join?c=<コード>、前の形：?f=&e=&t=）
+      // （中継：soccerlineupboard://join?c=<コード>&t=<チーム名>、前の形：?f=&e=&t=）
       function appQuery() {
-        if (relay) return 'c=' + encodeURIComponent(invite.c);
+        if (relay) return 'c=' + encodeURIComponent(invite.c) + (invite.t ? '&t=' + encodeURIComponent(invite.t) : '');
         var q = 'f=' + encodeURIComponent(invite.f);
         if (invite.e) q += '&e=' + encodeURIComponent(invite.e);
         if (invite.t) q += '&t=' + encodeURIComponent(invite.t);
@@ -225,14 +225,15 @@
         });
         document.querySelector('.app').textContent = tx.app;
         var title = document.getElementById('title');
-        title.textContent = (!relay && invite.f && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
+        title.textContent = (valid && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
         var guide = document.getElementById('guide');
         guide.hidden = !GUIDE[lang];
         if (GUIDE[lang]) guide.href = GUIDE[lang];
       }
 
-      if (relay) {
-        // 中継の招待では、参加する人は Google を使わない
+      if (relay || !invite.f) {
+        // 中継の招待では、参加する人は Google を使わない。
+        // リンクが壊れているときも、今の形（中継）の手順を見せる。前の形（f）のときだけ、前の手順のまま
         ['step3', 'step3Note', 'step4', 'step4Note'].forEach(function (key) {
           var el = document.querySelector('[data-t="' + key + '"]');
           if (el) el.setAttribute('data-t', key.replace(/^(step\d)/, '$1Relay'));
