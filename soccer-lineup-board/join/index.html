@@ -45,8 +45,11 @@
     .btn.fill { background: var(--fg); color: var(--paper); }
     .btn.tonal { background: var(--bg); color: var(--fg); }
     .btn:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-    .stores .btn { font-size: 14px; padding: 11px 8px; }
+    .stores { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .stores a { display: inline-flex; border-radius: 8px; }
+    .stores img { display: block; width: auto; }
+    #ios img { height: 40px; }
+    #android img { height: 54px; }
     .note { font-size: 12.5px; color: var(--muted); margin: 0; }
     h2 { font-size: 16px; margin: 0; }
     ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: s; }
@@ -75,8 +78,9 @@
       <a class="btn fill" id="open" href="#" data-t="open">Open in the app</a>
       <p class="note" data-t="openNote">If nothing happens, install the app first.</p>
       <div class="stores">
-        <a class="btn tonal" id="ios" href="https://apps.apple.com/app/id6768674146" rel="noopener">App Store</a>
-        <a class="btn tonal" id="android" href="https://play.google.com/store/apps/details?id=com.sokuma.soccerlineupboard" rel="noopener">Google Play</a>
+        <!-- Apple / Google の公式バッジ（apps/assets/badges の言語別のもの） -->
+        <a id="ios" href="https://apps.apple.com/app/id6768674146" rel="noopener"><img id="iosBadge" src="/apps/assets/badges/app-store/en.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a id="android" href="https://play.google.com/store/apps/details?id=com.sokuma.soccerlineupboard" rel="noopener"><img id="androidBadge" src="/apps/assets/badges/google-play/en.png" width="140" height="54" alt="Get it on Google Play"></a>
       </div>
       <p class="note" data-t="free">Joining is free.</p>
     </section>
@@ -120,6 +124,8 @@
           step3Relay: 'Enter your name and tap “Request to join”', step3RelayNote: 'No Google account needed.',
           step4Relay: 'Once the owner confirms, you join automatically', step4RelayNote: 'You’ll get a notice when the owner confirms.',
           updateNote: 'If the invite doesn’t appear, update the app to the latest version.',
+          iosBadge: 'Download on the App Store',
+          androidBadge: 'Get it on Google Play',
           copy: 'Copy the invite link',
           copied: 'Copied',
           copyFailed: 'Couldn’t copy. Copy the address in the address bar instead.',
@@ -145,6 +151,8 @@
           step3Relay: '名前を入れて［参加を申請する］', step3RelayNote: 'Google のアカウントは要りません。',
           step4Relay: 'オーナーが確認すると、自動で参加', step4RelayNote: '確認されたら、通知が届きます。',
           updateNote: '招待が出ないときは、アプリを最新に更新してください。',
+          iosBadge: 'App Store からダウンロード',
+          androidBadge: 'Google Play で手に入れよう',
           copy: '招待のリンクをコピー',
           copied: 'コピーしました',
           copyFailed: 'コピーできませんでした。アドレスバーのリンクをコピーしてください。',
@@ -229,6 +237,11 @@
         document.querySelector('.app').textContent = tx.app;
         var title = document.getElementById('title');
         title.textContent = (valid && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
+        // ストアのバッジは、ページの言語に合わせる。
+        document.getElementById('iosBadge').src = '/apps/assets/badges/app-store/' + lang + '.svg';
+        document.getElementById('iosBadge').alt = tx.iosBadge;
+        document.getElementById('androidBadge').src = '/apps/assets/badges/google-play/' + lang + '.png';
+        document.getElementById('androidBadge').alt = tx.androidBadge;
         var guide = document.getElementById('guide');
         guide.hidden = !GUIDE[lang];
         if (GUIDE[lang]) guide.href = GUIDE[lang];
