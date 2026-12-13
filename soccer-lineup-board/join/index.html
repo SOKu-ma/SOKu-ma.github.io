@@ -58,7 +58,10 @@
     ol small { display: block; color: var(--muted); font-size: 12.5px; }
     .error { background: var(--error-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
     .langs { text-align: center; font-size: 13px; color: var(--muted); }
-    .langs a { color: var(--muted); }
+    .langs select {
+      font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line);
+      border-radius: 999px; padding: 4px 10px;
+    }
     .copied { font-size: 12.5px; color: var(--muted); text-align: center; min-height: 1em; margin: 0; }
     [hidden] { display: none !important; }
   </style>
@@ -96,7 +99,28 @@
       <a class="note" id="guide" href="#" hidden data-t="guide">Read the full guide</a>
     </section>
 
-    <p class="langs"><a href="#" data-lang="ja">日本語</a> ・ <a href="#" data-lang="en">English</a></p>
+    <p class="langs">
+      <label for="lang">🌐</label>
+      <select id="lang" aria-label="Language">
+        <option value="ja">日本語</option>
+        <option value="en">English (US)</option>
+        <option value="en-GB">English (UK)</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="nl">Nederlands</option>
+        <option value="pt">Português (Portugal)</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="tr">Türkçe</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ar">العربية</option>
+        <option value="bn">বাংলা</option>
+        <option value="ko">한국어</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant">繁體中文</option>
+      </select>
+    </p>
   </main>
 
   <script>
@@ -152,8 +176,449 @@
           guide: 'くわしい使い方を見る',
           pageTitle: 'チームへの招待 - サッカーフォーメーションボード',
           app: 'サッカーフォーメーションボード'
+        },
+        "de": {
+          "title": "Du wurdest zu „{team}“ eingeladen",
+          "titleNoName": "Du wurdest zu einem Team eingeladen",
+          "tag": "Team-Einladung",
+          "lead": "Öffne die Einladung in der App, um beizutreten.",
+          "invalid": "Dieser Einladungslink scheint unvollständig zu sein. Bitte die Person, die dich eingeladen hat, ihn erneut zu senden.",
+          "open": "In der App öffnen",
+          "openNote": "Wenn nichts passiert, installiere zuerst die App.",
+          "free": "Der Beitritt ist kostenlos.",
+          "stepsTitle": "So trittst du bei",
+          "step1": "App installieren",
+          "step1Note": "Überspringen, wenn du sie schon hast.",
+          "step2": "Oben auf „In der App öffnen“ tippen",
+          "step2Note": "Die App zeigt die Einladung.",
+          "step3": "Auf dem Google-Bildschirm auf „Zugriff anfordern“ tippen",
+          "step3Note": "Nutze das Google-Konto, das du in der App verwendest.",
+          "step4": "Nach der Bestätigung über das Banner auf der Startseite beitreten",
+          "step4Note": "Du wirst benachrichtigt, wenn der Inhaber bestätigt.",
+          "step3Relay": "Namen eingeben und auf „Beitritt anfragen“ tippen",
+          "step3RelayNote": "Kein Google-Konto nötig.",
+          "step4Relay": "Nach der Bestätigung durch den Inhaber trittst du automatisch bei",
+          "step4RelayNote": "Du wirst benachrichtigt, wenn der Inhaber bestätigt.",
+          "updateNote": "Wenn die Einladung nicht erscheint, aktualisiere die App auf die neueste Version.",
+          "copy": "Einladungslink kopieren",
+          "copied": "Kopiert",
+          "copyFailed": "Kopieren nicht möglich. Kopiere stattdessen die Adresse aus der Adressleiste.",
+          "copyNote": "Wenn sich die App nicht öffnet, füge diesen Link in der App ein: Team → „Per Einladung beitreten“ → „Link einfügen“.",
+          "guide": "Ausführliche Anleitung lesen",
+          "pageTitle": "Team-Einladung - Fußball-Aufstellungsboard",
+          "app": "Fußball-Aufstellungsboard"
+        },
+        "es": {
+          "title": "Te invitaron a «{team}»",
+          "titleNoName": "Te invitaron a un equipo",
+          "tag": "Invitación a un equipo",
+          "lead": "Abre la invitación en la app para unirte.",
+          "invalid": "Este enlace de invitación parece incompleto. Pide a quien te invitó que te lo envíe de nuevo.",
+          "open": "Abrir en la app",
+          "openNote": "Si no pasa nada, instala primero la app.",
+          "free": "Unirse es gratis.",
+          "stepsTitle": "Cómo unirte",
+          "step1": "Instala la app",
+          "step1Note": "Omite este paso si ya la tienes.",
+          "step2": "Toca «Abrir en la app» arriba",
+          "step2Note": "La app muestra la invitación.",
+          "step3": "Toca «Solicitar acceso» en la pantalla de Google",
+          "step3Note": "Usa la cuenta de Google que usas en la app.",
+          "step4": "Cuando el propietario confirme, únete desde el aviso de Inicio",
+          "step4Note": "Recibirás un aviso cuando el propietario confirme.",
+          "step3Relay": "Escribe tu nombre y toca «Solicitar unirme»",
+          "step3RelayNote": "No necesitas una cuenta de Google.",
+          "step4Relay": "Cuando el propietario confirme, te unirás automáticamente",
+          "step4RelayNote": "Recibirás un aviso cuando el propietario confirme.",
+          "updateNote": "Si no aparece la invitación, actualiza la app a la última versión.",
+          "copy": "Copiar el enlace de invitación",
+          "copied": "Copiado",
+          "copyFailed": "No se pudo copiar. Copia la dirección de la barra de direcciones.",
+          "copyNote": "Si la app no se abre, pega este enlace en la app: equipo → «Unirse con una invitación» → «Pegar un enlace».",
+          "guide": "Ver la guía completa",
+          "pageTitle": "Invitación a un equipo - Pizarra de alineación de fútbol",
+          "app": "Pizarra de alineación de fútbol"
+        },
+        "fr": {
+          "title": "Vous êtes invité à « {team} »",
+          "titleNoName": "Vous êtes invité à rejoindre une équipe",
+          "tag": "Invitation d’équipe",
+          "lead": "Ouvrez l’invitation dans l’app pour rejoindre l’équipe.",
+          "invalid": "Ce lien d’invitation semble incomplet. Demandez à la personne qui vous a invité de le renvoyer.",
+          "open": "Ouvrir dans l’app",
+          "openNote": "Si rien ne se passe, installez d’abord l’app.",
+          "free": "Rejoindre est gratuit.",
+          "stepsTitle": "Comment rejoindre",
+          "step1": "Installer l’app",
+          "step1Note": "Passez cette étape si vous l’avez déjà.",
+          "step2": "Touchez « Ouvrir dans l’app » ci-dessus",
+          "step2Note": "L’app affiche l’invitation.",
+          "step3": "Touchez « Demander l’accès » sur l’écran Google",
+          "step3Note": "Utilisez le compte Google que vous utilisez dans l’app.",
+          "step4": "Une fois confirmé, rejoignez depuis le bandeau de l’accueil",
+          "step4Note": "Vous recevrez une notification quand le propriétaire confirmera.",
+          "step3Relay": "Saisissez votre nom et touchez « Demander à rejoindre »",
+          "step3RelayNote": "Aucun compte Google n’est nécessaire.",
+          "step4Relay": "Quand le propriétaire confirme, vous rejoignez automatiquement",
+          "step4RelayNote": "Vous recevrez une notification quand le propriétaire confirmera.",
+          "updateNote": "Si l’invitation n’apparaît pas, mettez l’app à jour vers la dernière version.",
+          "copy": "Copier le lien d’invitation",
+          "copied": "Copié",
+          "copyFailed": "Impossible de copier. Copiez plutôt l’adresse dans la barre d’adresse.",
+          "copyNote": "Si l’app ne s’ouvre pas, collez ce lien dans l’app : équipe → « Rejoindre avec une invitation » → « Coller un lien ».",
+          "guide": "Lire le guide complet",
+          "pageTitle": "Invitation d’équipe - Tableau de composition de football",
+          "app": "Tableau de composition de football"
+        },
+        "it": {
+          "title": "Sei stato invitato a «{team}»",
+          "titleNoName": "Sei stato invitato in una squadra",
+          "tag": "Invito alla squadra",
+          "lead": "Apri l’invito nell’app per entrare.",
+          "invalid": "Questo link d’invito sembra incompleto. Chiedi a chi ti ha invitato di inviarlo di nuovo.",
+          "open": "Apri nell’app",
+          "openNote": "Se non succede nulla, installa prima l’app.",
+          "free": "Entrare è gratis.",
+          "stepsTitle": "Come entrare",
+          "step1": "Installa l’app",
+          "step1Note": "Salta questo passo se ce l’hai già.",
+          "step2": "Tocca «Apri nell’app» qui sopra",
+          "step2Note": "L’app mostra l’invito.",
+          "step3": "Tocca «Richiedi l’accesso» nella schermata di Google",
+          "step3Note": "Usa l’account Google che usi nell’app.",
+          "step4": "Dopo la conferma, entra dal banner nella Home",
+          "step4Note": "Riceverai un avviso quando il proprietario conferma.",
+          "step3Relay": "Inserisci il tuo nome e tocca «Richiedi di unirti»",
+          "step3RelayNote": "Non serve un account Google.",
+          "step4Relay": "Quando il proprietario conferma, entri automaticamente",
+          "step4RelayNote": "Riceverai un avviso quando il proprietario conferma.",
+          "updateNote": "Se l’invito non compare, aggiorna l’app all’ultima versione.",
+          "copy": "Copia il link d’invito",
+          "copied": "Copiato",
+          "copyFailed": "Impossibile copiare. Copia l’indirizzo dalla barra degli indirizzi.",
+          "copyNote": "Se l’app non si apre, incolla questo link nell’app: squadra → «Entra con un invito» → «Incolla un link».",
+          "guide": "Leggi la guida completa",
+          "pageTitle": "Invito alla squadra - Lavagna formazioni calcio",
+          "app": "Lavagna formazioni calcio"
+        },
+        "pt": {
+          "title": "Foi convidado para «{team}»",
+          "titleNoName": "Foi convidado para uma equipa",
+          "tag": "Convite para equipa",
+          "lead": "Abra o convite na app para entrar.",
+          "invalid": "Este link de convite parece incompleto. Peça a quem o convidou que o envie novamente.",
+          "open": "Abrir na app",
+          "openNote": "Se nada acontecer, instale primeiro a app.",
+          "free": "Entrar é gratuito.",
+          "stepsTitle": "Como entrar",
+          "step1": "Instale a app",
+          "step1Note": "Ignore este passo se já a tiver.",
+          "step2": "Toque em «Abrir na app» acima",
+          "step2Note": "A app mostra o convite.",
+          "step3": "Toque em «Pedir acesso» no ecrã da Google",
+          "step3Note": "Use a conta Google que usa na app.",
+          "step4": "Depois de confirmado, entre a partir da faixa no Início",
+          "step4Note": "Recebe um aviso quando o proprietário confirmar.",
+          "step3Relay": "Escreva o seu nome e toque em «Pedir para entrar»",
+          "step3RelayNote": "Não precisa de conta Google.",
+          "step4Relay": "Quando o proprietário confirmar, entra automaticamente",
+          "step4RelayNote": "Recebe um aviso quando o proprietário confirmar.",
+          "updateNote": "Se o convite não aparecer, atualize a app para a versão mais recente.",
+          "copy": "Copiar o link de convite",
+          "copied": "Copiado",
+          "copyFailed": "Não foi possível copiar. Copie o endereço na barra de endereço.",
+          "copyNote": "Se a app não abrir, cole este link na app: equipa → «Entrar com um convite» → «Colar um link».",
+          "guide": "Ler o guia completo",
+          "pageTitle": "Convite para equipa - Quadro de escalação de futebol",
+          "app": "Quadro de escalação de futebol"
+        },
+        "pt-BR": {
+          "title": "Você foi convidado para “{team}”",
+          "titleNoName": "Você foi convidado para um time",
+          "tag": "Convite para time",
+          "lead": "Abra o convite no app para entrar.",
+          "invalid": "Este link de convite parece incompleto. Peça para quem convidou você enviar de novo.",
+          "open": "Abrir no app",
+          "openNote": "Se nada acontecer, instale o app primeiro.",
+          "free": "Entrar é grátis.",
+          "stepsTitle": "Como entrar",
+          "step1": "Instale o app",
+          "step1Note": "Pule esta etapa se já tiver o app.",
+          "step2": "Toque em “Abrir no app” acima",
+          "step2Note": "O app mostra o convite.",
+          "step3": "Toque em “Solicitar acesso” na tela do Google",
+          "step3Note": "Use a conta Google que você usa no app.",
+          "step4": "Depois da confirmação, entre pelo aviso na tela inicial",
+          "step4Note": "Você recebe um aviso quando o dono confirmar.",
+          "step3Relay": "Digite seu nome e toque em “Pedir para entrar”",
+          "step3RelayNote": "Não precisa de conta Google.",
+          "step4Relay": "Quando o dono confirmar, você entra automaticamente",
+          "step4RelayNote": "Você recebe um aviso quando o dono confirmar.",
+          "updateNote": "Se o convite não aparecer, atualize o app para a versão mais recente.",
+          "copy": "Copiar o link do convite",
+          "copied": "Copiado",
+          "copyFailed": "Não foi possível copiar. Copie o endereço na barra de endereço.",
+          "copyNote": "Se o app não abrir, cole este link no app: time → “Entrar com um convite” → “Colar um link”.",
+          "guide": "Ver o guia completo",
+          "pageTitle": "Convite para time - Quadro de escalação de futebol",
+          "app": "Quadro de escalação de futebol"
+        },
+        "nl": {
+          "title": "Je bent uitgenodigd voor ‘{team}’",
+          "titleNoName": "Je bent uitgenodigd voor een team",
+          "tag": "Teamuitnodiging",
+          "lead": "Open de uitnodiging in de app om mee te doen.",
+          "invalid": "Deze uitnodigingslink lijkt onvolledig. Vraag degene die je uitnodigde om hem opnieuw te sturen.",
+          "open": "Openen in de app",
+          "openNote": "Gebeurt er niets? Installeer dan eerst de app.",
+          "free": "Meedoen is gratis.",
+          "stepsTitle": "Zo doe je mee",
+          "step1": "Installeer de app",
+          "step1Note": "Sla dit over als je de app al hebt.",
+          "step2": "Tik hierboven op ‘Openen in de app’",
+          "step2Note": "De app toont de uitnodiging.",
+          "step3": "Tik op ‘Toegang aanvragen’ in het scherm van Google",
+          "step3Note": "Gebruik het Google-account dat je in de app gebruikt.",
+          "step4": "Na bevestiging doe je mee via de banner op Home",
+          "step4Note": "Je krijgt een melding zodra de eigenaar bevestigt.",
+          "step3Relay": "Vul je naam in en tik op ‘Lidmaatschap aanvragen’",
+          "step3RelayNote": "Geen Google-account nodig.",
+          "step4Relay": "Zodra de eigenaar bevestigt, doe je automatisch mee",
+          "step4RelayNote": "Je krijgt een melding zodra de eigenaar bevestigt.",
+          "updateNote": "Verschijnt de uitnodiging niet? Werk de app bij naar de nieuwste versie.",
+          "copy": "Uitnodigingslink kopiëren",
+          "copied": "Gekopieerd",
+          "copyFailed": "Kopiëren lukt niet. Kopieer het adres in de adresbalk.",
+          "copyNote": "Opent de app niet? Plak deze link in de app: team → ‘Meedoen via uitnodiging’ → ‘Link plakken’.",
+          "guide": "Lees de volledige handleiding",
+          "pageTitle": "Teamuitnodiging - Voetbal Opstellingsbord",
+          "app": "Voetbal Opstellingsbord"
+        },
+        "id": {
+          "title": "Kamu diundang ke “{team}”",
+          "titleNoName": "Kamu diundang ke sebuah tim",
+          "tag": "Undangan tim",
+          "lead": "Buka undangan di aplikasi untuk bergabung.",
+          "invalid": "Tautan undangan ini sepertinya tidak lengkap. Minta orang yang mengundangmu untuk mengirimnya lagi.",
+          "open": "Buka di aplikasi",
+          "openNote": "Jika tidak terjadi apa-apa, pasang aplikasinya terlebih dahulu.",
+          "free": "Bergabung gratis.",
+          "stepsTitle": "Cara bergabung",
+          "step1": "Pasang aplikasi",
+          "step1Note": "Lewati jika sudah terpasang.",
+          "step2": "Ketuk “Buka di aplikasi” di atas",
+          "step2Note": "Aplikasi menampilkan undangan.",
+          "step3": "Ketuk “Minta akses” di layar Google",
+          "step3Note": "Gunakan akun Google yang kamu pakai di aplikasi.",
+          "step4": "Setelah dikonfirmasi, bergabung dari banner di Beranda",
+          "step4Note": "Kamu akan mendapat pemberitahuan saat pemilik mengonfirmasi.",
+          "step3Relay": "Masukkan namamu lalu ketuk “Ajukan bergabung”",
+          "step3RelayNote": "Tidak perlu akun Google.",
+          "step4Relay": "Setelah pemilik mengonfirmasi, kamu bergabung otomatis",
+          "step4RelayNote": "Kamu akan mendapat pemberitahuan saat pemilik mengonfirmasi.",
+          "updateNote": "Jika undangan tidak muncul, perbarui aplikasi ke versi terbaru.",
+          "copy": "Salin tautan undangan",
+          "copied": "Disalin",
+          "copyFailed": "Tidak dapat menyalin. Salin alamat di bilah alamat.",
+          "copyNote": "Jika aplikasi tidak terbuka, tempel tautan ini di aplikasi: tim → “Bergabung dengan undangan” → “Tempel tautan”.",
+          "guide": "Baca panduan lengkap",
+          "pageTitle": "Undangan tim - Papan Susunan Sepak Bola",
+          "app": "Papan Susunan Sepak Bola"
+        },
+        "tr": {
+          "title": "“{team}” takımına davet edildin",
+          "titleNoName": "Bir takıma davet edildin",
+          "tag": "Takım daveti",
+          "lead": "Katılmak için daveti uygulamada aç.",
+          "invalid": "Bu davet bağlantısı eksik görünüyor. Seni davet eden kişiden tekrar göndermesini iste.",
+          "open": "Uygulamada aç",
+          "openNote": "Bir şey olmazsa önce uygulamayı yükle.",
+          "free": "Katılmak ücretsiz.",
+          "stepsTitle": "Nasıl katılırsın",
+          "step1": "Uygulamayı yükle",
+          "step1Note": "Zaten yüklüyse bu adımı atla.",
+          "step2": "Yukarıdaki “Uygulamada aç” düğmesine dokun",
+          "step2Note": "Uygulama daveti gösterir.",
+          "step3": "Google ekranında “Erişim iste” düğmesine dokun",
+          "step3Note": "Uygulamada kullandığın Google hesabını kullan.",
+          "step4": "Onaylandıktan sonra Ana sayfadaki banttan katıl",
+          "step4Note": "Sahip onayladığında bildirim alırsın.",
+          "step3Relay": "Adını gir ve “Katılma isteği gönder” düğmesine dokun",
+          "step3RelayNote": "Google hesabı gerekmez.",
+          "step4Relay": "Sahip onaylayınca otomatik olarak katılırsın",
+          "step4RelayNote": "Sahip onayladığında bildirim alırsın.",
+          "updateNote": "Davet görünmüyorsa uygulamayı en son sürüme güncelle.",
+          "copy": "Davet bağlantısını kopyala",
+          "copied": "Kopyalandı",
+          "copyFailed": "Kopyalanamadı. Bunun yerine adres çubuğundaki adresi kopyala.",
+          "copyNote": "Uygulama açılmazsa bu bağlantıyı uygulamaya yapıştır: takım → “Davetle katıl” → “Bağlantı yapıştır”.",
+          "guide": "Ayrıntılı kılavuzu oku",
+          "pageTitle": "Takım daveti - Futbol Kadro Panosu",
+          "app": "Futbol Kadro Panosu"
+        },
+        "ko": {
+          "title": "“{team}”에 초대받았어요",
+          "titleNoName": "팀에 초대받았어요",
+          "tag": "팀 초대",
+          "lead": "앱에서 초대를 열어 참가하세요.",
+          "invalid": "초대 링크가 중간에 잘린 것 같아요. 초대한 사람에게 다시 보내 달라고 하세요.",
+          "open": "앱에서 열기",
+          "openNote": "아무 반응이 없으면 먼저 앱을 설치하세요.",
+          "free": "참가는 무료예요.",
+          "stepsTitle": "참가 방법",
+          "step1": "앱 설치",
+          "step1Note": "이미 있으면 건너뛰세요.",
+          "step2": "위의 [앱에서 열기] 누르기",
+          "step2Note": "앱에 초대가 표시돼요.",
+          "step3": "Google 화면에서 [액세스 요청] 누르기",
+          "step3Note": "앱에서 쓰는 Google 계정으로 누르세요.",
+          "step4": "확인되면 홈의 배너에서 참가",
+          "step4Note": "오너가 확인하면 알림이 와요.",
+          "step3Relay": "이름을 입력하고 [참가 요청] 누르기",
+          "step3RelayNote": "Google 계정은 필요 없어요.",
+          "step4Relay": "오너가 확인하면 자동으로 참가",
+          "step4RelayNote": "확인되면 알림이 와요.",
+          "updateNote": "초대가 보이지 않으면 앱을 최신 버전으로 업데이트하세요.",
+          "copy": "초대 링크 복사",
+          "copied": "복사했어요",
+          "copyFailed": "복사하지 못했어요. 주소창의 링크를 복사해 주세요.",
+          "copyNote": "앱이 열리지 않으면 앱의 팀 → [초대로 참가] → [링크 붙여넣기]에 이 링크를 붙여 넣으세요.",
+          "guide": "자세한 사용법 보기",
+          "pageTitle": "팀 초대 - 축구 라인업 보드",
+          "app": "축구 라인업 보드"
+        },
+        "zh-Hans": {
+          "title": "你被邀请加入“{team}”",
+          "titleNoName": "你被邀请加入一支球队",
+          "tag": "球队邀请",
+          "lead": "在应用中打开邀请即可加入。",
+          "invalid": "邀请链接似乎不完整。请让邀请你的人重新发送。",
+          "open": "在应用中打开",
+          "openNote": "如果没有反应，请先安装应用。",
+          "free": "加入免费。",
+          "stepsTitle": "加入步骤",
+          "step1": "安装应用",
+          "step1Note": "已安装可跳过。",
+          "step2": "点按上方的“在应用中打开”",
+          "step2Note": "应用会显示邀请。",
+          "step3": "在 Google 页面点按“请求访问权限”",
+          "step3Note": "使用你在应用中使用的 Google 账号。",
+          "step4": "确认后，从首页的横幅加入",
+          "step4Note": "所有者确认后，你会收到通知。",
+          "step3Relay": "输入名字并点按“申请加入”",
+          "step3RelayNote": "不需要 Google 账号。",
+          "step4Relay": "所有者确认后，自动加入",
+          "step4RelayNote": "确认后，你会收到通知。",
+          "updateNote": "如果没有出现邀请，请将应用更新到最新版本。",
+          "copy": "复制邀请链接",
+          "copied": "已复制",
+          "copyFailed": "无法复制。请复制地址栏中的链接。",
+          "copyNote": "如果应用没有打开，请在应用的球队 →“通过邀请加入”→“粘贴链接”中粘贴此链接。",
+          "guide": "查看详细使用说明",
+          "pageTitle": "球队邀请 - 足球阵容表",
+          "app": "足球阵容表"
+        },
+        "zh-Hant": {
+          "title": "你受邀加入「{team}」",
+          "titleNoName": "你受邀加入一支球隊",
+          "tag": "球隊邀請",
+          "lead": "在 App 中開啟邀請即可加入。",
+          "invalid": "邀請連結似乎不完整。請邀請你的人再傳送一次。",
+          "open": "在 App 中開啟",
+          "openNote": "如果沒有反應，請先安裝 App。",
+          "free": "加入免費。",
+          "stepsTitle": "加入步驟",
+          "step1": "安裝 App",
+          "step1Note": "已安裝可略過。",
+          "step2": "點按上方的「在 App 中開啟」",
+          "step2Note": "App 會顯示邀請。",
+          "step3": "在 Google 畫面點按「要求存取權」",
+          "step3Note": "請使用你在 App 中使用的 Google 帳戶。",
+          "step4": "確認後，從首頁的橫幅加入",
+          "step4Note": "擁有者確認後，你會收到通知。",
+          "step3Relay": "輸入名字並點按「申請加入」",
+          "step3RelayNote": "不需要 Google 帳戶。",
+          "step4Relay": "擁有者確認後，自動加入",
+          "step4RelayNote": "確認後，你會收到通知。",
+          "updateNote": "如果沒有出現邀請，請將 App 更新至最新版本。",
+          "copy": "複製邀請連結",
+          "copied": "已複製",
+          "copyFailed": "無法複製。請複製網址列中的連結。",
+          "copyNote": "如果 App 沒有開啟，請在 App 的球隊 →「透過邀請加入」→「貼上連結」中貼上此連結。",
+          "guide": "查看詳細使用說明",
+          "pageTitle": "球隊邀請 - 足球陣容表",
+          "app": "足球陣容表"
+        },
+        "ar": {
+          "title": "تمت دعوتك إلى «{team}»",
+          "titleNoName": "تمت دعوتك إلى فريق",
+          "tag": "دعوة إلى فريق",
+          "lead": "افتح الدعوة في التطبيق للانضمام.",
+          "invalid": "يبدو أن رابط الدعوة غير مكتمل. اطلب من الشخص الذي دعاك إرساله مرة أخرى.",
+          "open": "الفتح في التطبيق",
+          "openNote": "إذا لم يحدث شيء، فثبّت التطبيق أولًا.",
+          "free": "الانضمام مجاني.",
+          "stepsTitle": "كيفية الانضمام",
+          "step1": "ثبّت التطبيق",
+          "step1Note": "تخطَّ هذه الخطوة إذا كان التطبيق مثبتًا لديك.",
+          "step2": "اضغط «الفتح في التطبيق» في الأعلى",
+          "step2Note": "يعرض التطبيق الدعوة.",
+          "step3": "اضغط «طلب الوصول» في شاشة Google",
+          "step3Note": "استخدم حساب Google الذي تستخدمه في التطبيق.",
+          "step4": "بعد التأكيد، انضم من الشريط في الشاشة الرئيسية",
+          "step4Note": "سيصلك إشعار عندما يؤكد المالك.",
+          "step3Relay": "أدخل اسمك واضغط «اطلب الانضمام»",
+          "step3RelayNote": "لا حاجة إلى حساب Google.",
+          "step4Relay": "عندما يؤكد المالك، تنضم تلقائيًا",
+          "step4RelayNote": "سيصلك إشعار عندما يؤكد المالك.",
+          "updateNote": "إذا لم تظهر الدعوة، فحدّث التطبيق إلى أحدث إصدار.",
+          "copy": "نسخ رابط الدعوة",
+          "copied": "تم النسخ",
+          "copyFailed": "تعذّر النسخ. انسخ العنوان من شريط العناوين بدلًا من ذلك.",
+          "copyNote": "إذا لم يُفتح التطبيق، فالصق هذا الرابط في التطبيق: الفريق ← «الانضمام بدعوة» ← «لصق رابط».",
+          "guide": "قراءة الدليل الكامل",
+          "pageTitle": "دعوة إلى فريق - لوحة تشكيلة كرة القدم",
+          "app": "لوحة تشكيلة كرة القدم"
+        },
+        "bn": {
+          "title": "আপনাকে “{team}”-এ আমন্ত্রণ জানানো হয়েছে",
+          "titleNoName": "আপনাকে একটি দলে আমন্ত্রণ জানানো হয়েছে",
+          "tag": "দলের আমন্ত্রণ",
+          "lead": "যোগ দিতে অ্যাপে আমন্ত্রণটি খুলুন।",
+          "invalid": "আমন্ত্রণের লিংকটি অসম্পূর্ণ মনে হচ্ছে। যিনি আমন্ত্রণ জানিয়েছেন তাঁকে আবার পাঠাতে বলুন।",
+          "open": "অ্যাপে খুলুন",
+          "openNote": "কিছু না হলে আগে অ্যাপটি ইনস্টল করুন।",
+          "free": "যোগ দেওয়া বিনামূল্যে।",
+          "stepsTitle": "যেভাবে যোগ দেবেন",
+          "step1": "অ্যাপটি ইনস্টল করুন",
+          "step1Note": "আগে থেকে থাকলে এই ধাপটি বাদ দিন।",
+          "step2": "ওপরের “অ্যাপে খুলুন” চাপুন",
+          "step2Note": "অ্যাপে আমন্ত্রণটি দেখাবে।",
+          "step3": "Google-এর স্ক্রিনে “অ্যাক্সেসের অনুরোধ করুন” চাপুন",
+          "step3Note": "অ্যাপে যে Google অ্যাকাউন্ট ব্যবহার করেন সেটি ব্যবহার করুন।",
+          "step4": "নিশ্চিত হলে হোমের ব্যানার থেকে যোগ দিন",
+          "step4Note": "মালিক নিশ্চিত করলে আপনি একটি বিজ্ঞপ্তি পাবেন।",
+          "step3Relay": "আপনার নাম লিখে “যোগদানের অনুরোধ করুন” চাপুন",
+          "step3RelayNote": "Google অ্যাকাউন্ট লাগবে না।",
+          "step4Relay": "মালিক নিশ্চিত করলে আপনি নিজে থেকেই যোগ দেবেন",
+          "step4RelayNote": "মালিক নিশ্চিত করলে আপনি একটি বিজ্ঞপ্তি পাবেন।",
+          "updateNote": "আমন্ত্রণ না দেখালে অ্যাপটি সর্বশেষ সংস্করণে আপডেট করুন।",
+          "copy": "আমন্ত্রণের লিংক কপি করুন",
+          "copied": "কপি হয়েছে",
+          "copyFailed": "কপি করা যায়নি। ঠিকানা বার থেকে ঠিকানাটি কপি করুন।",
+          "copyNote": "অ্যাপ না খুললে অ্যাপে এই লিংকটি পেস্ট করুন: দল → “আমন্ত্রণে যোগ দিন” → “লিংক পেস্ট করুন”।",
+          "guide": "পূর্ণ নির্দেশিকা পড়ুন",
+          "pageTitle": "দলের আমন্ত্রণ - সকার লাইনআপ বোর্ড",
+          "app": "সকার লাইনআপ বোর্ড"
         }
       };
+      // 英国の英語は、アプリの名前だけ英国のもの（Football Lineup Board）
+      TEXT['en-GB'] = Object.assign({}, TEXT.en, {
+        pageTitle: 'Team invite - Football Lineup Board',
+        app: 'Football Lineup Board'
+      });
+      // 右から左へ書く言語
+      var RTL = { ar: true };
       var SCHEME = 'soccerlineupboard';
       var PACKAGE = 'com.sokuma.soccerlineupboard';
       var PLAY = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
@@ -163,8 +628,7 @@
       var INVITE_CODE = /^[A-Za-z0-9_-]{22}$/;
       var GUIDE = {
         ja: 'https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html#member',
-        // 英語のガイドはまだないので、リンクを出さない
-        en: null
+        // ほかの言語のガイドはまだないので、リンクを出さない（GUIDE にない言語は出さない）
       };
 
       // # の後ろ（サーバーへは送られない）：
@@ -191,14 +655,32 @@
         return out;
       }
 
+      // ブラウザの言語の名前（ja、pt-BR、zh-Hant-TW など）を、TEXT の言語に合わせる。
+      // 中国語は繁体字（Hant・台湾・香港・マカオ）か簡体字か、ポルトガル語はブラジルかそれ以外か、
+      // 英語は英国かそれ以外かで分ける。合うものがなければ null
+      function matchLang(tag) {
+        var parts = String(tag || '').replace(/_/g, '-').toLowerCase().split('-');
+        var base = parts[0];
+        var rest = parts.slice(1);
+        if (base === 'zh') {
+          var hant = rest.indexOf('hant') >= 0 || rest.indexOf('tw') >= 0 || rest.indexOf('hk') >= 0 || rest.indexOf('mo') >= 0;
+          return hant ? 'zh-Hant' : 'zh-Hans';
+        }
+        if (base === 'pt') return rest.indexOf('br') >= 0 ? 'pt-BR' : 'pt';
+        if (base === 'en') return rest.indexOf('gb') >= 0 ? 'en-GB' : 'en';
+        // 古い Android はインドネシア語を in と名乗る
+        if (base === 'in') return 'id';
+        return TEXT[base] ? base : null;
+      }
+
       function pickLang() {
         var saved = null;
         try { saved = localStorage.getItem('joinLang'); } catch (e) { }
-        if (saved === 'ja' || saved === 'en') return saved;
+        if (saved && TEXT[saved]) return saved;
         var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
         for (var i = 0; i < langs.length; i++) {
-          var code = String(langs[i]).toLowerCase().split('-')[0];
-          if (TEXT[code]) return code;
+          var code = matchLang(langs[i]);
+          if (code) return code;
         }
         return 'en';
       }
@@ -221,6 +703,8 @@
       function render(lang) {
         var tx = TEXT[lang];
         document.documentElement.lang = lang;
+        document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+        langSelect.value = lang;
         document.title = tx.pageTitle;
         document.querySelectorAll('[data-t]').forEach(function (el) {
           var key = el.getAttribute('data-t');
@@ -262,16 +746,14 @@
         }
       }
 
+      var langSelect = document.getElementById('lang');
       var lang = pickLang();
       render(lang);
 
-      document.querySelectorAll('[data-lang]').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          lang = a.getAttribute('data-lang');
-          try { localStorage.setItem('joinLang', lang); } catch (err) { }
-          render(lang);
-        });
+      langSelect.addEventListener('change', function () {
+        lang = langSelect.value;
+        try { localStorage.setItem('joinLang', lang); } catch (err) { }
+        render(lang);
       });
 
       document.getElementById('copy').addEventListener('click', function () {
