@@ -186,6 +186,8 @@
           app: 'サッカーフォーメーションボード'
         },
         "de": {
+          "iosBadge": "Laden im App Store",
+          "androidBadge": "Jetzt bei Google Play",
           "title": "Du wurdest zu „{team}“ eingeladen",
           "titleNoName": "Du wurdest zu einem Team eingeladen",
           "tag": "Team-Einladung",
@@ -217,6 +219,8 @@
           "app": "Fußball-Aufstellungsboard"
         },
         "es": {
+          "iosBadge": "Descárgalo en el App Store",
+          "androidBadge": "Disponible en Google Play",
           "title": "Te invitaron a «{team}»",
           "titleNoName": "Te invitaron a un equipo",
           "tag": "Invitación a un equipo",
@@ -248,6 +252,8 @@
           "app": "Pizarra de alineación de fútbol"
         },
         "fr": {
+          "iosBadge": "Télécharger dans l’App Store",
+          "androidBadge": "Disponible sur Google Play",
           "title": "Vous êtes invité à « {team} »",
           "titleNoName": "Vous êtes invité à rejoindre une équipe",
           "tag": "Invitation d’équipe",
@@ -279,6 +285,8 @@
           "app": "Tableau de composition de football"
         },
         "it": {
+          "iosBadge": "Scarica su App Store",
+          "androidBadge": "Disponibile su Google Play",
           "title": "Sei stato invitato a «{team}»",
           "titleNoName": "Sei stato invitato in una squadra",
           "tag": "Invito alla squadra",
@@ -310,6 +318,8 @@
           "app": "Lavagna formazioni calcio"
         },
         "pt": {
+          "iosBadge": "Descarregar na App Store",
+          "androidBadge": "Disponível no Google Play",
           "title": "Foi convidado para «{team}»",
           "titleNoName": "Foi convidado para uma equipa",
           "tag": "Convite para equipa",
@@ -341,6 +351,8 @@
           "app": "Quadro de escalação de futebol"
         },
         "pt-BR": {
+          "iosBadge": "Baixar na App Store",
+          "androidBadge": "Disponível no Google Play",
           "title": "Você foi convidado para “{team}”",
           "titleNoName": "Você foi convidado para um time",
           "tag": "Convite para time",
@@ -372,6 +384,8 @@
           "app": "Quadro de escalação de futebol"
         },
         "nl": {
+          "iosBadge": "Download in de App Store",
+          "androidBadge": "Ontdek het op Google Play",
           "title": "Je bent uitgenodigd voor ‘{team}’",
           "titleNoName": "Je bent uitgenodigd voor een team",
           "tag": "Teamuitnodiging",
@@ -403,6 +417,8 @@
           "app": "Voetbal Opstellingsbord"
         },
         "id": {
+          "iosBadge": "Download di App Store",
+          "androidBadge": "Temukan di Google Play",
           "title": "Kamu diundang ke “{team}”",
           "titleNoName": "Kamu diundang ke sebuah tim",
           "tag": "Undangan tim",
@@ -434,6 +450,8 @@
           "app": "Papan Susunan Sepak Bola"
         },
         "tr": {
+          "iosBadge": "App Store’dan indirin",
+          "androidBadge": "Google Play’den alın",
           "title": "“{team}” takımına davet edildin",
           "titleNoName": "Bir takıma davet edildin",
           "tag": "Takım daveti",
@@ -465,6 +483,8 @@
           "app": "Futbol Kadro Panosu"
         },
         "ko": {
+          "iosBadge": "App Store에서 다운로드",
+          "androidBadge": "Google Play에서 다운로드",
           "title": "“{team}”에 초대받았어요",
           "titleNoName": "팀에 초대받았어요",
           "tag": "팀 초대",
@@ -496,6 +516,8 @@
           "app": "축구 라인업 보드"
         },
         "zh-Hans": {
+          "iosBadge": "在 App Store 下载",
+          "androidBadge": "在 Google Play 上获取",
           "title": "你被邀请加入“{team}”",
           "titleNoName": "你被邀请加入一支球队",
           "tag": "球队邀请",
@@ -527,6 +549,8 @@
           "app": "足球阵容表"
         },
         "zh-Hant": {
+          "iosBadge": "在 App Store 下載",
+          "androidBadge": "在 Google Play 上取得",
           "title": "你受邀加入「{team}」",
           "titleNoName": "你受邀加入一支球隊",
           "tag": "球隊邀請",
@@ -558,6 +582,8 @@
           "app": "足球陣容表"
         },
         "ar": {
+          "iosBadge": "تنزيل من App Store",
+          "androidBadge": "احصل عليه من Google Play",
           "title": "تمت دعوتك إلى «{team}»",
           "titleNoName": "تمت دعوتك إلى فريق",
           "tag": "دعوة إلى فريق",
@@ -589,6 +615,8 @@
           "app": "لوحة تشكيلة كرة القدم"
         },
         "bn": {
+          "iosBadge": "App Store থেকে ডাউনলোড করুন",
+          "androidBadge": "Google Play-তে পান",
           "title": "আপনাকে “{team}”-এ আমন্ত্রণ জানানো হয়েছে",
           "titleNoName": "আপনাকে একটি দলে আমন্ত্রণ জানানো হয়েছে",
           "tag": "দলের আমন্ত্রণ",
@@ -625,6 +653,12 @@
         pageTitle: 'Team invite - Football Lineup Board',
         app: 'Football Lineup Board'
       });
+      // ページの言語 → ストアのバッジの画像の名前（apps/assets/badges/ にあるもの）
+      var BADGE = {
+        ja: 'ja', en: 'en', 'en-GB': 'en', de: 'de', es: 'es', fr: 'fr', it: 'it', nl: 'nl',
+        pt: 'pt', 'pt-BR': 'pt-BR', tr: 'tr', id: 'id', ar: 'ar', bn: 'bn', ko: 'ko',
+        'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW'
+      };
       // 右から左へ書く言語
       var RTL = { ar: true };
       var SCHEME = 'soccerlineupboard';
@@ -722,10 +756,12 @@
         var title = document.getElementById('title');
         title.textContent = (valid && invite.t) ? tx.title.replace('{team}', invite.t) : tx.titleNoName;
         // ストアのバッジは、ページの言語に合わせる。
-        document.getElementById('iosBadge').src = '/apps/assets/badges/app-store/' + lang + '.svg';
-        document.getElementById('iosBadge').alt = tx.iosBadge;
-        document.getElementById('androidBadge').src = '/apps/assets/badges/google-play/' + lang + '.png';
-        document.getElementById('androidBadge').alt = tx.androidBadge;
+        // 画像の名前はサイトのもの（簡体字は zh-CN、繁体字は zh-TW）。その言語の画像がなければ英語
+        var badge = BADGE[lang] || 'en';
+        document.getElementById('iosBadge').src = '/apps/assets/badges/app-store/' + badge + '.svg';
+        document.getElementById('iosBadge').alt = tx.iosBadge || TEXT.en.iosBadge;
+        document.getElementById('androidBadge').src = '/apps/assets/badges/google-play/' + badge + '.png';
+        document.getElementById('androidBadge').alt = tx.androidBadge || TEXT.en.androidBadge;
         var guide = document.getElementById('guide');
         guide.hidden = !GUIDE[lang];
         if (GUIDE[lang]) guide.href = GUIDE[lang];
