@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Darts Checkout Calculator (Double Out) and Practice App | DartLog</title>
+  <meta name="description" content="Enter your remaining score in an 01 game and see a double-out checkout. The DartLog app records the landing spot and score of every dart, so you can track your average and find the doubles you miss.">
+  <link rel="canonical" href="https://www.so-kuma.com/darts-checkout-calculator/">
+  <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/dartlog/">
+  <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/darts-checkout-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://www.so-kuma.com/darts-checkout-calculator/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="DartLog | Checkout calculator and app">
+  <meta property="og:description" content="Log every dart and see where it landed, how your average is moving and which doubles you miss.">
+  <meta property="og:url" content="https://www.so-kuma.com/darts-checkout-calculator/">
+  <meta property="og:image" content="https://www.so-kuma.com/darts-checkout-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../lp.css?v=3adb1087c2">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DartLog - Practice & Scoring",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Record dart scores and landing positions to review practice results.",
+    "url": "https://www.so-kuma.com/darts-checkout-calculator/",
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does it cost anything?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Logging is free, always. Some analysis is part of Premium (paid); see the app for current pricing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your records are stored only on your phone."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which devices does it run on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "iPhone and Android phones. Install it from the App Store or Google Play."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I report a bug or request a feature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the support page."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="lp lp-light">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="On this page">
+      <a href="#tool" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="tool">Checkouts</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="features">Features</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/dartlog/icon.webp" alt="" width="56" height="56">
+          <span>DartLog</span>
+        </p>
+        <h1>Log every dart.<br>See every miss.</h1>
+        <p class="lead">Record your target and where each dart actually landed, then follow your misses, three-dart average and checkout rate over time. No account needed and your data stays on your phone. Logging is free, always.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6809090345?pt=122938945&amp;ct=lp_dartlog_en&amp;mt=8" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="ios" data-umami-event-lang="en" data-umami-event-from="lp_hero" data-umami-event-region="global"><img src="../apps/assets/badges/app-store/en.svg" alt="Download on the App Store" height="48"></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.dartlog&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_dartlog_en" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="android" data-umami-event-lang="en" data-umami-event-from="lp_hero" data-umami-event-region="global"><img src="../apps/assets/badges/google-play/en.png" alt="Get it on Google Play" height="48"></a>
+        </div>
+        <p class="note">Available for iPhone and Android.</p>
+      </div>
+      <div class="hero-shot">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" data-rotator role="group" aria-roledescription="carousel" aria-label="App screens">
+          <img class="is-active" src="../apps/assets/dartlog/screen-1.webp" width="640" height="1138" alt="Logging a 501 leg dart by dart">
+          <img data-src="../apps/assets/dartlog/screen-2.webp" width="640" height="1138" alt="Scatter plot of landing positions" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/screen-3.webp" width="640" height="1138" alt="Three-dart average over time" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/screen-4.webp" width="640" height="1138" alt="Success rate per double in Bob's 27" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/screen-5.webp" width="640" height="1138" alt="Home screen with recent sessions" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/screen-6.webp" width="640" height="1138" alt="Choosing a practice game" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/screen-7.webp" width="640" height="1138" alt="Progress toward a goal" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/screen-8.webp" width="640" height="1138" alt="Twelve weeks of practice" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="Pause slideshow" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tool" class="band">
+      <div class="band-inner">
+        <h2>Find a checkout from your remaining score</h2>
+        <p class="section-lead">Enter your remaining score in an 01 game (2 to 170) to see one way to finish on a double. The last dart is always a double or the bullseye.</p>
+        <div class="dt" id="dt">
+          <label class="dt-input">Remaining score<input id="dt-n" type="number" inputmode="numeric" min="2" max="170" value="121"></label>
+          <div class="dt-out" id="dt-out" role="status" aria-live="polite"></div>
+        </div>
+        <div class="formulas">
+          <h3>How to read the notation</h3>
+          <dl>
+            <div><dt>S / D / T</dt><dd>Single, double (×2) and treble (×3). T20 is treble 20, worth 60.</dd></div>
+            <div><dt>BULL</dt><dd>The outer bull counts as 25 and the bullseye (D-BULL) as 50.</dd></div>
+            <div><dt>No checkout</dt><dd>169, 168, 166, 165, 163, 162 and 159 cannot be finished in three darts.</dd></div>
+          </dl>
+          <p class="note">This shows one possible checkout. Other out rules, such as master out, or a setting where the whole bull counts as 50, change the options.</p>
+        </div>
+        <p class="calc-bridge">In the DartLog app you can log practice games such as Bob's 27 and see exactly which doubles are costing you points.</p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>What you can do with DartLog</h2>
+      <ul class="feature-list">
+        <li><h3>Record where every dart lands</h3><p>Tap the board to save your target and the actual landing spot for each dart.</p></li>
+        <li><h3>See where you miss</h3><p>Every dart aimed at T20 is plotted together, so your miss pattern stands out.</p></li>
+        <li><h3>Watch your average move</h3><p>Follow your three-dart average, consistency and checkout rate over time.</p></li>
+        <li><h3>Find your weak doubles</h3><p>Your Bob's 27 records show at a glance which doubles cost you points.</p></li>
+        <li><h3>All your practice in one place</h3><p>X01, Count-Up, Cricket, Bob's 27, Round the Clock and more.</p></li>
+        <li><h3>Goals and streaks</h3><p>Set a goal and track your progress toward it, or look back over 12 weeks of practice.</p></li>
+      </ul>
+    </section>
+
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="App screens">
+      <div class="shots-track">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-2.webp" width="640" height="1138" alt="Scatter plot of landing positions">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-3.webp" width="640" height="1138" alt="Three-dart average over time">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-4.webp" width="640" height="1138" alt="Success rate per double in Bob's 27">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-5.webp" width="640" height="1138" alt="Home screen with recent sessions">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-6.webp" width="640" height="1138" alt="Choosing a practice game">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-7.webp" width="640" height="1138" alt="Progress toward a goal">
+        <img loading="lazy" src="../apps/assets/dartlog/screen-8.webp" width="640" height="1138" alt="Twelve weeks of practice">
+      </div>
+    </div>
+
+    <section id="faq" class="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="price">Does it cost anything?</summary>
+        <p>Logging is free, always. Some analysis is part of Premium (paid); see the app for current pricing.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="account">Do I need an account?</summary>
+        <p>No. Your records are stored only on your phone.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="device">Which devices does it run on?</summary>
+        <p>iPhone and Android phones. Install it from the App Store or Google Play.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="contact">Where can I report a bug or request a feature?</summary>
+        <p>Use the <a href="../support/">support page</a>.</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to log every dart at your next practice?</h2>
+      <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6809090345?pt=122938945&amp;ct=lp_dartlog_en&amp;mt=8" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="ios" data-umami-event-lang="en" data-umami-event-from="lp_footer" data-umami-event-region="global"><img loading="lazy" src="../apps/assets/badges/app-store/en.svg" alt="Download on the App Store" height="48"></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.dartlog&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_dartlog_en" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="android" data-umami-event-lang="en" data-umami-event-from="lp_footer" data-umami-event-region="global"><img loading="lazy" src="../apps/assets/badges/google-play/en.png" alt="Get it on Google Play" height="48"></a>
+        </div>
+    </section>
+  </main>
+
+  <nav class="lp-related" aria-labelledby="related-h">
+    <h2 id="related-h">More apps from SO-KUMA Labs</h2>
+    <ul>
+      <li><a href="../soccer-lineup-maker/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="soccer-lineup-maker"><b>Starting XI</b><span>Soccer lineup maker and tactics board</span></a></li>
+      <li><a href="../batting-average-calculator/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="batting-average-calculator"><b>Baseball Batting Log</b><span>Batting average and OPS calculator, stats app</span></a></li>
+      <li><a href="../baseball-lineup-card/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="baseball-lineup-card"><b>Baseball Lineup Maker</b><span>Printable lineup card and lineup app</span></a></li>
+      <li><a href="../volleyball-scoreboard/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="volleyball-scoreboard"><b>Volleyball Scoreboard Keeper</b><span>Online scoreboard and score keeper</span></a></li>
+      <li><a href="../video-form-analysis/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="video-form-analysis"><b>MotionTagger</b><span>Compare technique videos frame by frame</span></a></li>
+    </ul>
+  </nav>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=dartlog&amp;lang=en">More apps</a>
+      <a href="../privacy/">Privacy policy</a>
+      <a href="../support/">Support</a>
+    </p>
+    <p class="lp-langs"><a href="../dartlog/" hreflang="ja" lang="ja">日本語</a><a href="../darts-checkout-calculator/" hreflang="en" lang="en" aria-current="page">English</a></p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script src="../lp.js?v=5114e5d25b"></script>
+  <script>
+    // 残り点数から、ダブルアウトでの上がり方を1つ求める。
+    (function () {
+      var input = document.getElementById('dt-n'), out = document.getElementById('dt-out'); if (!input) return;
+      var all = [], dbl = [], tracked = false;
+      for (var i = 20; i >= 1; i--) { all.push({ n: 'T' + i, v: i * 3 }); }
+      all.push({ n: 'D-BULL', v: 50 });
+      for (i = 20; i >= 1; i--) { all.push({ n: 'S' + i, v: i }); }
+      all.push({ n: 'BULL', v: 25 });
+      for (i = 20; i >= 1; i--) { all.push({ n: 'D' + i, v: i * 2 }); }
+      // 最後に残したいダブルの順（半分にしても偶数が続く数字を優先）
+      [20, 16, 8, 18, 12, 10, 4, 14, 6, 2, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1].forEach(function (d) { dbl.push({ n: 'D' + d, v: d * 2 }); });
+      dbl.push({ n: 'D-BULL', v: 50 });
+      function find(n) {
+        var d, a, b;
+        for (d = 0; d < dbl.length; d++) if (dbl[d].v === n) return [dbl[d]];
+        for (d = 0; d < dbl.length; d++) for (a = 0; a < all.length; a++) if (all[a].v + dbl[d].v === n) return [all[a], dbl[d]];
+        for (d = 0; d < dbl.length; d++) for (a = 0; a < all.length; a++) for (b = 0; b < all.length; b++) if (all[a].v + all[b].v + dbl[d].v === n) return [all[a], all[b], dbl[d]];
+        return null;
+      }
+      function draw() {
+        var n = parseInt(input.value, 10);
+        if (!(n >= 2 && n <= 170)) { out.innerHTML = '<p class="dt-none">Enter a score from 2 to 170.</p>'; return; }
+        var r = find(n);
+        out.innerHTML = r ? '<p class="dt-way">' + r.map(function (x) { return '<span>' + x.n + '</span>'; }).join('<i>→</i>') + '</p><p class="dt-sub">' + 'Finish in ' + r.length + (r.length === 1 ? ' dart' : ' darts') + '</p>'
+                          : '<p class="dt-none">' + n + ' cannot be finished in three darts.</p>';
+      }
+      input.addEventListener('input', function () { draw(); if (!tracked && window.umami) { tracked = true; window.umami.track('checkout_tool_used', { app: 'dartlog' }); } });
+      draw();
+    })();
+  </script>
+</body>
+</html>

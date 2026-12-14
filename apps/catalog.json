@@ -1193,7 +1193,10 @@
       },
       "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
       "landing": {
-        "ja": "../baseball-order/"
+        "ja": "../baseball-order/",
+        "en": "../baseball-lineup-card/",
+        "ko": "../baseball-lineup-ko/",
+        "en-GB": "../baseball-lineup-card/"
       }
     },
     {
@@ -1327,7 +1330,9 @@
       },
       "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
       "landing": {
-        "ja": "../motiontag/"
+        "ja": "../motiontag/",
+        "en": "../video-form-analysis/",
+        "en-GB": "../video-form-analysis/"
       }
     },
     {
@@ -1616,7 +1621,9 @@
       },
       "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
       "landing": {
-        "ja": "../dartlog/"
+        "ja": "../dartlog/",
+        "en": "../darts-checkout-calculator/",
+        "en-GB": "../darts-checkout-calculator/"
       }
     },
     {
@@ -1813,7 +1820,9 @@
       "descriptionLocaleSource": "Store text source of truth in the app repository (Japanese primary; English US, Spanish Spain, Portuguese Brazil). Listed on both stores (iOS 1.0.0 released 2026-11-21, confirmed via the official lookup on 2026-11-22). Screenshots are the Google Play set (7 images, without the iOS-only device link scene). Other languages fall back to English.",
       "newUntil": "2027-02-28",
       "landing": {
-        "ja": "../volley-scoreboard/"
+        "ja": "../volley-scoreboard/",
+        "en": "../volleyball-scoreboard/",
+        "en-GB": "../volleyball-scoreboard/"
       }
     },
     {

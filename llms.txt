@@ -23,6 +23,11 @@
 - [Starting XI (Italiano)](https://www.so-kuma.com/formazione-calcio/): App per formazioni di calcio e lavagna tattica.
 - [Baseball Batting Log & Stats (English)](https://www.so-kuma.com/batting-average-calculator/): Baseball stats app that calculates AVG, OBP, SLG and OPS from logged at-bats, with a free batting average and OPS calculator on the page.
 - [타격 기록 (한국어)](https://www.so-kuma.com/batting-log-ko/): 타석을 기록하면 타율·출루율·장타율·OPS를 자동으로 계산하는 야구 기록 앱. 타율·OPS 계산기 포함.
+- [Baseball Lineup Maker (English)](https://www.so-kuma.com/baseball-lineup-card/): Baseball lineup app with a printable lineup card maker on the page.
+- [야구 라인업 메이커 (한국어)](https://www.so-kuma.com/baseball-lineup-ko/): 야구 라인업 카드를 만들어 인쇄하고 이미지로 공유하는 앱.
+- [Volleyball Scoreboard Keeper (English)](https://www.so-kuma.com/volleyball-scoreboard/): Volleyball score keeper app with an online scoreboard on the page.
+- [DartLog (English)](https://www.so-kuma.com/darts-checkout-calculator/): Darts practice log app with a double-out checkout calculator on the page.
+- [MotionTagger (English)](https://www.so-kuma.com/video-form-analysis/): App for comparing technique videos frame by frame.
 
 ## そのほか
 

@@ -24,6 +24,7 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - `/bowling-note/`（スコア計算ツール付き）、`/volley-scoreboard/`（ブラウザで使える得点板付き）、`/dartlog/`（ダブルアウトのアレンジ表付き）、`/motiontag/`、`/kansen-album/`（2026-12-14 追加）。機能の説明はストアのスクリーンショットに書いてある範囲だけ。ツールの入力は送信も保存もしません
 - Starting XI の外国語ページ：`/soccer-lineup-maker/`（英語）、`/escalacao-futebol/`（ポルトガル語・ブラジル）、`/alineacion-futbol/`（スペイン語）、`/composition-foot/`（フランス語）、`/fussball-aufstellung/`（ドイツ語）、`/formazione-calcio/`（イタリア語）。日本語の `/starting-xi/` を元に作った訳で、4ページを hreflang でつないでいます。日本語ページを直したら、この3ページも合わせて直すこと（2026-12-14 追加）
 - 野球打率ノートの外国語ページ：`/batting-average-calculator/`（英語）、`/batting-log-ko/`（韓国語）。日本語の `/batting-log/` の訳で、3ページを hreflang でつないでいます（2026-12-15 追加）
+- そのほかの外国語ページ（2026-12-15 追加）：`/baseball-lineup-card/`・`/baseball-lineup-ko/`（野球オーダー表の英語・韓国語）、`/volleyball-scoreboard/`（バレーボール得点板の英語）、`/darts-checkout-calculator/`（ダーツログの英語）、`/video-form-analysis/`（モーションタグの英語）。どれも日本語ページの訳で、hreflang でつないでいます。日本語ページを直したら訳のページも直すこと
 - 画像の切り替えと、画面の一覧をゆっくり横に流す動きの共通スクリプトは `lp.js`。画面の一覧は中身を複製してつなぎ目なく流し、マウスを載せている間は止まります。動きを減らす設定の端末では流さず、手で横にスクロールできます
 - 共通スタイルは `lp.css`。色はページの `body` のクラスで差し替えます。外部フォントは使いません
 - ストアのリンクには流入元を付けます。App Store は `ct=lp_<アプリID>`、Google Play は `utm_source=so-kuma_lp` / `utm_medium=lp` / `utm_campaign=lp_<アプリID>`
