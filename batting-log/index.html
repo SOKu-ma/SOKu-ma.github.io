@@ -168,8 +168,11 @@
         <li><h3>投手成績・守備成績にも対応</h3><p>打つだけでなく、投げたとき・守ったときの成績も同じアプリで記録できます。投手は防御率やWHIPなども確認できます。</p></li>
         <li><h3>家族やチームメイトと共有</h3><p>記録を共有して、家族やチームメイトの成績も見られます。成績をカード画像にしてシェアすることもできます。</p></li>
       </ul>
+    </section>
 
-      <div class="shots" aria-label="アプリの画面">
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="アプリの画面">
+      <div class="shots-track">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-3.webp" width="640" height="1280" alt="決着球のコース別・球種別の成績画面">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-4.webp" width="640" height="1280" alt="打球の傾向がわかるスプレーチャート">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-5.webp" width="640" height="1280" alt="家族やチームメイトの成績を見られる共有機能">
@@ -177,7 +180,7 @@
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-7.webp" width="640" height="1280" alt="投手成績の画面">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-8.webp" width="640" height="1280" alt="カウントや走者を残せる打席の詳細画面">
       </div>
-    </section>
+    </div>
 
     <section id="faq" class="faq">
       <h2>よくある質問</h2>

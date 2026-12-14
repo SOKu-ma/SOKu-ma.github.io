@@ -184,8 +184,24 @@
 .lp .feature-list li { padding: 18px 0; border-top: 1px solid var(--line); }
 .lp .feature-list h3 { font-size: 17px; }
 .lp .feature-list p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-.lp .shots { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
-.lp .shots img { width: 100%; border-radius: 18px; }
+/* 画面の一覧。画面の端から端まで使い、ゆっくり横に流れ続ける。
+   スクリプトが動かないとき・動きを減らす設定のときは、手で横にスクロールできる。 */
+.lp .shots { overflow-x: auto; padding: 0 20px 56px; -webkit-overflow-scrolling: touch; }
+.lp .shots-track { display: flex; gap: 16px; width: max-content; }
+.lp .shots img { flex: 0 0 auto; width: clamp(170px, 52vw, 230px); border-radius: 18px; }
+.lp .shots.is-marquee {
+  overflow: hidden; padding-left: 0; padding-right: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.lp .shots.is-marquee .shots-track { animation: lp-marquee var(--marquee-duration, 60s) linear infinite; will-change: transform; }
+.lp .shots.is-marquee:hover .shots-track,
+.lp .shots.is-marquee.is-paused .shots-track { animation-play-state: paused; }
+@keyframes lp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--marquee-shift, 50%))); }
+}
+.lp .features { padding-bottom: 36px; }
 
 /* よくある質問 */
 .lp .faq { background: var(--soft); }
@@ -211,12 +227,6 @@
   .lp .calc { grid-template-columns: minmax(0, 1fr); }
   .lp .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp .feature-list { grid-template-columns: minmax(0, 1fr); }
-  /* 狭い画面では画面の端まで使って横にスクロールする */
-  .lp .shots {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
-    margin-left: -20px; margin-right: -20px; padding: 4px 20px 16px; scroll-padding-left: 20px;
-  }
-  .lp .shots img { flex: 0 0 auto; width: min(62vw, 250px); scroll-snap-align: start; }
   .lp .demo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .lp .demo-media { max-width: 280px; margin: 0 auto; }
   .lp .band-inner, .lp .features, .lp .faq, .lp .cta { padding-top: 48px; padding-bottom: 48px; }
@@ -241,9 +251,9 @@
 }
 .lp .fm { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px; align-items: start; }
 .lp .fm-controls { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-.lp .fm-tabs { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; gap: 2px; }
+.lp .fm-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .lp .fm-tabs button, .lp .fm-list button { font: inherit; cursor: pointer; border: 0; }
-.lp .fm-tabs button { padding: 8px 18px; border-radius: 999px; background: none; color: var(--muted); font-weight: 700; font-size: 14px; }
+.lp .fm-tabs button { padding: 8px 16px; border-radius: 999px; background: var(--soft); color: var(--muted); font-weight: 700; font-size: 14px; }
 .lp .fm-tabs button[aria-pressed="true"] { background: var(--bg); color: var(--on-dark); }
 .lp .fm-list { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .lp .fm-list button {
