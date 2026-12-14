@@ -245,3 +245,8 @@ html[dir="rtl"] h1, html[dir="rtl"] h3 { letter-spacing: normal; }
 }
 
 .new-badge { padding: 2px 8px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+
+/* アプリごとの紹介ページへのリンク */
+.landing-link { align-self: flex-start; font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+.landing-link::after { content: " →"; }
+[dir="rtl"] .landing-link::after { content: " ←"; }

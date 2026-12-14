@@ -194,6 +194,15 @@ try {
     if (copy.fallback) { description.lang = 'en'; title.lang = 'en'; }
     body.append(head, description);
     if (copy.fallback) body.append(node('p', 'fallback-note', ui.copyFallback));
+    // アプリごとの紹介ページがある言語では、そこへのリンクを出す（今は日本語だけ）。
+    const landing = app.landing?.[state.lang];
+    if (landing) {
+      const more = node('a', 'landing-link', ui.landing || catalog.ui.en.landing);
+      more.href = landing;
+      more.dataset.umamiEvent = 'landing_click';
+      more.dataset.umamiEventApp = app.id;
+      body.append(more);
+    }
     if (!isSource) body.append(storeLinks(app, copy, state, ui));
 
     article.append(visual(app, copy, state, ui, catalog.languages, eager), body);

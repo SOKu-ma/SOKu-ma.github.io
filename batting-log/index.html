@@ -12,8 +12,11 @@
   <meta property="og:title" content="野球打率ノート｜打席を記録するだけで打率・出塁率・OPSがわかる">
   <meta property="og:description" content="打席の結果を記録するだけで、打率・出塁率・長打率・OPSを自動で計算。打率・OPSの計算ツールも使えます。">
   <meta property="og:url" content="https://www.so-kuma.com/batting-log/">
-  <meta property="og:image" content="https://www.so-kuma.com/apps/assets/batting-log/ja/screen-1.webp">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.so-kuma.com/batting-log/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../lp.css">
   <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
@@ -35,9 +38,9 @@
   <header class="lp-header">
     <a class="lp-brand" href="../">SO-KUMA Labs</a>
     <nav aria-label="ページ内リンク">
-      <a href="#calc">計算ツール</a>
-      <a href="#features">できること</a>
-      <a href="#faq">よくある質問</a>
+      <a href="#calc" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="calc">計算ツール</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="features">できること</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="faq">よくある質問</a>
     </nav>
   </header>
 
@@ -179,15 +182,15 @@
     <section id="faq" class="faq">
       <h2>よくある質問</h2>
       <details>
-        <summary>無料で使えますか？</summary>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="price">無料で使えますか？</summary>
         <p>無料で使い始められます。一部の機能は有料プランで使えるようになります。料金はアプリ内でご確認ください。</p>
       </details>
       <details>
-        <summary>どの端末で使えますか？</summary>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="device">どの端末で使えますか？</summary>
         <p>iPhone と Android のスマートフォンで使えます。App Store または Google Play からインストールしてください。</p>
       </details>
       <details>
-        <summary>不具合や要望はどこに伝えればいいですか？</summary>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="contact">不具合や要望はどこに伝えればいいですか？</summary>
         <p>アプリ内のお問い合わせフォーム、または <a href="../support/">サポートページ</a> からご連絡ください。</p>
       </details>
     </section>

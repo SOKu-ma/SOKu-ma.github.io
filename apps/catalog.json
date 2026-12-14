@@ -57,7 +57,8 @@
       "close": "閉じる",
       "enlarge": "拡大して見る",
       "regionJapanOnly": "日本のみ",
-      "storeUpcoming": "{store} 版も近日公開"
+      "storeUpcoming": "{store} 版も近日公開",
+      "landing": "くわしく見る"
     },
     "en": {
       "title": "Simple apps for tracking and improving at your sport.",
@@ -96,7 +97,8 @@
       "close": "Close",
       "enlarge": "View larger",
       "regionJapanOnly": "Japan only",
-      "storeUpcoming": "Coming soon to the {store}"
+      "storeUpcoming": "Coming soon to the {store}",
+      "landing": "Learn more"
     },
     "es": {
       "title": "Apps sencillas para registrar y mejorar en tu deporte.",
@@ -1064,7 +1066,10 @@
           "ZH"
         ]
       },
-      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English."
+      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
+      "landing": {
+        "ja": "../batting-log/"
+      }
     },
     {
       "id": "baseball-order",
