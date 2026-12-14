@@ -407,3 +407,14 @@
 .lp .dt-way i { font-style: normal; color: var(--muted); }
 .lp .dt-sub { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .lp .dt-none { font-weight: 700; }
+
+/* ほかのアプリへのリンク（各ページの下） */
+.lp-related { background: var(--soft); padding: 48px max(20px, calc((100% - 1080px) / 2)); }
+.lp-related h2 { font-size: 18px; margin: 0 0 18px; }
+.lp-related ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lp-related a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: var(--ink); height: 100%; }
+.lp-related a:hover { border-color: var(--accent); }
+.lp-related a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lp-related b { font-size: 15px; }
+.lp-related span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media print { .lp-related { display: none !important; } }
