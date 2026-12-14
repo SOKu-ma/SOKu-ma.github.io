@@ -13,6 +13,12 @@
 - [モーションタグ](https://www.so-kuma.com/motiontag/): 動画をコマ送りし、2つの動画を上下に並べてフォームを比較するアプリ。
 - [観戦アルバム](https://www.so-kuma.com/kansen-album/): 写真の日付と撮影場所から、過去のスポーツ観戦やライブの記録を自動でアルバムにするアプリ。
 
+## Other languages
+
+- [Soccer Lineup: Starting XI (English)](https://www.so-kuma.com/soccer-lineup-maker/): Soccer lineup maker and tactics board app for 5-a-side to 11-a-side and futsal, with formation diagrams on the page.
+- [Escalação Futebol e Tática (Português)](https://www.so-kuma.com/escalacao-futebol/): App de escalação de futebol, society e futsal com prancheta tática.
+- [Starting XI (Español)](https://www.so-kuma.com/alineacion-futbol/): App de alineaciones de fútbol y pizarra táctica.
+
 ## そのほか
 
 - [アプリ一覧（ストアへのリンク、18言語）](https://www.so-kuma.com/apps/)

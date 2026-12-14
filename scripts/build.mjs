@@ -12,5 +12,5 @@ for(const app of catalog.apps){
 const {storeBadge}=await import('../apps/state.mjs');
 for(const lang of Object.keys(catalog.languages))for(const platform of ['ios','android'])await stat('apps/'+storeBadge(platform,lang));
 await rm('dist',{recursive:true,force:true});await mkdir('dist');
-for(const path of ['index.html','styles.css','lp.css','lp.js','favicon.svg','CNAME','robots.txt','llms.txt','sitemap.xml','privacy','support','apps','batting-log','starting-xi','baseball-order','bowling-note','volley-scoreboard','dartlog','motiontag','kansen-album']) await cp(path,'dist/'+path,{recursive:true});
+for(const path of ['index.html','styles.css','lp.css','lp.js','favicon.svg','CNAME','robots.txt','llms.txt','sitemap.xml','privacy','support','apps','batting-log','starting-xi','soccer-lineup-maker','escalacao-futebol','alineacion-futbol','baseball-order','bowling-note','volley-scoreboard','dartlog','motiontag','kansen-album']) await cp(path,'dist/'+path,{recursive:true});
 console.log(`Static build verified: ${catalog.apps.length} apps / ${Object.keys(catalog.languages).length} languages`);
