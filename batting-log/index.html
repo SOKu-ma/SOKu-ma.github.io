@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>野球打率ノート｜打席を記録するだけで打率・出塁率・OPSがわかるアプリ（計算ツール付き）</title>
-  <meta name="description" content="野球打率ノートは、打席の結果を記録するだけで打率・出塁率・長打率・OPSを自動で計算するアプリです。打球方向のスプレーチャートやコース別の成績も見られます。このページでは打率・OPSの計算ツールも使えます。">
+  <meta name="description" content="野球打率ノートは、打席の結果を記録するだけで打率・出塁率・長打率・OPSを自動で計算するアプリです。打球方向のスプレーチャートやコース別の成績、投手・守備の成績も記録できます。このページでは打率・OPSの計算ツールも使えます。">
   <link rel="canonical" href="https://www.so-kuma.com/batting-log/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -68,8 +68,21 @@
         <p class="note">無料で使い始められます。iPhone・Android に対応。</p>
       </div>
       <div class="hero-shot">
-        <img src="../apps/assets/batting-log/ja/screen-1.webp" width="640" height="1280"
-             alt="野球打率ノートの成績画面。打率・出塁率・長打率・OPSが並んでいる">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" id="rotator" role="group" aria-roledescription="カルーセル" aria-label="アプリの画面">
+          <img class="is-active" src="../apps/assets/batting-log/ja/screen-1.webp" width="640" height="1280" alt="野球打率ノートの成績画面。打率・出塁率・長打率・OPSが並んでいる">
+          <img data-src="../apps/assets/batting-log/ja/screen-2.webp" width="640" height="1280" alt="打球方向をタップして結果を選ぶ入力画面" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ja/screen-3.webp" width="640" height="1280" alt="決着球のコース別・球種別の成績画面" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ja/screen-4.webp" width="640" height="1280" alt="打球の傾向がわかるスプレーチャート" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ja/screen-5.webp" width="640" height="1280" alt="家族やチームメイトの成績を見られる共有機能" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ja/screen-6.webp" width="640" height="1280" alt="成績をまとめたカード画像" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ja/screen-7.webp" width="640" height="1280" alt="投手成績の画面" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ja/screen-8.webp" width="640" height="1280" alt="カウントや走者を残せる打席の詳細画面" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" id="rotator-toggle" aria-label="切り替えを止める" aria-pressed="false"></button>
+            <div class="rotator-dots" id="rotator-dots"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -129,7 +142,7 @@
         <li><h3>スプレーチャートで打球の傾向を見る</h3><p>打球がどの方向に飛んでいるかを、グラウンドの図にまとめて表示します。</p></li>
         <li><h3>コース・球種ごとの成績</h3><p>決着球のコースを25マスに分けて、得意なコースと苦手なコースを確認できます。</p></li>
         <li><h3>カウントや走者も1打席ずつ残せる</h3><p>ボールカウント、走者の状況、打球の当たりなどを打席ごとに記録できます。</p></li>
-        <li><h3>投手成績にも対応</h3><p>防御率やWHIPなど、投げたときの成績も同じアプリで記録できます。</p></li>
+        <li><h3>投手成績・守備成績にも対応</h3><p>打つだけでなく、投げたとき・守ったときの成績も同じアプリで記録できます。投手は防御率やWHIPなども確認できます。</p></li>
         <li><h3>家族やチームメイトと共有</h3><p>記録を共有して、家族やチームメイトの成績も見られます。成績をカード画像にしてシェアすることもできます。</p></li>
       </ul>
 
@@ -235,6 +248,56 @@
         if (!tracked && window.umami) { tracked = true; window.umami.track('calc_used', { app: 'batting-log' }); }
       });
       update();
+    })();
+
+    // ヒーローのスクリーンショットを順に切り替える。
+    (function () {
+      var root = document.getElementById('rotator');
+      if (!root) return;
+      var slides = Array.prototype.slice.call(root.querySelectorAll('img'));
+      var dots = document.getElementById('rotator-dots');
+      var toggle = document.getElementById('rotator-toggle');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var index = 0, timer = null, stopped = reduce, hovering = false;
+      var INTERVAL = 3200;
+
+      function load(img) { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
+      function go(next) {
+        next = (next + slides.length) % slides.length;
+        load(slides[next]);
+        slides[index].classList.remove('is-active'); slides[index].setAttribute('aria-hidden', 'true');
+        dots.children[index].removeAttribute('aria-current');
+        index = next;
+        slides[index].classList.add('is-active'); slides[index].removeAttribute('aria-hidden');
+        dots.children[index].setAttribute('aria-current', 'true');
+        load(slides[(index + 1) % slides.length]); // 次の1枚を先に読み込む
+      }
+      function schedule() {
+        clearTimeout(timer);
+        if (stopped || hovering || document.hidden) return;
+        timer = setTimeout(function () { go(index + 1); schedule(); }, INTERVAL);
+      }
+      function setStopped(value) {
+        stopped = value;
+        toggle.setAttribute('aria-pressed', String(stopped));
+        toggle.setAttribute('aria-label', stopped ? '切り替えを再開する' : '切り替えを止める');
+        root.classList.toggle('is-stopped', stopped);
+        schedule();
+      }
+      slides.forEach(function (img, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', (i + 1) + '枚目を表示');
+        dot.addEventListener('click', function () { go(i); schedule(); });
+        dots.appendChild(dot);
+      });
+      dots.children[0].setAttribute('aria-current', 'true');
+      toggle.addEventListener('click', function () { setStopped(!stopped); });
+      root.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+      root.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+      document.addEventListener('visibilitychange', schedule);
+      setStopped(stopped);
+      window.addEventListener('load', function () { load(slides[1]); });
     })();
   </script>
 </body>
