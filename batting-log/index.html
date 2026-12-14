@@ -72,7 +72,7 @@
       </div>
       <div class="hero-shot">
         <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
-        <div class="rotator" id="rotator" role="group" aria-roledescription="カルーセル" aria-label="アプリの画面">
+        <div class="rotator" data-rotator role="group" aria-roledescription="カルーセル" aria-label="アプリの画面">
           <img class="is-active" src="../apps/assets/batting-log/ja/screen-1.webp" width="640" height="1280" alt="野球打率ノートの成績画面。打率・出塁率・長打率・OPSが並んでいる">
           <img data-src="../apps/assets/batting-log/ja/screen-2.webp" width="640" height="1280" alt="打球方向をタップして結果を選ぶ入力画面" aria-hidden="true">
           <img data-src="../apps/assets/batting-log/ja/screen-3.webp" width="640" height="1280" alt="決着球のコース別・球種別の成績画面" aria-hidden="true">
@@ -82,8 +82,8 @@
           <img data-src="../apps/assets/batting-log/ja/screen-7.webp" width="640" height="1280" alt="投手成績の画面" aria-hidden="true">
           <img data-src="../apps/assets/batting-log/ja/screen-8.webp" width="640" height="1280" alt="カウントや走者を残せる打席の詳細画面" aria-hidden="true">
           <div class="rotator-ui">
-            <button type="button" class="rotator-toggle" id="rotator-toggle" aria-label="切り替えを止める" aria-pressed="false"></button>
-            <div class="rotator-dots" id="rotator-dots"></div>
+            <button type="button" class="rotator-toggle" aria-label="切り替えを止める" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
           </div>
         </div>
       </div>
@@ -221,6 +221,7 @@
     <p>© SO-KUMA Labs</p>
   </footer>
 
+  <script src="../lp.js"></script>
   <script>
     // 打率・出塁率・長打率・OPS の計算。入力はこのページの中だけで使い、どこにも送らない。
     (function () {
@@ -270,56 +271,6 @@
         if (!tracked && window.umami) { tracked = true; window.umami.track('calc_used', { app: 'batting-log' }); }
       });
       update();
-    })();
-
-    // ヒーローのスクリーンショットを順に切り替える。
-    (function () {
-      var root = document.getElementById('rotator');
-      if (!root) return;
-      var slides = Array.prototype.slice.call(root.querySelectorAll('img'));
-      var dots = document.getElementById('rotator-dots');
-      var toggle = document.getElementById('rotator-toggle');
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var index = 0, timer = null, stopped = reduce, hovering = false;
-      var INTERVAL = 3200;
-
-      function load(img) { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
-      function go(next) {
-        next = (next + slides.length) % slides.length;
-        load(slides[next]);
-        slides[index].classList.remove('is-active'); slides[index].setAttribute('aria-hidden', 'true');
-        dots.children[index].removeAttribute('aria-current');
-        index = next;
-        slides[index].classList.add('is-active'); slides[index].removeAttribute('aria-hidden');
-        dots.children[index].setAttribute('aria-current', 'true');
-        load(slides[(index + 1) % slides.length]); // 次の1枚を先に読み込む
-      }
-      function schedule() {
-        clearTimeout(timer);
-        if (stopped || hovering || document.hidden) return;
-        timer = setTimeout(function () { go(index + 1); schedule(); }, INTERVAL);
-      }
-      function setStopped(value) {
-        stopped = value;
-        toggle.setAttribute('aria-pressed', String(stopped));
-        toggle.setAttribute('aria-label', stopped ? '切り替えを再開する' : '切り替えを止める');
-        root.classList.toggle('is-stopped', stopped);
-        schedule();
-      }
-      slides.forEach(function (img, i) {
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', (i + 1) + '枚目を表示');
-        dot.addEventListener('click', function () { go(i); schedule(); });
-        dots.appendChild(dot);
-      });
-      dots.children[0].setAttribute('aria-current', 'true');
-      toggle.addEventListener('click', function () { setStopped(!stopped); });
-      root.addEventListener('mouseenter', function () { hovering = true; schedule(); });
-      root.addEventListener('mouseleave', function () { hovering = false; schedule(); });
-      document.addEventListener('visibilitychange', schedule);
-      setStopped(stopped);
-      window.addEventListener('load', function () { load(slides[1]); });
     })();
 
     // 入力の動画。ファイルが再生できるときだけ画像と入れ替える。

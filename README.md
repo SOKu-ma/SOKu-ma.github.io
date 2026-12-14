@@ -19,6 +19,8 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 アプリ一覧（`/apps/`）とは別に、アプリごとの紹介ページを置きます。検索や記事から来た人に、そのアプリだけを説明してストアへ送るためのページです。
 
 - `/batting-log/`：野球打率ノート（2026-12-14 追加）。打率・出塁率・長打率・OPS の計算ツール付き。入力はページの中だけで計算し、どこにも送りません
+- `/starting-xi/`：Starting XI（2026-12-14 追加）。11人制・8人制・フットサルのフォーメーションを図で見られるツール付き（Umami には最初に使ったときの `formation_used` を送ります）
+- 画像の切り替えなどの共通スクリプトは `lp.js`
 - 共通スタイルは `lp.css`。色はページの `body` のクラスで差し替えます。外部フォントは使いません
 - ストアのリンクには流入元を付けます。App Store は `ct=lp_<アプリID>`、Google Play は `utm_source=so-kuma_lp` / `utm_medium=lp` / `utm_campaign=lp_<アプリID>`
 - Umami には `store_click`（`from` は `lp_hero` / `lp_footer`）と、計算ツールを最初に使ったときの `calc_used` を送ります
