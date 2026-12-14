@@ -274,13 +274,8 @@
   .lp .fm-pitch { max-width: 340px; margin: 0 auto; width: 100%; }
 }
 
-/* 野球オーダー表の色と、オーダー表の作成・印刷 */
+/* 野球オーダー表：色は野球打率ノートと同じ紺。オーダー表の作成・印刷 */
 .lp-order {
-  --bg: #2b2622;
-  --bg-deep: #171411;
-  --accent: #c2703d;
-  --accent-ink: #8a4a22;
-  --on-dark-muted: #d6cdc4;
   --shot-ratio: 640 / 1138;
 }
 .lp .order-sheet { margin-top: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; max-width: 760px; }
