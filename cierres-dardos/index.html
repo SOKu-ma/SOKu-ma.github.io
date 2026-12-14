@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de cierres de dardos (doble salida) y app de práctica | DartLog</title>
+  <meta name="description" content="Introduce los puntos que te quedan en una partida de 01 y mira un cierre con doble salida. La app DartLog registra dónde cae y cuánto puntúa cada dardo, para seguir tu media y encontrar los dobles que fallas.">
+  <link rel="canonical" href="https://www.so-kuma.com/cierres-dardos/">
+  <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/dartlog/">
+  <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/darts-checkout-calculator/">
+  <link rel="alternate" hreflang="es" href="https://www.so-kuma.com/cierres-dardos/">
+  <link rel="alternate" hreflang="x-default" href="https://www.so-kuma.com/darts-checkout-calculator/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="DartLog | Calculadora de cierres y app">
+  <meta property="og:description" content="Registra cada dardo y mira dónde cayó, cómo evoluciona tu media y qué dobles fallas.">
+  <meta property="og:url" content="https://www.so-kuma.com/cierres-dardos/">
+  <meta property="og:image" content="https://www.so-kuma.com/cierres-dardos/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../lp.css?v=3adb1087c2">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DartLog",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Registra puntuaciones y posiciones de impacto de los dardos para revisar tus entrenamientos.",
+    "url": "https://www.so-kuma.com/cierres-dardos/",
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Tiene algún coste?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Registrar es gratis, siempre. Parte del análisis pertenece a Premium (de pago); consulta los precios actuales en la app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesito una cuenta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Tus registros se guardan solo en tu móvil."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué dispositivos funciona?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En teléfonos iPhone y Android. Instálala desde el App Store o Google Play."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dónde puedo avisar de un error o proponer una función?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usa la página de soporte."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="lp lp-light">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="En esta página">
+      <a href="#tool" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="tool">Cierres</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="features">Funciones</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="faq">Preguntas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/dartlog/icon.webp" alt="" width="56" height="56">
+          <span>DartLog</span>
+        </p>
+        <h1>Registra cada dardo.<br>Mira cada fallo.</h1>
+        <p class="lead">Registra a dónde apuntabas y dónde cayó realmente cada dardo, y sigue tus fallos, tu media de tres dardos y tu porcentaje de cierre a lo largo del tiempo. Sin cuenta, y tus datos se quedan en el móvil. Registrar es gratis, siempre.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6809090345?pt=122938945&amp;ct=lp_dartlog_es&amp;mt=8" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="ios" data-umami-event-lang="es" data-umami-event-from="lp_hero" data-umami-event-region="global"><img src="../apps/assets/badges/app-store/es.svg" alt="Descárgalo en el App Store" height="48"></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.dartlog&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_dartlog_es" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="android" data-umami-event-lang="es" data-umami-event-from="lp_hero" data-umami-event-region="global"><img src="../apps/assets/badges/google-play/es.png" alt="Disponible en Google Play" height="48"></a>
+        </div>
+        <p class="note">Disponible para iPhone y Android.</p>
+      </div>
+      <div class="hero-shot">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" data-rotator role="group" aria-roledescription="carrusel" aria-label="Pantallas de la app">
+          <img class="is-active" src="../apps/assets/dartlog/es/screen-1.webp" width="640" height="1138" alt="Registro de una partida de 501 dardo a dardo">
+          <img data-src="../apps/assets/dartlog/es/screen-2.webp" width="640" height="1138" alt="Dispersión de los impactos" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/es/screen-3.webp" width="640" height="1138" alt="Media de tres dardos a lo largo del tiempo" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/es/screen-4.webp" width="640" height="1138" alt="Acierto por doble en Bob's 27" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/es/screen-5.webp" width="640" height="1138" alt="Pantalla de inicio con las sesiones recientes" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/es/screen-6.webp" width="640" height="1138" alt="Elección del tipo de entrenamiento" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/es/screen-7.webp" width="640" height="1138" alt="Progreso hacia un objetivo" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/es/screen-8.webp" width="640" height="1138" alt="Doce semanas de entrenamiento" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="Pausar el cambio de pantallas" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tool" class="band">
+      <div class="band-inner">
+        <h2>Encuentra un cierre según los puntos que te quedan</h2>
+        <p class="section-lead">Introduce los puntos que te quedan en una partida de 01 (de 2 a 170) para ver una forma de cerrar con doble. El último dardo es siempre un doble o la diana central.</p>
+        <div class="dt" id="dt">
+          <label class="dt-input">Puntos restantes<input id="dt-n" type="number" inputmode="numeric" min="2" max="170" value="121"></label>
+          <div class="dt-out" id="dt-out" role="status" aria-live="polite"></div>
+        </div>
+        <div class="formulas">
+          <h3>Cómo leer la notación</h3>
+          <dl>
+            <div><dt>S / D / T</dt><dd>Simple, doble (×2) y triple (×3). T20 es el triple 20, que vale 60.</dd></div>
+            <div><dt>BULL</dt><dd>La diana exterior cuenta 25 y la diana central (D-BULL) cuenta 50.</dd></div>
+            <div><dt>Sin cierre</dt><dd>169, 168, 166, 165, 163, 162 y 159 no se pueden cerrar con tres dardos.</dd></div>
+          </dl>
+          <p class="note">Aquí se muestra un cierre posible. Con otras reglas de salida, como master out, o si toda la diana cuenta 50, las opciones cambian.</p>
+        </div>
+        <p class="calc-bridge">En la app DartLog puedes registrar entrenamientos como Bob's 27 y ver exactamente en qué dobles pierdes puntos.</p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Qué puedes hacer con DartLog</h2>
+      <ul class="feature-list">
+        <li><h3>Registra dónde cae cada dardo</h3><p>Toca la diana para guardar a dónde apuntabas y dónde cayó realmente cada dardo.</p></li>
+        <li><h3>Mira dónde fallas</h3><p>Todos los dardos lanzados al T20 se muestran juntos, y así se ve tu patrón de fallos.</p></li>
+        <li><h3>Mira cómo evoluciona tu media</h3><p>Sigue tu media de tres dardos, tu regularidad y tu porcentaje de cierre.</p></li>
+        <li><h3>Descubre tus dobles débiles</h3><p>Tus registros de Bob's 27 muestran de un vistazo en qué dobles pierdes puntos.</p></li>
+        <li><h3>Todos tus entrenamientos en un sitio</h3><p>X01, Count-Up, Cricket, Bob's 27, Round the Clock y más.</p></li>
+        <li><h3>Objetivos y constancia</h3><p>Fija un objetivo y sigue tu progreso, o repasa 12 semanas de entrenamiento.</p></li>
+      </ul>
+    </section>
+
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="Pantallas de la app">
+      <div class="shots-track">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-2.webp" width="640" height="1138" alt="Dispersión de los impactos">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-3.webp" width="640" height="1138" alt="Media de tres dardos a lo largo del tiempo">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-4.webp" width="640" height="1138" alt="Acierto por doble en Bob's 27">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-5.webp" width="640" height="1138" alt="Pantalla de inicio con las sesiones recientes">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-6.webp" width="640" height="1138" alt="Elección del tipo de entrenamiento">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-7.webp" width="640" height="1138" alt="Progreso hacia un objetivo">
+        <img loading="lazy" src="../apps/assets/dartlog/es/screen-8.webp" width="640" height="1138" alt="Doce semanas de entrenamiento">
+      </div>
+    </div>
+
+    <section id="faq" class="faq">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="price">¿Tiene algún coste?</summary>
+        <p>Registrar es gratis, siempre. Parte del análisis pertenece a Premium (de pago); consulta los precios actuales en la app.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="account">¿Necesito una cuenta?</summary>
+        <p>No. Tus registros se guardan solo en tu móvil.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="device">¿En qué dispositivos funciona?</summary>
+        <p>En teléfonos iPhone y Android. Instálala desde el App Store o Google Play.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="contact">¿Dónde puedo avisar de un error o proponer una función?</summary>
+        <p>Usa la <a href="../support/">página de soporte</a>.</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>¿Registramos cada dardo en tu próximo entrenamiento?</h2>
+      <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6809090345?pt=122938945&amp;ct=lp_dartlog_es&amp;mt=8" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="ios" data-umami-event-lang="es" data-umami-event-from="lp_footer" data-umami-event-region="global"><img loading="lazy" src="../apps/assets/badges/app-store/es.svg" alt="Descárgalo en el App Store" height="48"></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.dartlog&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_dartlog_es" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="android" data-umami-event-lang="es" data-umami-event-from="lp_footer" data-umami-event-region="global"><img loading="lazy" src="../apps/assets/badges/google-play/es.png" alt="Disponible en Google Play" height="48"></a>
+        </div>
+    </section>
+  </main>
+
+  <nav class="lp-related" aria-labelledby="related-h">
+    <h2 id="related-h">Más apps de SO-KUMA Labs</h2>
+    <ul>
+      <li><a href="../alineacion-futbol/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="alineacion-futbol"><b>Starting XI</b><span>Alineaciones de fútbol y pizarra táctica</span></a></li>
+      <li><a href="../calculadora-promedio-bateo/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="calculadora-promedio-bateo"><b>Baseball Batting Log</b><span>Calculadora de promedio de bateo y OPS</span></a></li>
+      <li><a href="../alineacion-beisbol/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="alineacion-beisbol"><b>Baseball Lineup Maker</b><span>Alineación de béisbol para imprimir</span></a></li>
+      <li><a href="../marcador-voleibol/" data-umami-event="related_click" data-umami-event-app="dartlog" data-umami-event-to="marcador-voleibol"><b>Volleyball Scoreboard Keeper</b><span>Marcador de voleibol online</span></a></li>
+    </ul>
+  </nav>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=dartlog&amp;lang=es">Más apps</a>
+      <a href="../privacy/">Política de privacidad</a>
+      <a href="../support/">Soporte</a>
+    </p>
+    <p class="lp-langs"><a href="../dartlog/" hreflang="ja" lang="ja">日本語</a><a href="../darts-checkout-calculator/" hreflang="en" lang="en">English</a><a href="../cierres-dardos/" hreflang="es" lang="es" aria-current="page">Español</a></p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script src="../lp.js?v=5114e5d25b"></script>
+  <script>
+    // 残り点数から、ダブルアウトでの上がり方を1つ求める。
+    (function () {
+      var input = document.getElementById('dt-n'), out = document.getElementById('dt-out'); if (!input) return;
+      var all = [], dbl = [], tracked = false;
+      for (var i = 20; i >= 1; i--) { all.push({ n: 'T' + i, v: i * 3 }); }
+      all.push({ n: 'D-BULL', v: 50 });
+      for (i = 20; i >= 1; i--) { all.push({ n: 'S' + i, v: i }); }
+      all.push({ n: 'BULL', v: 25 });
+      for (i = 20; i >= 1; i--) { all.push({ n: 'D' + i, v: i * 2 }); }
+      // 最後に残したいダブルの順（半分にしても偶数が続く数字を優先）
+      [20, 16, 8, 18, 12, 10, 4, 14, 6, 2, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1].forEach(function (d) { dbl.push({ n: 'D' + d, v: d * 2 }); });
+      dbl.push({ n: 'D-BULL', v: 50 });
+      function find(n) {
+        var d, a, b;
+        for (d = 0; d < dbl.length; d++) if (dbl[d].v === n) return [dbl[d]];
+        for (d = 0; d < dbl.length; d++) for (a = 0; a < all.length; a++) if (all[a].v + dbl[d].v === n) return [all[a], dbl[d]];
+        for (d = 0; d < dbl.length; d++) for (a = 0; a < all.length; a++) for (b = 0; b < all.length; b++) if (all[a].v + all[b].v + dbl[d].v === n) return [all[a], all[b], dbl[d]];
+        return null;
+      }
+      function draw() {
+        var n = parseInt(input.value, 10);
+        if (!(n >= 2 && n <= 170)) { out.innerHTML = '<p class="dt-none">Introduce una puntuación de 2 a 170.</p>'; return; }
+        var r = find(n);
+        out.innerHTML = r ? '<p class="dt-way">' + r.map(function (x) { return '<span>' + x.n + '</span>'; }).join('<i>→</i>') + '</p><p class="dt-sub">' + 'Cierre en ' + r.length + (r.length === 1 ? ' dardo' : ' dardos') + '</p>'
+                          : '<p class="dt-none">' + n + ' no se puede cerrar con tres dardos.</p>';
+      }
+      input.addEventListener('input', function () { draw(); if (!tracked && window.umami) { tracked = true; window.umami.track('checkout_tool_used', { app: 'dartlog' }); } });
+      draw();
+    })();
+  </script>
+</body>
+</html>

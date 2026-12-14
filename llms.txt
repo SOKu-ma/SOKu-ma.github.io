@@ -28,6 +28,11 @@
 - [Volleyball Scoreboard Keeper (English)](https://www.so-kuma.com/volleyball-scoreboard/): Volleyball score keeper app with an online scoreboard on the page.
 - [DartLog (English)](https://www.so-kuma.com/darts-checkout-calculator/): Darts practice log app with a double-out checkout calculator on the page.
 - [MotionTagger (English)](https://www.so-kuma.com/video-form-analysis/): App for comparing technique videos frame by frame.
+- [Baseball Batting Log (Español)](https://www.so-kuma.com/calculadora-promedio-bateo/): App de estadísticas de béisbol con calculadora de promedio de bateo y OPS.
+- [Baseball Lineup Maker (Español)](https://www.so-kuma.com/alineacion-beisbol/): App de alineaciones de béisbol con creador de alineaciones para imprimir.
+- [Volleyball Scoreboard Keeper (Español)](https://www.so-kuma.com/marcador-voleibol/): Marcador de voleibol online y app.
+- [Volleyball Scoreboard Keeper (Português)](https://www.so-kuma.com/placar-volei/): Placar de vôlei online e app.
+- [DartLog (Español)](https://www.so-kuma.com/cierres-dardos/): Calculadora de cierres de dardos y app de práctica.
 
 ## そのほか
 

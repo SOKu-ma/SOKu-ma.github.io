@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de promedio de bateo y OPS, y app de estadísticas de béisbol | Baseball Batting Log</title>
+  <meta name="description" content="Baseball Batting Log es una app que calcula automáticamente el promedio de bateo, el porcentaje de embasado, el slugging y el OPS a medida que registras cada turno al bate. También guarda gráficos de dispersión, resultados por zona de lanzamiento y estadísticas de pitcheo y fildeo. En esta página hay una calculadora gratuita de promedio de bateo y OPS.">
+  <link rel="canonical" href="https://www.so-kuma.com/calculadora-promedio-bateo/">
+  <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/batting-log/">
+  <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/batting-average-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://www.so-kuma.com/batting-log-ko/">
+  <link rel="alternate" hreflang="es" href="https://www.so-kuma.com/calculadora-promedio-bateo/">
+  <link rel="alternate" hreflang="x-default" href="https://www.so-kuma.com/batting-average-calculator/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="Calculadora de promedio de bateo y OPS | App Baseball Batting Log">
+  <meta property="og:description" content="Registra cada turno al bate y obtén AVG, OBP, SLG y OPS automáticamente. Calculadora gratuita en la página.">
+  <meta property="og:url" content="https://www.so-kuma.com/calculadora-promedio-bateo/">
+  <meta property="og:image" content="https://www.so-kuma.com/calculadora-promedio-bateo/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../lp.css?v=3adb1087c2">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Baseball Batting Log & Stats",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Registra turnos al bate y consulta promedio de bateo, porcentaje de embasado, slugging, OPS y otras estadísticas.",
+    "url": "https://www.so-kuma.com/calculadora-promedio-bateo/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Es gratis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Es gratis para empezar. Algunas funciones requieren un plan de pago; consulta los precios actuales en la app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué dispositivos funciona?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En teléfonos iPhone y Android. Instálala desde el App Store o Google Play."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dónde puedo avisar de un error o proponer una función?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usa el formulario de contacto de la app o la página de soporte."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="lp lp-batting">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="En esta página">
+      <a href="#calc" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="calc">Calculadora</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="features">Funciones</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="faq">Preguntas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/batting-log/icon.webp" alt="" width="56" height="56">
+          <span>Baseball Batting Log</span>
+        </p>
+        <h1>Registra tus turnos.<br>Mira tu AVG y tu OPS.</h1>
+        <p class="lead">
+          Toca hacia dónde fue la pelota y elige el resultado. La app calcula AVG, OBP, SLG y OPS por ti,
+          y los gráficos de dispersión y los resultados por zona muestran dónde eres fuerte y dónde no.
+        </p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6761696678?pt=122938945&amp;ct=lp_batting-log_es&amp;mt=8"
+             data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="ios"
+             data-umami-event-lang="es" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/app-store/es.svg" alt="Descárgalo en el App Store" height="48">
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.battinglogapp&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_batting-log_es"
+             data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="android"
+             data-umami-event-lang="es" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/google-play/es.png" alt="Disponible en Google Play" height="48">
+          </a>
+        </div>
+        <p class="note">Gratis para empezar. Disponible para iPhone y Android.</p>
+      </div>
+      <div class="hero-shot">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" data-rotator role="group" aria-roledescription="carrusel" aria-label="Pantallas de la app">
+          <img class="is-active" src="../apps/assets/batting-log/es/screen-1.webp" width="640" height="1280" alt="Pantalla de estadísticas con AVG, OBP, SLG y OPS">
+          <img data-src="../apps/assets/batting-log/es/screen-2.webp" width="640" height="1280" alt="Entrada: toca la dirección de la pelota y elige el resultado" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/es/screen-3.webp" width="640" height="1280" alt="Resultados por zona y tipo de lanzamiento" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/es/screen-4.webp" width="640" height="1280" alt="Gráfico de dispersión de las pelotas bateadas" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/es/screen-5.webp" width="640" height="1280" alt="Estadísticas compartidas con familia y compañeros" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/es/screen-6.webp" width="640" height="1280" alt="Tarjeta de estadísticas" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/es/screen-7.webp" width="640" height="1280" alt="Estadísticas de pitcheo" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/es/screen-8.webp" width="640" height="1280" alt="Detalle del turno con cuenta y corredores" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="Pausar el cambio de pantallas" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc" class="band">
+      <div class="band-inner">
+        <h2>Calculadora de promedio de bateo, OBP y OPS</h2>
+        <p class="section-lead">Introduce tus números y el resultado se actualiza al instante. Nada de lo que escribes se envía a ningún sitio.</p>
+
+        <div class="calc">
+          <form id="calc-form" class="calc-form" novalidate>
+            <label>Turnos al bate (AB)<input type="number" inputmode="numeric" min="0" step="1" name="ab" value="30"></label>
+            <label>Hits (H, total)<input type="number" inputmode="numeric" min="0" step="1" name="h" value="9"></label>
+            <label>Dobles (2B)<input type="number" inputmode="numeric" min="0" step="1" name="d" value="2"></label>
+            <label>Triples (3B)<input type="number" inputmode="numeric" min="0" step="1" name="t" value="0"></label>
+            <label>Jonrones (HR)<input type="number" inputmode="numeric" min="0" step="1" name="hr" value="1"></label>
+            <label>Bases por bolas (BB)<input type="number" inputmode="numeric" min="0" step="1" name="bb" value="4"></label>
+            <label>Golpeado (HBP)<input type="number" inputmode="numeric" min="0" step="1" name="hbp" value="1"></label>
+            <label>Elevados de sacrificio (SF)<input type="number" inputmode="numeric" min="0" step="1" name="sf" value="0"></label>
+          </form>
+          <div class="calc-result" aria-live="polite">
+            <dl>
+              <div><dt>AVG</dt><dd id="r-avg">—</dd></div>
+              <div><dt>OBP</dt><dd id="r-obp">—</dd></div>
+              <div><dt>SLG</dt><dd id="r-slg">—</dd></div>
+              <div class="main"><dt>OPS</dt><dd id="r-ops">—</dd></div>
+            </dl>
+            <p id="calc-error" class="calc-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="formulas">
+          <h3>Fórmulas</h3>
+          <dl>
+            <div><dt>AVG</dt><dd>Hits ÷ Turnos al bate</dd></div>
+            <div><dt>OBP</dt><dd>(Hits + Bases por bolas + Golpeados) ÷ (Turnos al bate + Bases por bolas + Golpeados + Elevados de sacrificio)</dd></div>
+            <div><dt>SLG</dt><dd>Bases totales ÷ Turnos al bate. Bases totales = Sencillos + Dobles × 2 + Triples × 3 + Jonrones × 4</dd></div>
+            <div><dt>OPS</dt><dd>OBP + SLG</dd></div>
+          </dl>
+          <p class="note">
+            Los turnos al bate son las apariciones al plato menos las bases por bolas, los golpeados, los toques y elevados de sacrificio y la interferencia del receptor.
+            Una base por bolas no cambia tu promedio de bateo, pero sube tu porcentaje de embasado.
+          </p>
+        </div>
+
+        <p class="calc-bridge">
+          Volver a contar después de cada partido lleva tiempo. Con Baseball Batting Log solo registras cada turno
+          y tus estadísticas se mantienen al día.
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Qué puedes hacer con Baseball Batting Log</h2>
+
+      <!-- 入力の流れ。input-demo.mp4 があれば動画を、なければ画像を見せる -->
+      <div class="demo">
+        <div class="demo-media">
+          <img id="demo-fallback" loading="lazy" src="../apps/assets/batting-log/es/screen-2.webp" width="640" height="1280" alt="Entrada: toca la dirección de la pelota y elige el resultado">
+          <video id="demo-video" hidden muted loop playsinline preload="metadata" width="720" height="1560"
+                 aria-label="Vídeo del registro de un turno: toca la dirección de la pelota y elige el resultado">
+            <source src="input-demo.webm" type="video/webm">
+            <source src="input-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="demo-copy">
+          <h3>Toca la dirección y elige el resultado</h3>
+          <ol>
+            <li>Toca en el diagrama del campo hacia dónde fue la pelota.</li>
+            <li>Elige el tipo de hit o de out.</li>
+            <li>El turno queda guardado y tus estadísticas se actualizan.</li>
+          </ol>
+        </div>
+      </div>
+
+      <ul class="feature-list">
+        <li><h3>Estadísticas calculadas por ti</h3><p>AVG, OBP, SLG y OPS se recalculan cada vez que registras un turno.</p></li>
+        <li><h3>El gráfico de dispersión muestra hacia dónde bateas</h3><p>Mira la dirección de cada pelota bateada sobre un diagrama del campo.</p></li>
+        <li><h3>Resultados por zona y tipo de lanzamiento</h3><p>La zona se divide en 25 casillas para el lanzamiento decisivo, y así ves tus puntos fuertes y débiles.</p></li>
+        <li><h3>Cuenta y corredores en cada turno</h3><p>Registra la cuenta de bolas y strikes, los corredores en base y la calidad del contacto en cada turno.</p></li>
+        <li><h3>También pitcheo y fildeo</h3><p>No solo bateo: registra tu pitcheo y tu fildeo en la misma app. Los lanzadores pueden ver efectividad, WHIP y más.</p></li>
+        <li><h3>Comparte con familia y compañeros</h3><p>Comparte tu registro para seguir las estadísticas de familiares y compañeros, o convierte tus números en una tarjeta para publicar.</p></li>
+      </ul>
+    </section>
+
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="Pantallas de la app">
+      <div class="shots-track">
+        <img loading="lazy" src="../apps/assets/batting-log/es/screen-3.webp" width="640" height="1280" alt="Resultados por zona y tipo de lanzamiento">
+        <img loading="lazy" src="../apps/assets/batting-log/es/screen-4.webp" width="640" height="1280" alt="Gráfico de dispersión de las pelotas bateadas">
+        <img loading="lazy" src="../apps/assets/batting-log/es/screen-5.webp" width="640" height="1280" alt="Estadísticas compartidas con familia y compañeros">
+        <img loading="lazy" src="../apps/assets/batting-log/es/screen-6.webp" width="640" height="1280" alt="Tarjeta de estadísticas">
+        <img loading="lazy" src="../apps/assets/batting-log/es/screen-7.webp" width="640" height="1280" alt="Estadísticas de pitcheo">
+        <img loading="lazy" src="../apps/assets/batting-log/es/screen-8.webp" width="640" height="1280" alt="Detalle del turno con cuenta y corredores">
+      </div>
+    </div>
+
+    <section id="faq" class="faq">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="price">¿Es gratis?</summary>
+        <p>Es gratis para empezar. Algunas funciones requieren un plan de pago; consulta los precios actuales en la app.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="device">¿En qué dispositivos funciona?</summary>
+        <p>En teléfonos iPhone y Android. Instálala desde el App Store o Google Play.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="contact">¿Dónde puedo avisar de un error o proponer una función?</summary>
+        <p>Usa el formulario de contacto de la app o la <a href="../support/">página de soporte</a>.</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>¿Empezamos a registrar desde tu próximo partido?</h2>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6761696678?pt=122938945&amp;ct=lp_batting-log_es&amp;mt=8"
+           data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="ios"
+           data-umami-event-lang="es" data-umami-event-from="lp_footer" data-umami-event-region="global">
+          <img loading="lazy" src="../apps/assets/badges/app-store/es.svg" alt="Descárgalo en el App Store" height="48">
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.battinglogapp&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_batting-log_es"
+           data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="android"
+           data-umami-event-lang="es" data-umami-event-from="lp_footer" data-umami-event-region="global">
+          <img loading="lazy" src="../apps/assets/badges/google-play/es.png" alt="Disponible en Google Play" height="48">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="lp-related" aria-labelledby="related-h">
+    <h2 id="related-h">Más apps de SO-KUMA Labs</h2>
+    <ul>
+      <li><a href="../alineacion-futbol/" data-umami-event="related_click" data-umami-event-app="batting-log" data-umami-event-to="alineacion-futbol"><b>Starting XI</b><span>Alineaciones de fútbol y pizarra táctica</span></a></li>
+      <li><a href="../alineacion-beisbol/" data-umami-event="related_click" data-umami-event-app="batting-log" data-umami-event-to="alineacion-beisbol"><b>Baseball Lineup Maker</b><span>Alineación de béisbol para imprimir</span></a></li>
+      <li><a href="../marcador-voleibol/" data-umami-event="related_click" data-umami-event-app="batting-log" data-umami-event-to="marcador-voleibol"><b>Volleyball Scoreboard Keeper</b><span>Marcador de voleibol online</span></a></li>
+      <li><a href="../cierres-dardos/" data-umami-event="related_click" data-umami-event-app="batting-log" data-umami-event-to="cierres-dardos"><b>DartLog</b><span>Calculadora de cierres de dardos</span></a></li>
+    </ul>
+  </nav>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=batting-log&amp;lang=es">Más apps</a>
+      <a href="../privacy/">Política de privacidad</a>
+      <a href="../support/">Soporte</a>
+    </p>
+    <p class="lp-langs"><a href="../batting-log/" hreflang="ja" lang="ja">日本語</a><a href="../batting-average-calculator/" hreflang="en" lang="en">English</a><a href="../batting-log-ko/" hreflang="ko" lang="ko">한국어</a><a href="../calculadora-promedio-bateo/" hreflang="es" lang="es" aria-current="page">Español</a></p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script src="../lp.js?v=5114e5d25b"></script>
+  <script>
+    // 打率・出塁率・長打率・OPS の計算。入力はこのページの中だけで使い、どこにも送らない。
+    (function () {
+      var form = document.getElementById('calc-form');
+      var error = document.getElementById('calc-error');
+      var out = {
+        avg: document.getElementById('r-avg'), obp: document.getElementById('r-obp'),
+        slg: document.getElementById('r-slg'), ops: document.getElementById('r-ops')
+      };
+      var tracked = false;
+
+      function rate(value) {
+        if (!isFinite(value)) return '—';
+        var text = value.toFixed(3);
+        return value < 1 ? text.slice(1) : text; // .301 の形。1.000 以上はそのまま
+      }
+      function read(name) {
+        var raw = form.elements[name].value.trim();
+        if (raw === '') return 0;
+        var n = Number(raw);
+        return Number.isInteger(n) && n >= 0 ? n : NaN;
+      }
+      function show(message) {
+        error.hidden = !message;
+        error.textContent = message || '';
+        if (message) Object.keys(out).forEach(function (k) { out[k].textContent = '—'; });
+      }
+      function update() {
+        var v = {};
+        ['ab', 'h', 'd', 't', 'hr', 'bb', 'hbp', 'sf'].forEach(function (k) { v[k] = read(k); });
+        if (Object.keys(v).some(function (k) { return isNaN(v[k]); })) return show('Introduce números enteros de 0 o más.');
+        if (v.h > v.ab) return show('Los hits no pueden superar los turnos al bate.');
+        if (v.d + v.t + v.hr > v.h) return show('Dobles, triples y jonrones juntos no pueden superar los hits.');
+        show('');
+        var totalBases = v.h + v.d + 2 * v.t + 3 * v.hr;
+        var avg = v.ab ? v.h / v.ab : NaN;
+        var slg = v.ab ? totalBases / v.ab : NaN;
+        var pa = v.ab + v.bb + v.hbp + v.sf;
+        var obp = pa ? (v.h + v.bb + v.hbp) / pa : NaN;
+        out.avg.textContent = rate(avg);
+        out.obp.textContent = rate(obp);
+        out.slg.textContent = rate(slg);
+        out.ops.textContent = rate(obp + slg);
+      }
+      form.addEventListener('input', function () {
+        update();
+        if (!tracked && window.umami) { tracked = true; window.umami.track('calc_used', { app: 'batting-log' }); }
+      });
+      update();
+    })();
+
+    // 入力の動画。ファイルが再生できるときだけ画像と入れ替える。
+    (function () {
+      var video = document.getElementById('demo-video');
+      var fallback = document.getElementById('demo-fallback');
+      if (!video || !fallback) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      video.addEventListener('canplay', function () {
+        video.hidden = false; fallback.hidden = true;
+        if (reduce) { video.controls = true; return; } // 動きを減らす設定では自動再生しない
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { video.play().catch(function () {}); } else { video.pause(); } });
+          }, { threshold: 0.4 }).observe(video);
+        } else { video.play().catch(function () {}); }
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>

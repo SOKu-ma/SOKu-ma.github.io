@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Creador de alineaciones de béisbol para imprimir y app | Baseball Lineup Maker</title>
+  <meta name="description" content="Crea la alineación de béisbol en esta página e imprímela al momento: solo introduce el orden al bate, las posiciones, los dorsales y los nombres. La app Baseball Lineup Maker admite además BD, EH y órdenes de 10 o más bateadores, y comparte la alineación como imagen.">
+  <link rel="canonical" href="https://www.so-kuma.com/alineacion-beisbol/">
+  <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/baseball-order/">
+  <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/baseball-lineup-card/">
+  <link rel="alternate" hreflang="ko" href="https://www.so-kuma.com/baseball-lineup-ko/">
+  <link rel="alternate" hreflang="es" href="https://www.so-kuma.com/alineacion-beisbol/">
+  <link rel="alternate" hreflang="x-default" href="https://www.so-kuma.com/baseball-lineup-card/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="Baseball Lineup Maker | Alineación para imprimir y app">
+  <meta property="og:description" content="Introduce el orden al bate, las posiciones y los dorsales e imprime tu alineación. La app también la comparte como imagen.">
+  <meta property="og:url" content="https://www.so-kuma.com/alineacion-beisbol/">
+  <meta property="og:image" content="https://www.so-kuma.com/alineacion-beisbol/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../lp.css?v=3adb1087c2">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Baseball Lineup Maker",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Crea y comparte órdenes al bate y alineaciones de béisbol.",
+    "url": "https://www.so-kuma.com/alineacion-beisbol/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Es gratis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Es gratis para empezar. Algunas funciones, como los temas de diseño, se desbloquean con una compra única de Premium; consulta los precios actuales en la app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Admite BD, EH y órdenes de 10 o más bateadores?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Puedes crear alineaciones con BD o EH y órdenes al bate de 10 o más jugadores."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué dispositivos funciona?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En teléfonos iPhone y Android. Instálala desde el App Store o Google Play."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dónde puedo avisar de un error o proponer una función?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usa el formulario de contacto de la app o la página de soporte."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="lp lp-order">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="En esta página">
+      <a href="#order" data-umami-event="lp_nav" data-umami-event-app="baseball-order" data-umami-event-to="order">Alineación</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="baseball-order" data-umami-event-to="features">Funciones</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="baseball-order" data-umami-event-to="faq">Preguntas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/baseball-order/icon.webp" alt="" width="56" height="56">
+          <span>Baseball Lineup Maker</span>
+        </p>
+        <h1>Tu alineación,<br>hecha en el móvil.</h1>
+        <p class="lead">
+          Elige el orden al bate y las posiciones y tendrás una alineación clara y fácil de leer.
+          Admite BD, EH y órdenes de 10 o más bateadores, y puedes compartir la alineación con el equipo como imagen.
+        </p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6754637753?pt=122938945&amp;ct=lp_baseball-order_es&amp;mt=8"
+             data-umami-event="store_click" data-umami-event-app="baseball-order" data-umami-event-store="ios"
+             data-umami-event-lang="es" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/app-store/es.svg" alt="Descárgalo en el App Store" height="48">
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.baseballordermaker&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_baseball-order_es"
+             data-umami-event="store_click" data-umami-event-app="baseball-order" data-umami-event-store="android"
+             data-umami-event-lang="es" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/google-play/es.png" alt="Disponible en Google Play" height="48">
+          </a>
+        </div>
+        <p class="note">Gratis para empezar. Disponible para iPhone y Android.</p>
+      </div>
+      <div class="hero-shot">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" data-rotator role="group" aria-roledescription="carrusel" aria-label="Pantallas de la app">
+          <img class="is-active" src="../apps/assets/baseball-order/screen-1.webp" width="640" height="1138" alt="Alineación con los uniformes en cada posición">
+          <img data-src="../apps/assets/baseball-order/screen-2.webp" width="640" height="1138" alt="Edición del orden al bate y las posiciones" aria-hidden="true">
+          <img data-src="../apps/assets/baseball-order/screen-3.webp" width="640" height="1138" alt="Creación de una alineación desde la plantilla guardada" aria-hidden="true">
+          <img data-src="../apps/assets/baseball-order/screen-4.webp" width="640" height="1138" alt="Creación de un equipo y ajuste del uniforme" aria-hidden="true">
+          <img data-src="../apps/assets/baseball-order/screen-5.webp" width="640" height="1138" alt="Compartir la imagen de la alineación" aria-hidden="true">
+          <img data-src="../apps/assets/baseball-order/screen-6.webp" width="640" height="1138" alt="Alineación con un tema de diseño" aria-hidden="true">
+          <img data-src="../apps/assets/baseball-order/screen-7.webp" width="640" height="1138" alt="Pantalla de presentación de la alineación" aria-hidden="true">
+          <img data-src="../apps/assets/baseball-order/screen-8.webp" width="640" height="1138" alt="Lista con orden, posición y dorsal" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="Pausar el cambio de pantallas" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="band">
+      <div class="band-inner">
+        <h2 class="no-print">Crea e imprime una alineación</h2>
+        <p class="section-lead no-print">Introduce la posición, el dorsal y el nombre de cada turno del orden y pulsa Imprimir para sacarla en una página. Nada de lo que escribes se envía a ningún sitio, y se borra al cerrar esta página.</p>
+
+        <form id="order-form" class="order-sheet" novalidate>
+          <div class="order-head">
+            <label>Equipo<input name="team" maxlength="30"></label>
+            <label>Rival<input name="opponent" maxlength="30"></label>
+            <label>Fecha<input name="date" maxlength="20" placeholder="p. ej., 21 mar"></label>
+          </div>
+          <table class="order-table">
+            <thead>
+              <tr><th scope="col">Orden</th><th scope="col">Pos.</th><th scope="col">N.º</th><th scope="col">Jugador</th></tr>
+            </thead>
+            <tbody id="order-rows">
+              <tr>
+                <th scope="row">1</th>
+                <td><select name="pos1" aria-label="Posición del bateador 1"><option></option><option>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option selected>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num1" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 1"></td>
+                <td><input name="name1" maxlength="20" aria-label="Nombre del bateador 1"></td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td><select name="pos2" aria-label="Posición del bateador 2"><option></option><option>P</option><option>C</option><option>1B</option><option selected>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num2" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 2"></td>
+                <td><input name="name2" maxlength="20" aria-label="Nombre del bateador 2"></td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td><select name="pos3" aria-label="Posición del bateador 3"><option></option><option>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option selected>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num3" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 3"></td>
+                <td><input name="name3" maxlength="20" aria-label="Nombre del bateador 3"></td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td><select name="pos4" aria-label="Posición del bateador 4"><option></option><option>P</option><option>C</option><option selected>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num4" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 4"></td>
+                <td><input name="name4" maxlength="20" aria-label="Nombre del bateador 4"></td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td><select name="pos5" aria-label="Posición del bateador 5"><option></option><option>P</option><option>C</option><option>1B</option><option>2B</option><option selected>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num5" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 5"></td>
+                <td><input name="name5" maxlength="20" aria-label="Nombre del bateador 5"></td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td><select name="pos6" aria-label="Posición del bateador 6"><option></option><option>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option selected>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num6" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 6"></td>
+                <td><input name="name6" maxlength="20" aria-label="Nombre del bateador 6"></td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td><select name="pos7" aria-label="Posición del bateador 7"><option></option><option>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option selected>RF</option><option>DH</option></select></td>
+                <td><input name="num7" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 7"></td>
+                <td><input name="name7" maxlength="20" aria-label="Nombre del bateador 7"></td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td><select name="pos8" aria-label="Posición del bateador 8"><option></option><option>P</option><option selected>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num8" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 8"></td>
+                <td><input name="name8" maxlength="20" aria-label="Nombre del bateador 8"></td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td><select name="pos9" aria-label="Posición del bateador 9"><option></option><option selected>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option></select></td>
+                <td><input name="num9" inputmode="numeric" maxlength="3" aria-label="Dorsal del bateador 9"></td>
+                <td><input name="name9" maxlength="20" aria-label="Nombre del bateador 9"></td>
+              </tr>
+              <tr id="pitcher-row" hidden>
+                <th scope="row">P</th>
+                <td>P</td>
+                <td><input name="numP" inputmode="numeric" maxlength="3" aria-label="Dorsal del lanzador"></td>
+                <td><input name="nameP" maxlength="20" aria-label="Nombre del lanzador"></td>
+              </tr>
+            </tbody>
+          </table>
+          <label class="order-check no-print"><input type="checkbox" id="use-dh"> Usar BD (bateador designado): añade una fila para el lanzador, que no batea</label>
+          <label class="order-bench">Banca<textarea name="bench" rows="4" placeholder="Un jugador por línea, p. ej., 10 García"></textarea></label>
+          <p class="order-actions no-print">
+            <button type="button" id="order-print" class="order-button">Imprimir</button>
+            <button type="reset" class="order-button is-sub">Borrar</button>
+          </p>
+        </form>
+
+        <div class="formulas no-print">
+          <h3>Cómo rellenar una alineación</h3>
+          <dl>
+            <div><dt>Orden</dt><dd>Empezando por el primer bateador, escribe la posición, el dorsal y el nombre de cada jugador.</dd></div>
+            <div><dt>Posiciones</dt><dd>P (1), C (2), 1B (3), 2B (4), 3B (5), SS (6), LF (7), CF (8), RF (9). Los números entre paréntesis son los de anotación.</dd></div>
+            <div><dt>BD</dt><dd>Si usas bateador designado, pon BD (DH) en el orden al bate y anota al lanzador, que no batea, en una fila aparte.</dd></div>
+            <div><dt>Banca</dt><dd>Anota a los suplentes con su dorsal y su nombre.</dd></div>
+          </dl>
+          <p class="note">
+            Las ligas y los torneos suelen fijar su propio formato de alineación y el número de copias que hay que entregar. En partidos oficiales, consulta el reglamento.
+          </p>
+        </div>
+
+        <p class="calc-bridge no-print">
+          En la app Baseball Lineup Maker creas las alineaciones eligiendo entre los jugadores guardados.
+          Admite EH y órdenes de 10 o más bateadores, y comparte la alineación terminada como imagen.
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Qué puedes hacer con Baseball Lineup Maker</h2>
+      <ul class="feature-list">
+        <li><h3>Crea una alineación en un momento</h3><p>Elige el orden al bate y las posiciones y la alineación está lista. Admite BD, EH y órdenes de 10 o más.</p></li>
+        <li><h3>Cambia el orden y las posiciones cuando quieras</h3><p>Selecciona a un jugador y cambia su turno o su posición al momento.</p></li>
+        <li><h3>Parte de tu plantilla guardada</h3><p>Guarda a tus jugadores una vez y crea cada alineación eligiendo de la lista.</p></li>
+        <li><h3>Cada equipo por separado</h3><p>Añade equipos y define el color del uniforme y del dorsal de cada uno.</p></li>
+        <li><h3>Comparte con el equipo como imagen</h3><p>Convierte la alineación en una imagen y envíala al grupo del equipo.</p></li>
+        <li><h3>Anuncia la alineación con emoción</h3><p>Una pantalla de presentación anuncia el orden jugador a jugador antes del partido.</p></li>
+        <li><h3>Elige un tema de diseño</h3><p>Los temas tipo periódico, moderno y formal están disponibles con Premium.</p></li>
+      </ul>
+    </section>
+
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="Pantallas de la app">
+      <div class="shots-track">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-2.webp" width="640" height="1138" alt="Edición del orden al bate y las posiciones">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-3.webp" width="640" height="1138" alt="Creación de una alineación desde la plantilla guardada">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-4.webp" width="640" height="1138" alt="Creación de un equipo y ajuste del uniforme">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-5.webp" width="640" height="1138" alt="Compartir la imagen de la alineación">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-6.webp" width="640" height="1138" alt="Alineación con un tema de diseño">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-7.webp" width="640" height="1138" alt="Pantalla de presentación de la alineación">
+        <img loading="lazy" src="../apps/assets/baseball-order/screen-8.webp" width="640" height="1138" alt="Lista con orden, posición y dorsal">
+      </div>
+    </div>
+
+    <section id="faq" class="faq">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="baseball-order" data-umami-event-q="price">¿Es gratis?</summary>
+        <p>Es gratis para empezar. Algunas funciones, como los temas de diseño, se desbloquean con una compra única de Premium; consulta los precios actuales en la app.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="baseball-order" data-umami-event-q="dh">¿Admite BD, EH y órdenes de 10 o más bateadores?</summary>
+        <p>Sí. Puedes crear alineaciones con BD o EH y órdenes al bate de 10 o más jugadores.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="baseball-order" data-umami-event-q="device">¿En qué dispositivos funciona?</summary>
+        <p>En teléfonos iPhone y Android. Instálala desde el App Store o Google Play.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="baseball-order" data-umami-event-q="contact">¿Dónde puedo avisar de un error o proponer una función?</summary>
+        <p>Usa el formulario de contacto de la app o la <a href="../support/">página de soporte</a>.</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>¿Preparamos la alineación del próximo partido?</h2>
+      <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6754637753?pt=122938945&amp;ct=lp_baseball-order_es&amp;mt=8"
+             data-umami-event="store_click" data-umami-event-app="baseball-order" data-umami-event-store="ios"
+             data-umami-event-lang="es" data-umami-event-from="lp_footer" data-umami-event-region="global">
+            <img loading="lazy" src="../apps/assets/badges/app-store/es.svg" alt="Descárgalo en el App Store" height="48">
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.baseballordermaker&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_baseball-order_es"
+             data-umami-event="store_click" data-umami-event-app="baseball-order" data-umami-event-store="android"
+             data-umami-event-lang="es" data-umami-event-from="lp_footer" data-umami-event-region="global">
+            <img loading="lazy" src="../apps/assets/badges/google-play/es.png" alt="Disponible en Google Play" height="48">
+          </a>
+        </div>
+    </section>
+  </main>
+
+  <nav class="lp-related" aria-labelledby="related-h">
+    <h2 id="related-h">Más apps de SO-KUMA Labs</h2>
+    <ul>
+      <li><a href="../alineacion-futbol/" data-umami-event="related_click" data-umami-event-app="baseball-order" data-umami-event-to="alineacion-futbol"><b>Starting XI</b><span>Alineaciones de fútbol y pizarra táctica</span></a></li>
+      <li><a href="../calculadora-promedio-bateo/" data-umami-event="related_click" data-umami-event-app="baseball-order" data-umami-event-to="calculadora-promedio-bateo"><b>Baseball Batting Log</b><span>Calculadora de promedio de bateo y OPS</span></a></li>
+      <li><a href="../marcador-voleibol/" data-umami-event="related_click" data-umami-event-app="baseball-order" data-umami-event-to="marcador-voleibol"><b>Volleyball Scoreboard Keeper</b><span>Marcador de voleibol online</span></a></li>
+      <li><a href="../cierres-dardos/" data-umami-event="related_click" data-umami-event-app="baseball-order" data-umami-event-to="cierres-dardos"><b>DartLog</b><span>Calculadora de cierres de dardos</span></a></li>
+    </ul>
+  </nav>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=baseball-order&amp;lang=es">Más apps</a>
+      <a href="../privacy/">Política de privacidad</a>
+      <a href="../support/">Soporte</a>
+    </p>
+    <p class="lp-langs"><a href="../baseball-order/" hreflang="ja" lang="ja">日本語</a><a href="../baseball-lineup-card/" hreflang="en" lang="en">English</a><a href="../baseball-lineup-ko/" hreflang="ko" lang="ko">한국어</a><a href="../alineacion-beisbol/" hreflang="es" lang="es" aria-current="page">Español</a></p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script src="../lp.js?v=5114e5d25b"></script>
+  <script>
+    // オーダー表の作成と印刷。入力はこのページの中だけで使い、どこにも送らず、保存もしない。
+    (function () {
+      var form = document.getElementById('order-form');
+      var dh = document.getElementById('use-dh');
+      var pitcherRow = document.getElementById('pitcher-row');
+      var tracked = false;
+      function syncDh() { pitcherRow.hidden = !dh.checked; }
+      dh.addEventListener('change', syncDh);
+      form.addEventListener('reset', function () { setTimeout(syncDh, 0); });
+      form.addEventListener('input', function () {
+        if (!tracked && window.umami) { tracked = true; window.umami.track('order_tool_used', { app: 'baseball-order' }); }
+      });
+      document.getElementById('order-print').addEventListener('click', function () {
+        if (window.umami) window.umami.track('order_print', { app: 'baseball-order' });
+        window.print();
+      });
+      syncDh();
+    })();
+  </script>
+</body>
+</html>

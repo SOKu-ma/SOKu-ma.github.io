@@ -1088,8 +1088,9 @@
       "landing": {
         "ja": "../batting-log/",
         "en": "../batting-average-calculator/",
-        "en-GB": "../batting-average-calculator/",
-        "ko": "../batting-log-ko/"
+        "ko": "../batting-log-ko/",
+        "es": "../calculadora-promedio-bateo/",
+        "en-GB": "../batting-average-calculator/"
       }
     },
     {
@@ -1196,6 +1197,7 @@
         "ja": "../baseball-order/",
         "en": "../baseball-lineup-card/",
         "ko": "../baseball-lineup-ko/",
+        "es": "../alineacion-beisbol/",
         "en-GB": "../baseball-lineup-card/"
       }
     },
@@ -1623,6 +1625,7 @@
       "landing": {
         "ja": "../dartlog/",
         "en": "../darts-checkout-calculator/",
+        "es": "../cierres-dardos/",
         "en-GB": "../darts-checkout-calculator/"
       }
     },
@@ -1822,6 +1825,8 @@
       "landing": {
         "ja": "../volley-scoreboard/",
         "en": "../volleyball-scoreboard/",
+        "es": "../marcador-voleibol/",
+        "pt-BR": "../placar-volei/",
         "en-GB": "../volleyball-scoreboard/"
       }
     },
