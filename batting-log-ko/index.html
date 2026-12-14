@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>타율·OPS 계산기와 야구 기록 앱 | 타격 기록</title>
+  <meta name="description" content="타격 기록은 타석 결과를 기록하기만 하면 타율·출루율·장타율·OPS를 자동으로 계산해 주는 앱입니다. 타구 방향 스프레이 차트, 코스별 성적, 투수·수비 성적도 기록할 수 있습니다. 이 페이지에서는 타율·OPS 계산기도 바로 쓸 수 있습니다.">
+  <link rel="canonical" href="https://www.so-kuma.com/batting-log-ko/">
+  <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/batting-log/">
+  <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/batting-average-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://www.so-kuma.com/batting-log-ko/">
+  <link rel="alternate" hreflang="x-default" href="https://www.so-kuma.com/batting-average-calculator/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="타율·OPS 계산기 | 야구 기록 앱 타격 기록">
+  <meta property="og:description" content="타석을 기록하기만 하면 타율·출루율·장타율·OPS를 자동으로 계산. 타율·OPS 계산기도 쓸 수 있습니다.">
+  <meta property="og:url" content="https://www.so-kuma.com/batting-log-ko/">
+  <meta property="og:image" content="https://www.so-kuma.com/batting-log-ko/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../lp.css?v=3adb1087c2">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "타격 기록",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "타석 결과를 기록하고 타율·출루율·장타율·OPS 등 타격 성적을 확인할 수 있는 앱.",
+    "url": "https://www.so-kuma.com/batting-log-ko/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "무료로 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "무료로 시작할 수 있습니다. 일부 기능은 유료 플랜에서 쓸 수 있습니다. 요금은 앱에서 확인해 주세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "어떤 기기에서 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "iPhone과 Android 스마트폰에서 쓸 수 있습니다. App Store 또는 Google Play에서 설치해 주세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "오류나 요청 사항은 어디로 보내면 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "앱 안의 문의 양식 또는 지원 페이지로 연락해 주세요."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="lp lp-batting">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="페이지 내 링크">
+      <a href="#calc" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="calc">계산기</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="features">기능</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="batting-log" data-umami-event-to="faq">자주 묻는 질문</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/batting-log/icon.webp" alt="" width="56" height="56">
+          <span>타격 기록</span>
+        </p>
+        <h1>타석을 기록하기만 하면,<br>타율도 OPS도 한눈에.</h1>
+        <p class="lead">
+          타구 방향을 탭하고 결과를 고르기만 하면 됩니다. 타율·출루율·장타율·OPS를 자동으로 계산하고,
+          스프레이 차트와 코스별 성적으로 강점과 약점을 확인할 수 있습니다.
+        </p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6761696678?pt=122938945&amp;ct=lp_batting-log_ko&amp;mt=8"
+             data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="ios"
+             data-umami-event-lang="ko" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/app-store/ko.svg" alt="App Store에서 다운로드" height="48">
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.battinglogapp&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_batting-log_ko"
+             data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="android"
+             data-umami-event-lang="ko" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/google-play/ko.png" alt="Google Play에서 다운로드" height="48">
+          </a>
+        </div>
+        <p class="note">무료로 시작할 수 있습니다. iPhone·Android 지원.</p>
+      </div>
+      <div class="hero-shot">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" data-rotator role="group" aria-roledescription="캐러셀" aria-label="앱 화면">
+          <img class="is-active" src="../apps/assets/batting-log/ko/screen-1.webp" width="640" height="1280" alt="타율·출루율·장타율·OPS가 나오는 성적 화면">
+          <img data-src="../apps/assets/batting-log/ko/screen-2.webp" width="640" height="1280" alt="타구 방향을 탭하고 결과를 고르는 입력 화면" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ko/screen-3.webp" width="640" height="1280" alt="결정구의 코스별·구종별 성적" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ko/screen-4.webp" width="640" height="1280" alt="타구 경향을 보여 주는 스프레이 차트" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ko/screen-5.webp" width="640" height="1280" alt="가족·팀 동료와 성적 공유" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ko/screen-6.webp" width="640" height="1280" alt="성적 카드 이미지" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ko/screen-7.webp" width="640" height="1280" alt="투수 성적 화면" aria-hidden="true">
+          <img data-src="../apps/assets/batting-log/ko/screen-8.webp" width="640" height="1280" alt="볼카운트와 주자를 기록하는 타석 상세 화면" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="화면 전환 멈추기" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc" class="band">
+      <div class="band-inner">
+        <h2>타율·출루율·OPS 계산기</h2>
+        <p class="section-lead">숫자를 입력하면 바로 계산됩니다. 입력한 내용은 어디에도 전송되지 않습니다.</p>
+
+        <div class="calc">
+          <form id="calc-form" class="calc-form" novalidate>
+            <label>타수<input type="number" inputmode="numeric" min="0" step="1" name="ab" value="30"></label>
+            <label>안타(합계)<input type="number" inputmode="numeric" min="0" step="1" name="h" value="9"></label>
+            <label>2루타<input type="number" inputmode="numeric" min="0" step="1" name="d" value="2"></label>
+            <label>3루타<input type="number" inputmode="numeric" min="0" step="1" name="t" value="0"></label>
+            <label>홈런<input type="number" inputmode="numeric" min="0" step="1" name="hr" value="1"></label>
+            <label>볼넷<input type="number" inputmode="numeric" min="0" step="1" name="bb" value="4"></label>
+            <label>몸에 맞는 공<input type="number" inputmode="numeric" min="0" step="1" name="hbp" value="1"></label>
+            <label>희생플라이<input type="number" inputmode="numeric" min="0" step="1" name="sf" value="0"></label>
+          </form>
+          <div class="calc-result" aria-live="polite">
+            <dl>
+              <div><dt>타율</dt><dd id="r-avg">—</dd></div>
+              <div><dt>출루율</dt><dd id="r-obp">—</dd></div>
+              <div><dt>장타율</dt><dd id="r-slg">—</dd></div>
+              <div class="main"><dt>OPS</dt><dd id="r-ops">—</dd></div>
+            </dl>
+            <p id="calc-error" class="calc-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="formulas">
+          <h3>계산식</h3>
+          <dl>
+            <div><dt>타율</dt><dd>안타 ÷ 타수</dd></div>
+            <div><dt>출루율</dt><dd>(안타 + 볼넷 + 몸에 맞는 공) ÷ (타수 + 볼넷 + 몸에 맞는 공 + 희생플라이)</dd></div>
+            <div><dt>장타율</dt><dd>루타 ÷ 타수. 루타 = 1루타 + 2루타×2 + 3루타×3 + 홈런×4</dd></div>
+            <div><dt>OPS</dt><dd>출루율 + 장타율</dd></div>
+          </dl>
+          <p class="note">
+            타수는 타석에서 볼넷·몸에 맞는 공·희생번트·희생플라이·타격 방해 등을 뺀 수입니다.
+            볼넷을 얻어도 타율은 변하지 않지만 출루율은 올라갑니다.
+          </p>
+        </div>
+
+        <p class="calc-bridge">
+          경기마다 다시 계산하는 것은 번거롭습니다. 타격 기록이라면 타석을 기록해 나가기만 해도
+          성적이 자동으로 정리됩니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>타격 기록으로 할 수 있는 것</h2>
+
+      <!-- 入力の流れ。input-demo.mp4 があれば動画を、なければ画像を見せる -->
+      <div class="demo">
+        <div class="demo-media">
+          <img id="demo-fallback" loading="lazy" src="../apps/assets/batting-log/ko/screen-2.webp" width="640" height="1280" alt="타구 방향을 탭하고 결과를 고르는 입력 화면">
+          <video id="demo-video" hidden muted loop playsinline preload="metadata" width="720" height="1560"
+                 aria-label="타구 방향을 탭하고 결과를 골라 한 타석을 기록하는 조작 영상">
+            <source src="input-demo.webm" type="video/webm">
+            <source src="input-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="demo-copy">
+          <h3>방향을 탭하고 결과를 고르기만 하면 끝</h3>
+          <ol>
+            <li>그라운드 그림에서 타구가 날아간 방향을 탭합니다.</li>
+            <li>안타나 아웃의 종류를 고릅니다.</li>
+            <li>한 타석의 기록이 끝나고 성적에 반영됩니다.</li>
+          </ol>
+        </div>
+      </div>
+
+      <ul class="feature-list">
+        <li><h3>성적은 자동으로 계산</h3><p>타율·출루율·장타율·OPS를 기록할 때마다 다시 계산합니다.</p></li>
+        <li><h3>스프레이 차트로 타구 경향 확인</h3><p>타구가 어느 방향으로 날아가는지 그라운드 그림에 모아서 보여 줍니다.</p></li>
+        <li><h3>코스·구종별 성적</h3><p>결정구의 코스를 25칸으로 나누어 강한 코스와 약한 코스를 확인할 수 있습니다.</p></li>
+        <li><h3>볼카운트와 주자도 타석마다 기록</h3><p>볼카운트, 주자 상황, 타구의 질 등을 타석마다 기록할 수 있습니다.</p></li>
+        <li><h3>투수 성적·수비 성적도 지원</h3><p>타격뿐 아니라 던졌을 때와 수비했을 때의 성적도 같은 앱에서 기록할 수 있습니다. 투수는 평균자책점과 WHIP 등도 확인할 수 있습니다.</p></li>
+        <li><h3>가족·팀 동료와 공유</h3><p>기록을 공유해서 가족이나 팀 동료의 성적도 볼 수 있습니다. 성적을 카드 이미지로 만들어 공유할 수도 있습니다.</p></li>
+      </ul>
+    </section>
+
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="앱 화면">
+      <div class="shots-track">
+        <img loading="lazy" src="../apps/assets/batting-log/ko/screen-3.webp" width="640" height="1280" alt="결정구의 코스별·구종별 성적">
+        <img loading="lazy" src="../apps/assets/batting-log/ko/screen-4.webp" width="640" height="1280" alt="타구 경향을 보여 주는 스프레이 차트">
+        <img loading="lazy" src="../apps/assets/batting-log/ko/screen-5.webp" width="640" height="1280" alt="가족·팀 동료와 성적 공유">
+        <img loading="lazy" src="../apps/assets/batting-log/ko/screen-6.webp" width="640" height="1280" alt="성적 카드 이미지">
+        <img loading="lazy" src="../apps/assets/batting-log/ko/screen-7.webp" width="640" height="1280" alt="투수 성적 화면">
+        <img loading="lazy" src="../apps/assets/batting-log/ko/screen-8.webp" width="640" height="1280" alt="볼카운트와 주자를 기록하는 타석 상세 화면">
+      </div>
+    </div>
+
+    <section id="faq" class="faq">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="price">무료로 쓸 수 있나요?</summary>
+        <p>무료로 시작할 수 있습니다. 일부 기능은 유료 플랜에서 쓸 수 있습니다. 요금은 앱에서 확인해 주세요.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="device">어떤 기기에서 쓸 수 있나요?</summary>
+        <p>iPhone과 Android 스마트폰에서 쓸 수 있습니다. App Store 또는 Google Play에서 설치해 주세요.</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="batting-log" data-umami-event-q="contact">오류나 요청 사항은 어디로 보내면 되나요?</summary>
+        <p>앱 안의 문의 양식 또는 <a href="../support/">지원 페이지</a>로 연락해 주세요.</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>다음 경기부터 기록을 시작해 보세요.</h2>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6761696678?pt=122938945&amp;ct=lp_batting-log_ko&amp;mt=8"
+           data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="ios"
+           data-umami-event-lang="ko" data-umami-event-from="lp_footer" data-umami-event-region="global">
+          <img loading="lazy" src="../apps/assets/badges/app-store/ko.svg" alt="App Store에서 다운로드" height="48">
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.battinglogapp&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_batting-log_ko"
+           data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="android"
+           data-umami-event-lang="ko" data-umami-event-from="lp_footer" data-umami-event-region="global">
+          <img loading="lazy" src="../apps/assets/badges/google-play/ko.png" alt="Google Play에서 다운로드" height="48">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=batting-log&amp;lang=ko">다른 앱</a>
+      <a href="../privacy/">개인정보 처리방침</a>
+      <a href="../support/">지원</a>
+    </p>
+    <p class="lp-langs"><a href="../batting-log/" hreflang="ja" lang="ja">日本語</a><a href="../batting-average-calculator/" hreflang="en" lang="en">English</a><a href="../batting-log-ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a></p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script src="../lp.js?v=5114e5d25b"></script>
+  <script>
+    // 打率・出塁率・長打率・OPS の計算。入力はこのページの中だけで使い、どこにも送らない。
+    (function () {
+      var form = document.getElementById('calc-form');
+      var error = document.getElementById('calc-error');
+      var out = {
+        avg: document.getElementById('r-avg'), obp: document.getElementById('r-obp'),
+        slg: document.getElementById('r-slg'), ops: document.getElementById('r-ops')
+      };
+      var tracked = false;
+
+      function rate(value) {
+        if (!isFinite(value)) return '—';
+        var text = value.toFixed(3);
+        return value < 1 ? text.slice(1) : text; // .301 の形。1.000 以上はそのまま
+      }
+      function read(name) {
+        var raw = form.elements[name].value.trim();
+        if (raw === '') return 0;
+        var n = Number(raw);
+        return Number.isInteger(n) && n >= 0 ? n : NaN;
+      }
+      function show(message) {
+        error.hidden = !message;
+        error.textContent = message || '';
+        if (message) Object.keys(out).forEach(function (k) { out[k].textContent = '—'; });
+      }
+      function update() {
+        var v = {};
+        ['ab', 'h', 'd', 't', 'hr', 'bb', 'hbp', 'sf'].forEach(function (k) { v[k] = read(k); });
+        if (Object.keys(v).some(function (k) { return isNaN(v[k]); })) return show('0 이상의 정수를 입력해 주세요.');
+        if (v.h > v.ab) return show('안타는 타수보다 많을 수 없습니다.');
+        if (v.d + v.t + v.hr > v.h) return show('2루타·3루타·홈런의 합계는 안타보다 많을 수 없습니다.');
+        show('');
+        var totalBases = v.h + v.d + 2 * v.t + 3 * v.hr;
+        var avg = v.ab ? v.h / v.ab : NaN;
+        var slg = v.ab ? totalBases / v.ab : NaN;
+        var pa = v.ab + v.bb + v.hbp + v.sf;
+        var obp = pa ? (v.h + v.bb + v.hbp) / pa : NaN;
+        out.avg.textContent = rate(avg);
+        out.obp.textContent = rate(obp);
+        out.slg.textContent = rate(slg);
+        out.ops.textContent = rate(obp + slg);
+      }
+      form.addEventListener('input', function () {
+        update();
+        if (!tracked && window.umami) { tracked = true; window.umami.track('calc_used', { app: 'batting-log' }); }
+      });
+      update();
+    })();
+
+    // 入力の動画。ファイルが再生できるときだけ画像と入れ替える。
+    (function () {
+      var video = document.getElementById('demo-video');
+      var fallback = document.getElementById('demo-fallback');
+      if (!video || !fallback) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      video.addEventListener('canplay', function () {
+        video.hidden = false; fallback.hidden = true;
+        if (reduce) { video.controls = true; return; } // 動きを減らす設定では自動再生しない
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { video.play().catch(function () {}); } else { video.pause(); } });
+          }, { threshold: 0.4 }).observe(video);
+        } else { video.play().catch(function () {}); }
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>
