@@ -182,16 +182,8 @@
 .lp .feature-list li { padding: 18px 0; border-top: 1px solid var(--line); }
 .lp .feature-list h3 { font-size: 17px; }
 .lp .feature-list p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-.lp .shots {
-  margin: 36px calc(-1 * max(20px, calc((100vw - 1080px) / 2))) 0;
-  padding: 4px max(20px, calc((100vw - 1080px) / 2)) 16px;
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-.lp .shots img { flex: 0 0 auto; width: min(62vw, 250px); border-radius: 18px; scroll-snap-align: start; }
+.lp .shots { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
+.lp .shots img { width: 100%; border-radius: 18px; }
 
 /* よくある質問 */
 .lp .faq { background: var(--soft); }
@@ -217,6 +209,12 @@
   .lp .calc { grid-template-columns: minmax(0, 1fr); }
   .lp .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp .feature-list { grid-template-columns: minmax(0, 1fr); }
+  /* 狭い画面では画面の端まで使って横にスクロールする */
+  .lp .shots {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    margin-left: -20px; margin-right: -20px; padding: 4px 20px 16px; scroll-padding-left: 20px;
+  }
+  .lp .shots img { flex: 0 0 auto; width: min(62vw, 250px); scroll-snap-align: start; }
   .lp .demo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .lp .demo-media { max-width: 280px; margin: 0 auto; }
   .lp .band-inner, .lp .features, .lp .faq, .lp .cta { padding-top: 48px; padding-bottom: 48px; }
