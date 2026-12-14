@@ -164,6 +164,19 @@
 .lp .formulas dd { margin: 0; }
 .lp .calc-bridge { margin-top: 28px; padding-left: 16px; border-left: 4px solid var(--accent); max-width: 44em; }
 
+/* 入力の流れ（動画または画像） */
+.lp .demo { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: center; }
+.lp .demo-media { border-radius: 22px; overflow: hidden; background: #10264a; }
+.lp .demo-media img, .lp .demo-media video { display: block; width: 100%; height: auto; }
+.lp .demo-media [hidden] { display: none; }
+.lp .demo-copy h3 { font-size: clamp(20px, 2.6vw, 26px); }
+.lp .demo-copy ol { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 14px; }
+.lp .demo-copy li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+.lp .demo-copy li::before {
+  content: counter(step); width: 34px; height: 34px; border-radius: 50%;
+  background: var(--bg); color: var(--on-dark); font: 700 16px/34px var(--num); text-align: center;
+}
+
 /* できること */
 .lp .feature-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 40px; }
 .lp .feature-list li { padding: 18px 0; border-top: 1px solid var(--line); }
@@ -204,6 +217,8 @@
   .lp .calc { grid-template-columns: minmax(0, 1fr); }
   .lp .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .lp .demo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lp .demo-media { max-width: 280px; margin: 0 auto; }
   .lp .band-inner, .lp .features, .lp .faq, .lp .cta { padding-top: 48px; padding-bottom: 48px; }
   .lp .formulas dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .lp-header nav { gap: 10px; font-size: 12px; flex-wrap: nowrap; white-space: nowrap; }

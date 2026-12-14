@@ -22,6 +22,7 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - 共通スタイルは `lp.css`。色はページの `body` のクラスで差し替えます。外部フォントは使いません
 - ストアのリンクには流入元を付けます。App Store は `ct=lp_<アプリID>`、Google Play は `utm_source=so-kuma_lp` / `utm_medium=lp` / `utm_campaign=lp_<アプリID>`
 - Umami には `store_click`（`from` は `lp_hero` / `lp_footer`）と、計算ツールを最初に使ったときの `calc_used` を送ります
+- 入力の動画は `batting-log/input-demo.mp4`（あれば `input-demo.webm` も）を置くと、画像と入れ替わって自動再生されます（無音・ループ、画面に入ったときだけ再生）。ファイルがなければ画像のままです
 - ページを足したら `sitemap.xml` と `scripts/build.mjs` のコピー対象にも足します
 
 ## Deployment

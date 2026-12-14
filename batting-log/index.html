@@ -136,8 +136,28 @@
 
     <section id="features" class="features">
       <h2>野球打率ノートでできること</h2>
+
+      <!-- 入力の流れ。input-demo.mp4 があれば動画を、なければ画像を見せる -->
+      <div class="demo">
+        <div class="demo-media">
+          <img id="demo-fallback" loading="lazy" src="../apps/assets/batting-log/ja/screen-2.webp" width="640" height="1280" alt="打球方向をタップして結果を選ぶ入力画面">
+          <video id="demo-video" hidden muted loop playsinline preload="metadata" width="720" height="1560"
+                 aria-label="打球の方向をタップして結果を選び、1打席を記録する操作の動画">
+            <source src="input-demo.webm" type="video/webm">
+            <source src="input-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="demo-copy">
+          <h3>方向をタップして、結果を選ぶだけ</h3>
+          <ol>
+            <li>グラウンドの図で、打球が飛んだ方向をタップします。</li>
+            <li>ヒットやアウトの種類を選びます。</li>
+            <li>1打席の記録が終わり、成績に反映されます。</li>
+          </ol>
+        </div>
+      </div>
+
       <ul class="feature-list">
-        <li><h3>方向をタップして、結果を選ぶだけ</h3><p>グラウンドの図で打球の方向をタップし、ヒットやアウトの種類を選べば1打席の記録が終わります。</p></li>
         <li><h3>成績は自動で計算</h3><p>打率・出塁率・長打率・OPSを、記録のたびに計算し直します。</p></li>
         <li><h3>スプレーチャートで打球の傾向を見る</h3><p>打球がどの方向に飛んでいるかを、グラウンドの図にまとめて表示します。</p></li>
         <li><h3>コース・球種ごとの成績</h3><p>決着球のコースを25マスに分けて、得意なコースと苦手なコースを確認できます。</p></li>
@@ -147,7 +167,6 @@
       </ul>
 
       <div class="shots" aria-label="アプリの画面">
-        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-2.webp" width="640" height="1280" alt="打球方向をタップして結果を選ぶ入力画面">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-3.webp" width="640" height="1280" alt="決着球のコース別・球種別の成績画面">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-4.webp" width="640" height="1280" alt="打球の傾向がわかるスプレーチャート">
         <img loading="lazy" src="../apps/assets/batting-log/ja/screen-5.webp" width="640" height="1280" alt="家族やチームメイトの成績を見られる共有機能">
@@ -298,6 +317,23 @@
       document.addEventListener('visibilitychange', schedule);
       setStopped(stopped);
       window.addEventListener('load', function () { load(slides[1]); });
+    })();
+
+    // 入力の動画。ファイルが再生できるときだけ画像と入れ替える。
+    (function () {
+      var video = document.getElementById('demo-video');
+      var fallback = document.getElementById('demo-fallback');
+      if (!video || !fallback) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      video.addEventListener('canplay', function () {
+        video.hidden = false; fallback.hidden = true;
+        if (reduce) { video.controls = true; return; } // 動きを減らす設定では自動再生しない
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { video.play().catch(function () {}); } else { video.pause(); } });
+          }, { threshold: 0.4 }).observe(video);
+        } else { video.play().catch(function () {}); }
+      }, { once: true });
     })();
   </script>
 </body>
