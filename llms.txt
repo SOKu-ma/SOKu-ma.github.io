@@ -21,6 +21,8 @@
 - [Starting XI (Français)](https://www.so-kuma.com/composition-foot/): Application de composition d’équipe de foot et de tableau tactique.
 - [Starting XI (Deutsch)](https://www.so-kuma.com/fussball-aufstellung/): App für Fußball-Aufstellungen und Taktiktafel.
 - [Starting XI (Italiano)](https://www.so-kuma.com/formazione-calcio/): App per formazioni di calcio e lavagna tattica.
+- [Baseball Batting Log & Stats (English)](https://www.so-kuma.com/batting-average-calculator/): Baseball stats app that calculates AVG, OBP, SLG and OPS from logged at-bats, with a free batting average and OPS calculator on the page.
+- [타격 기록 (한국어)](https://www.so-kuma.com/batting-log-ko/): 타석을 기록하면 타율·출루율·장타율·OPS를 자동으로 계산하는 야구 기록 앱. 타율·OPS 계산기 포함.
 
 ## そのほか
 

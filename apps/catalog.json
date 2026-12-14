@@ -177,7 +177,8 @@
       "close": "닫기",
       "enlarge": "크게 보기",
       "regionJapanOnly": "일본 전용",
-      "storeUpcoming": "{store} 출시 예정"
+      "storeUpcoming": "{store} 출시 예정",
+      "landing": "자세히 보기"
     },
     "zh-TW": {
       "title": "輕鬆記錄運動、持續進步的 App。",
@@ -1085,7 +1086,10 @@
       },
       "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
       "landing": {
-        "ja": "../batting-log/"
+        "ja": "../batting-log/",
+        "en": "../batting-average-calculator/",
+        "en-GB": "../batting-average-calculator/",
+        "ko": "../batting-log-ko/"
       }
     },
     {
