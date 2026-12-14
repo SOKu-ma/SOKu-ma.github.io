@@ -1173,7 +1173,10 @@
           "ZH"
         ]
       },
-      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English."
+      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
+      "landing": {
+        "ja": "../baseball-order/"
+      }
     },
     {
       "id": "motiontag",
