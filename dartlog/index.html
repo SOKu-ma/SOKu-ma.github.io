@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ダーツのアレンジ表（ダブルアウト）とアプリ｜残り点数から上がり方を調べる｜ダーツログ</title>
+  <meta name="description" content="01ゲームの残り点数を入れると、ダブルアウトでの上がり方（アレンジ）を表示します。アプリ「ダーツログ」なら、1投ずつ着弾位置とスコアを記録して、平均の伸びや苦手なダブルを分析できます。">
+  <link rel="canonical" href="https://www.so-kuma.com/dartlog/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="ダーツログ｜アレンジ表とアプリ">
+  <meta property="og:description" content="1投ずつ記録して、どこに刺さったか・平均の伸び・苦手なダブルが見えます。">
+  <meta property="og:url" content="https://www.so-kuma.com/dartlog/">
+  <meta property="og:image" content="https://www.so-kuma.com/dartlog/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../lp.css?v=f83d121696">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ダーツログ",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "着弾位置とスコアを記録し、ダーツの練習結果を分析できます。",
+    "url": "https://www.so-kuma.com/dartlog/",
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+</head>
+<body class="lp lp-light">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="ページ内リンク">
+      <a href="#tool" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="tool">アレンジ表</a>
+      <a href="#features" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="features">できること</a>
+      <a href="#faq" data-umami-event="lp_nav" data-umami-event-app="dartlog" data-umami-event-to="faq">よくある質問</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/dartlog/icon.webp" alt="" width="56" height="56">
+          <span>ダーツログ</span>
+        </p>
+        <h1>1投ずつ、記録する。<br>外れ方まで、全部見える。</h1>
+        <p class="lead">狙いと着弾位置を1投ずつ記録して、外れ方・3投平均・チェックアウト率の推移を確認できます。アカウント不要で、記録はスマホの中だけ。記録するのはずっと無料です。</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6809090345?pt=122938945&amp;ct=lp_dartlog&amp;mt=8" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="ios" data-umami-event-lang="ja" data-umami-event-from="lp_hero" data-umami-event-region="global"><img src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48"></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.dartlog&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_dartlog" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="android" data-umami-event-lang="ja" data-umami-event-from="lp_hero" data-umami-event-region="global"><img src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48"></a>
+        </div>
+        <p class="note">iPhone・Android に対応。</p>
+      </div>
+      <div class="hero-shot">
+        <!-- スクリーンショットを順に切り替える。動きを減らす設定の端末では切り替えない -->
+        <div class="rotator" data-rotator role="group" aria-roledescription="カルーセル" aria-label="アプリの画面">
+          <img class="is-active" src="../apps/assets/dartlog/ja/screen-1.webp" width="640" height="1138" alt="501を1投ずつ記録する画面">
+          <img data-src="../apps/assets/dartlog/ja/screen-2.webp" width="640" height="1138" alt="着弾位置の散布図を表示する画面" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/ja/screen-3.webp" width="640" height="1138" alt="3投平均の推移を表示する画面" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/ja/screen-4.webp" width="640" height="1138" alt="Bob's 27 でダブルごとの成功率を表示する画面" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/ja/screen-5.webp" width="640" height="1138" alt="最近の記録が並ぶホーム画面" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/ja/screen-6.webp" width="640" height="1138" alt="記録する練習の種類を選ぶ画面" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/ja/screen-7.webp" width="640" height="1138" alt="目標までの推移を表示する画面" aria-hidden="true">
+          <img data-src="../apps/assets/dartlog/ja/screen-8.webp" width="640" height="1138" alt="12週間の練習の積み上げを表示する画面" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="切り替えを止める" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tool" class="band">
+      <div class="band-inner">
+        <h2>残り点数から上がり方を調べる</h2>
+        <p class="section-lead">01ゲームの残り点数（2〜170）を入れると、ダブルアウトで上がる投げ方の一例を表示します。最後の1本はダブル（またはブルの中心）です。</p>
+        <div class="dt" id="dt">
+          <label class="dt-input">残り点数<input id="dt-n" type="number" inputmode="numeric" min="2" max="170" value="121"></label>
+          <div class="dt-out" id="dt-out" role="status" aria-live="polite"></div>
+        </div>
+        <div class="formulas">
+          <h3>表記の見方</h3>
+          <dl>
+            <div><dt>S / D / T</dt><dd>シングル・ダブル（2倍）・トリプル（3倍）。T20 は20のトリプルで60点です。</dd></div>
+            <div><dt>BULL</dt><dd>外側のブルは25点、中心のブル（D-BULL）は50点として計算しています。</dd></div>
+            <div><dt>上がれない点数</dt><dd>169・168・166・165・163・162・159 は、3本では上がれません。</dd></div>
+          </dl>
+          <p class="note">ここで出すのは上がり方の一例です。ダブルアウト以外のルール（マスターアウトなど）や、ブルをすべて50点とする設定では、上がり方が変わります。</p>
+        </div>
+        <p class="calc-bridge">アプリの「ダーツログ」なら、Bob's 27 などの練習を記録して、どのダブルで点を落としているかまで確認できます。</p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>ダーツログでできること</h2>
+      <ul class="feature-list">
+        <li><h3>着弾位置を1投ずつ記録</h3><p>ボードをタップして、狙いと実際に刺さった位置を1投ずつ残します。</p></li>
+        <li><h3>どこに外れたかが見える</h3><p>T20 を狙ったときの外れ方を、すべての記録で重ねて表示します。</p></li>
+        <li><h3>平均の伸びが見える</h3><p>3投平均・安定度・チェックアウト率の推移を確認できます。</p></li>
+        <li><h3>苦手なダブルがわかる</h3><p>Bob's 27 の記録から、どのダブルで点を落としているかがひと目でわかります。</p></li>
+        <li><h3>練習メニューをまとめて記録</h3><p>X01・カウントアップ・クリケット・Bob's 27・ラウンド・ザ・クロックなどに対応しています。</p></li>
+        <li><h3>目標と積み上げ</h3><p>目標を決めて達成までの推移を見たり、12週間の練習をふり返ったりできます。</p></li>
+      </ul>
+    </section>
+
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="アプリの画面">
+      <div class="shots-track">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-2.webp" width="640" height="1138" alt="着弾位置の散布図を表示する画面">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-3.webp" width="640" height="1138" alt="3投平均の推移を表示する画面">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-4.webp" width="640" height="1138" alt="Bob's 27 でダブルごとの成功率を表示する画面">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-5.webp" width="640" height="1138" alt="最近の記録が並ぶホーム画面">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-6.webp" width="640" height="1138" alt="記録する練習の種類を選ぶ画面">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-7.webp" width="640" height="1138" alt="目標までの推移を表示する画面">
+        <img loading="lazy" src="../apps/assets/dartlog/ja/screen-8.webp" width="640" height="1138" alt="12週間の練習の積み上げを表示する画面">
+      </div>
+    </div>
+
+    <section id="faq" class="faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="price">料金はかかりますか？</summary>
+        <p>記録するのはずっと無料です。一部の分析はプレミアム（有料）で、料金はアプリ内でご確認ください。</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="account">アカウントの登録は必要ですか？</summary>
+        <p>不要です。記録はスマホの中だけに保存されます。</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="device">どの端末で使えますか？</summary>
+        <p>iPhone と Android のスマートフォンで使えます。App Store または Google Play からインストールしてください。</p>
+      </details>
+      <details>
+        <summary data-umami-event="faq_open" data-umami-event-app="dartlog" data-umami-event-q="contact">不具合や要望はどこに伝えればいいですか？</summary>
+        <p><a href="../support/">サポートページ</a> からご連絡ください。</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>次の練習から、1投ずつ残してみませんか。</h2>
+      <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6809090345?pt=122938945&amp;ct=lp_dartlog&amp;mt=8" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="ios" data-umami-event-lang="ja" data-umami-event-from="lp_footer" data-umami-event-region="global"><img loading="lazy" src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48"></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.dartlog&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_dartlog" data-umami-event="store_click" data-umami-event-app="dartlog" data-umami-event-store="android" data-umami-event-lang="ja" data-umami-event-from="lp_footer" data-umami-event-region="global"><img loading="lazy" src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48"></a>
+        </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=dartlog&amp;lang=ja">ほかのアプリ</a>
+      <a href="../privacy/">プライバシーポリシー</a>
+      <a href="../support/">サポート</a>
+    </p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script src="../lp.js?v=5114e5d25b"></script>
+  <script>
+    // 残り点数から、ダブルアウトでの上がり方を1つ求める。
+    (function () {
+      var input = document.getElementById('dt-n'), out = document.getElementById('dt-out'); if (!input) return;
+      var all = [], dbl = [], tracked = false;
+      for (var i = 20; i >= 1; i--) { all.push({ n: 'T' + i, v: i * 3 }); }
+      all.push({ n: 'D-BULL', v: 50 });
+      for (i = 20; i >= 1; i--) { all.push({ n: 'S' + i, v: i }); }
+      all.push({ n: 'BULL', v: 25 });
+      for (i = 20; i >= 1; i--) { all.push({ n: 'D' + i, v: i * 2 }); }
+      // 最後に残したいダブルの順（半分にしても偶数が続く数字を優先）
+      [20, 16, 8, 18, 12, 10, 4, 14, 6, 2, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1].forEach(function (d) { dbl.push({ n: 'D' + d, v: d * 2 }); });
+      dbl.push({ n: 'D-BULL', v: 50 });
+      function find(n) {
+        var d, a, b;
+        for (d = 0; d < dbl.length; d++) if (dbl[d].v === n) return [dbl[d]];
+        for (d = 0; d < dbl.length; d++) for (a = 0; a < all.length; a++) if (all[a].v + dbl[d].v === n) return [all[a], dbl[d]];
+        for (d = 0; d < dbl.length; d++) for (a = 0; a < all.length; a++) for (b = 0; b < all.length; b++) if (all[a].v + all[b].v + dbl[d].v === n) return [all[a], all[b], dbl[d]];
+        return null;
+      }
+      function draw() {
+        var n = parseInt(input.value, 10);
+        if (!(n >= 2 && n <= 170)) { out.innerHTML = '<p class="dt-none">2〜170 の点数を入れてください。</p>'; return; }
+        var r = find(n);
+        out.innerHTML = r ? '<p class="dt-way">' + r.map(function (x) { return '<span>' + x.n + '</span>'; }).join('<i>→</i>') + '</p><p class="dt-sub">' + r.length + '本で上がり</p>'
+                          : '<p class="dt-none">' + n + ' は、3本では上がれません。</p>';
+      }
+      input.addEventListener('input', function () { draw(); if (!tracked && window.umami) { tracked = true; window.umami.track('checkout_tool_used', { app: 'dartlog' }); } });
+      draw();
+    })();
+  </script>
+</body>
+</html>

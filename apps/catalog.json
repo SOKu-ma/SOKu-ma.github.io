@@ -1307,7 +1307,10 @@
           "ZH"
         ]
       },
-      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English."
+      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
+      "landing": {
+        "ja": "../motiontag/"
+      }
     },
     {
       "id": "dartlog",
@@ -1593,7 +1596,10 @@
         ],
         "iosPublished": []
       },
-      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English."
+      "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
+      "landing": {
+        "ja": "../dartlog/"
+      }
     },
     {
       "id": "bowling-note",
@@ -1668,7 +1674,10 @@
       "newUntil": "2027-01-31",
       "regions": [
         "JP"
-      ]
+      ],
+      "landing": {
+        "ja": "../bowling-note/"
+      }
     },
     {
       "id": "volley-scoreboard",
@@ -1784,7 +1793,10 @@
         ]
       },
       "descriptionLocaleSource": "Store text source of truth in the app repository (Japanese primary; English US, Spanish Spain, Portuguese Brazil). Listed on both stores (iOS 1.0.0 released 2026-11-21, confirmed via the official lookup on 2026-11-22). Screenshots are the Google Play set (7 images, without the iOS-only device link scene). Other languages fall back to English.",
-      "newUntil": "2027-02-28"
+      "newUntil": "2027-02-28",
+      "landing": {
+        "ja": "../volley-scoreboard/"
+      }
     },
     {
       "id": "kansen-album",
@@ -1859,7 +1871,10 @@
       "descriptionLocaleSource": "Store text source of truth in the app repository (Japanese primary, English US). Listed on both stores (iOS 1.0.0 released 2026-10-20, confirmed via the official lookup on 2026-11-20). Other languages fall back to English.",
       "regions": [
         "JP"
-      ]
+      ],
+      "landing": {
+        "ja": "../kansen-album/"
+      }
     }
   ]
 }
