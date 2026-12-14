@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>野球打率ノート｜打席を記録するだけで打率・出塁率・OPSがわかるアプリ（計算ツール付き）</title>
+  <meta name="description" content="野球打率ノートは、打席の結果を記録するだけで打率・出塁率・長打率・OPSを自動で計算するアプリです。打球方向のスプレーチャートやコース別の成績も見られます。このページでは打率・OPSの計算ツールも使えます。">
+  <link rel="canonical" href="https://www.so-kuma.com/batting-log/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SO-KUMA Labs">
+  <meta property="og:title" content="野球打率ノート｜打席を記録するだけで打率・出塁率・OPSがわかる">
+  <meta property="og:description" content="打席の結果を記録するだけで、打率・出塁率・長打率・OPSを自動で計算。打率・OPSの計算ツールも使えます。">
+  <meta property="og:url" content="https://www.so-kuma.com/batting-log/">
+  <meta property="og:image" content="https://www.so-kuma.com/apps/assets/batting-log/ja/screen-1.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../lp.css">
+  <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "野球打率ノート",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "打席の結果を記録し、打率・出塁率・長打率・OPSなどの打撃成績を確認できるアプリ。",
+    "url": "https://www.so-kuma.com/batting-log/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "publisher": { "@type": "Organization", "name": "SO-KUMA Labs", "url": "https://www.so-kuma.com/" }
+  }
+  </script>
+</head>
+<body class="lp lp-batting">
+  <header class="lp-header">
+    <a class="lp-brand" href="../">SO-KUMA Labs</a>
+    <nav aria-label="ページ内リンク">
+      <a href="#calc">計算ツール</a>
+      <a href="#features">できること</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/batting-log/icon.webp" alt="" width="56" height="56">
+          <span>野球打率ノート</span>
+        </p>
+        <h1>打席を記録するだけで、<br>打率もOPSもわかる。</h1>
+        <p class="lead">
+          打球の方向をタップして結果を選ぶだけ。打率・出塁率・長打率・OPSを自動で計算し、
+          スプレーチャートやコース別の成績で、得意と苦手が見えてきます。
+        </p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6761696678?pt=122938945&amp;ct=lp_batting-log&amp;mt=8"
+             data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="ios"
+             data-umami-event-lang="ja" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48">
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.battinglogapp&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_batting-log"
+             data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="android"
+             data-umami-event-lang="ja" data-umami-event-from="lp_hero" data-umami-event-region="global">
+            <img src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48">
+          </a>
+        </div>
+        <p class="note">無料で使い始められます。iPhone・Android に対応。</p>
+      </div>
+      <div class="hero-shot">
+        <img src="../apps/assets/batting-log/ja/screen-1.webp" width="640" height="1280"
+             alt="野球打率ノートの成績画面。打率・出塁率・長打率・OPSが並んでいる">
+      </div>
+    </section>
+
+    <section id="calc" class="band">
+      <div class="band-inner">
+        <h2>打率・出塁率・OPSの計算ツール</h2>
+        <p class="section-lead">数字を入れると、その場で計算します。入力した内容はどこにも送信されません。</p>
+
+        <div class="calc">
+          <form id="calc-form" class="calc-form" novalidate>
+            <label>打数<input type="number" inputmode="numeric" min="0" step="1" name="ab" value="30"></label>
+            <label>安打（合計）<input type="number" inputmode="numeric" min="0" step="1" name="h" value="9"></label>
+            <label>二塁打<input type="number" inputmode="numeric" min="0" step="1" name="d" value="2"></label>
+            <label>三塁打<input type="number" inputmode="numeric" min="0" step="1" name="t" value="0"></label>
+            <label>本塁打<input type="number" inputmode="numeric" min="0" step="1" name="hr" value="1"></label>
+            <label>四球<input type="number" inputmode="numeric" min="0" step="1" name="bb" value="4"></label>
+            <label>死球<input type="number" inputmode="numeric" min="0" step="1" name="hbp" value="1"></label>
+            <label>犠飛<input type="number" inputmode="numeric" min="0" step="1" name="sf" value="0"></label>
+          </form>
+          <div class="calc-result" aria-live="polite">
+            <dl>
+              <div><dt>打率</dt><dd id="r-avg">—</dd></div>
+              <div><dt>出塁率</dt><dd id="r-obp">—</dd></div>
+              <div><dt>長打率</dt><dd id="r-slg">—</dd></div>
+              <div class="main"><dt>OPS</dt><dd id="r-ops">—</dd></div>
+            </dl>
+            <p id="calc-error" class="calc-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="formulas">
+          <h3>計算式</h3>
+          <dl>
+            <div><dt>打率</dt><dd>安打 ÷ 打数</dd></div>
+            <div><dt>出塁率</dt><dd>（安打 ＋ 四球 ＋ 死球）÷（打数 ＋ 四球 ＋ 死球 ＋ 犠飛）</dd></div>
+            <div><dt>長打率</dt><dd>塁打 ÷ 打数　※塁打 ＝ 単打 ＋ 二塁打×2 ＋ 三塁打×3 ＋ 本塁打×4</dd></div>
+            <div><dt>OPS</dt><dd>出塁率 ＋ 長打率</dd></div>
+          </dl>
+          <p class="note">
+            打数は、打席数から四球・死球・犠打・犠飛・打撃妨害などを除いた数です。
+            四球を選んでも打率は変わりませんが、出塁率は上がります。
+          </p>
+        </div>
+
+        <p class="calc-bridge">
+          試合のたびに数え直すのは手間がかかります。野球打率ノートなら、打席を記録していくだけで、
+          成績が自動でまとまります。
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>野球打率ノートでできること</h2>
+      <ul class="feature-list">
+        <li><h3>方向をタップして、結果を選ぶだけ</h3><p>グラウンドの図で打球の方向をタップし、ヒットやアウトの種類を選べば1打席の記録が終わります。</p></li>
+        <li><h3>成績は自動で計算</h3><p>打率・出塁率・長打率・OPSを、記録のたびに計算し直します。</p></li>
+        <li><h3>スプレーチャートで打球の傾向を見る</h3><p>打球がどの方向に飛んでいるかを、グラウンドの図にまとめて表示します。</p></li>
+        <li><h3>コース・球種ごとの成績</h3><p>決着球のコースを25マスに分けて、得意なコースと苦手なコースを確認できます。</p></li>
+        <li><h3>カウントや走者も1打席ずつ残せる</h3><p>ボールカウント、走者の状況、打球の当たりなどを打席ごとに記録できます。</p></li>
+        <li><h3>投手成績にも対応</h3><p>防御率やWHIPなど、投げたときの成績も同じアプリで記録できます。</p></li>
+        <li><h3>家族やチームメイトと共有</h3><p>記録を共有して、家族やチームメイトの成績も見られます。成績をカード画像にしてシェアすることもできます。</p></li>
+      </ul>
+
+      <div class="shots" aria-label="アプリの画面">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-2.webp" width="640" height="1280" alt="打球方向をタップして結果を選ぶ入力画面">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-3.webp" width="640" height="1280" alt="決着球のコース別・球種別の成績画面">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-4.webp" width="640" height="1280" alt="打球の傾向がわかるスプレーチャート">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-5.webp" width="640" height="1280" alt="家族やチームメイトの成績を見られる共有機能">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-6.webp" width="640" height="1280" alt="成績をまとめたカード画像">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-7.webp" width="640" height="1280" alt="投手成績の画面">
+        <img loading="lazy" src="../apps/assets/batting-log/ja/screen-8.webp" width="640" height="1280" alt="カウントや走者を残せる打席の詳細画面">
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>無料で使えますか？</summary>
+        <p>無料で使い始められます。一部の機能は有料プランで使えるようになります。料金はアプリ内でご確認ください。</p>
+      </details>
+      <details>
+        <summary>どの端末で使えますか？</summary>
+        <p>iPhone と Android のスマートフォンで使えます。App Store または Google Play からインストールしてください。</p>
+      </details>
+      <details>
+        <summary>不具合や要望はどこに伝えればいいですか？</summary>
+        <p>アプリ内のお問い合わせフォーム、または <a href="../support/">サポートページ</a> からご連絡ください。</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>次の試合から、記録を始めませんか。</h2>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6761696678?pt=122938945&amp;ct=lp_batting-log&amp;mt=8"
+           data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="ios"
+           data-umami-event-lang="ja" data-umami-event-from="lp_footer" data-umami-event-region="global">
+          <img loading="lazy" src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48">
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.battinglogapp&amp;referrer=utm_source%3Dso-kuma_lp%26utm_medium%3Dlp%26utm_campaign%3Dlp_batting-log"
+           data-umami-event="store_click" data-umami-event-app="batting-log" data-umami-event-store="android"
+           data-umami-event-lang="ja" data-umami-event-from="lp_footer" data-umami-event-region="global">
+          <img loading="lazy" src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <p>
+      <a href="../apps/?from=batting-log&amp;lang=ja">ほかのアプリ</a>
+      <a href="../privacy/">プライバシーポリシー</a>
+      <a href="../support/">サポート</a>
+    </p>
+    <p>© SO-KUMA Labs</p>
+  </footer>
+
+  <script>
+    // 打率・出塁率・長打率・OPS の計算。入力はこのページの中だけで使い、どこにも送らない。
+    (function () {
+      var form = document.getElementById('calc-form');
+      var error = document.getElementById('calc-error');
+      var out = {
+        avg: document.getElementById('r-avg'), obp: document.getElementById('r-obp'),
+        slg: document.getElementById('r-slg'), ops: document.getElementById('r-ops')
+      };
+      var tracked = false;
+
+      function rate(value) {
+        if (!isFinite(value)) return '—';
+        var text = value.toFixed(3);
+        return value < 1 ? text.slice(1) : text; // .301 の形。1.000 以上はそのまま
+      }
+      function read(name) {
+        var raw = form.elements[name].value.trim();
+        if (raw === '') return 0;
+        var n = Number(raw);
+        return Number.isInteger(n) && n >= 0 ? n : NaN;
+      }
+      function show(message) {
+        error.hidden = !message;
+        error.textContent = message || '';
+        if (message) Object.keys(out).forEach(function (k) { out[k].textContent = '—'; });
+      }
+      function update() {
+        var v = {};
+        ['ab', 'h', 'd', 't', 'hr', 'bb', 'hbp', 'sf'].forEach(function (k) { v[k] = read(k); });
+        if (Object.keys(v).some(function (k) { return isNaN(v[k]); })) return show('0以上の整数を入力してください。');
+        if (v.h > v.ab) return show('安打は打数以下にしてください。');
+        if (v.d + v.t + v.hr > v.h) return show('二塁打・三塁打・本塁打の合計は、安打以下にしてください。');
+        show('');
+        var totalBases = v.h + v.d + 2 * v.t + 3 * v.hr;
+        var avg = v.ab ? v.h / v.ab : NaN;
+        var slg = v.ab ? totalBases / v.ab : NaN;
+        var pa = v.ab + v.bb + v.hbp + v.sf;
+        var obp = pa ? (v.h + v.bb + v.hbp) / pa : NaN;
+        out.avg.textContent = rate(avg);
+        out.obp.textContent = rate(obp);
+        out.slg.textContent = rate(slg);
+        out.ops.textContent = rate(obp + slg);
+      }
+      form.addEventListener('input', function () {
+        update();
+        if (!tracked && window.umami) { tracked = true; window.umami.track('calc_used', { app: 'batting-log' }); }
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
