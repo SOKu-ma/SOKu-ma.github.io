@@ -422,3 +422,4 @@
 /* 言語の切り替え（ページの下） */
 .lp-footer .lp-langs { margin-top: 12px; }
 .lp-footer .lp-langs a[aria-current="page"] { font-weight: 700; text-decoration: none; }
+.lp-footer .lp-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; }

@@ -255,7 +255,8 @@
       "close": "Schließen",
       "enlarge": "Größer anzeigen",
       "regionJapanOnly": "Nur in Japan",
-      "storeUpcoming": "Bald im {store}"
+      "storeUpcoming": "Bald im {store}",
+      "landing": "Mehr erfahren"
     },
     "fr": {
       "title": "Des apps simples pour suivre votre sport et progresser.",
@@ -294,7 +295,8 @@
       "close": "Fermer",
       "enlarge": "Agrandir",
       "regionJapanOnly": "Japon uniquement",
-      "storeUpcoming": "Bientôt sur l’{store}"
+      "storeUpcoming": "Bientôt sur l’{store}",
+      "landing": "En savoir plus"
     },
     "it": {
       "title": "App semplici per registrare il tuo sport e migliorare.",
@@ -333,7 +335,8 @@
       "close": "Chiudi",
       "enlarge": "Ingrandisci",
       "regionJapanOnly": "Solo in Giappone",
-      "storeUpcoming": "Presto su {store}"
+      "storeUpcoming": "Presto su {store}",
+      "landing": "Scopri di più"
     },
     "pt": {
       "title": "Apps simples para registar o seu desporto e evoluir.",
@@ -933,10 +936,13 @@
       "landing": {
         "ja": "../starting-xi/",
         "en": "../soccer-lineup-maker/",
+        "en-GB": "../soccer-lineup-maker/",
         "pt-BR": "../escalacao-futebol/",
         "pt": "../escalacao-futebol/",
         "es": "../alineacion-futbol/",
-        "en-GB": "../soccer-lineup-maker/"
+        "fr": "../composition-foot/",
+        "de": "../fussball-aufstellung/",
+        "it": "../formazione-calcio/"
       }
     },
     {
