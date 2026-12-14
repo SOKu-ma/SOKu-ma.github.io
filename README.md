@@ -26,6 +26,7 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - Umami には `store_click`（`from` は `lp_hero` / `lp_footer`）と、計算ツールを最初に使ったときの `calc_used` を送ります
 - 入力の動画は `batting-log/input-demo.mp4`（あれば `input-demo.webm` も）を置くと、画像と入れ替わって自動再生されます（無音・ループ、画面に入ったときだけ再生）。ファイルがなければ画像のままです
 - ページを足したら `sitemap.xml` と `scripts/build.mjs` のコピー対象にも足します
+- `lp.css` か `lp.js` を変えたら `npm run stamp` を実行します。ページ側の読み込みに、中身から作った版の印（`?v=…`）が付きます。印がないと、ブラウザに残った古いファイルと新しいページが混ざって表示が崩れます。`npm run build` は印が古いと失敗します
 - アプリ一覧のカードから紹介ページへリンクするには、`catalog.json` のアプリに `landing: {"ja": "../batting-log/"}` のように言語ごとのパスを入れます（その言語の表示のときだけ「くわしく見る」が出ます）
 - SNSやLINEで共有したときの画像は `batting-log/og.jpg`（1200×630）。WebP は表示されない場合があるので JPEG にしています
 - Umami には、ページ内リンクの `lp_nav`、よくある質問を開いたときの `faq_open`、一覧からの `landing_click` も送ります
