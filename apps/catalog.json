@@ -137,7 +137,8 @@
       "close": "Cerrar",
       "enlarge": "Ver más grande",
       "regionJapanOnly": "Solo en Japón",
-      "storeUpcoming": "Próximamente en {store}"
+      "storeUpcoming": "Próximamente en {store}",
+      "landing": "Más información"
     },
     "ko": {
       "title": "내 스포츠를 기록하고 실력을 키우는 간편한 앱.",
@@ -371,7 +372,8 @@
       "close": "Fechar",
       "enlarge": "Ver maior",
       "regionJapanOnly": "Apenas no Japão",
-      "storeUpcoming": "Brevemente na {store}"
+      "storeUpcoming": "Brevemente na {store}",
+      "landing": "Saiba mais"
     },
     "pt-BR": {
       "title": "Apps simples para registrar seu esporte e evoluir.",
@@ -410,7 +412,8 @@
       "close": "Fechar",
       "enlarge": "Ver maior",
       "regionJapanOnly": "Apenas no Japão",
-      "storeUpcoming": "Em breve na {store}"
+      "storeUpcoming": "Em breve na {store}",
+      "landing": "Saiba mais"
     },
     "zh-CN": {
       "title": "轻松记录运动、持续进步的应用。",
@@ -928,7 +931,12 @@
       },
       "descriptionLocaleSource": "Existing app/sibling copy or official store listing for a verified app language; Google may automatically translate store text. Missing language falls back to English.",
       "landing": {
-        "ja": "../starting-xi/"
+        "ja": "../starting-xi/",
+        "en": "../soccer-lineup-maker/",
+        "pt-BR": "../escalacao-futebol/",
+        "pt": "../escalacao-futebol/",
+        "es": "../alineacion-futbol/",
+        "en-GB": "../soccer-lineup-maker/"
       }
     },
     {
