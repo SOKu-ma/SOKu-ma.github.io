@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>サッカーのスタメン表・作戦ボードアプリ Starting XI｜フォーメーション一覧つき</title>
-  <meta name="description" content="Starting XI は、サッカーのスタメン表と作戦ボードを作って画像で共有できるアプリです。5人制から11人制、フットサルに対応し、試合の記録や出場時間の集計もできます。このページでは、11人制・8人制・フットサルのフォーメーションを図で確認できます。">
+  <meta name="description" content="Starting XI は、サッカーのスタメン表と作戦ボードを作って画像で共有できるアプリです。5人制から11人制、フットサルに対応し、試合の記録や出場時間の集計もできます。このページでは、5人制から11人制、フットサルのフォーメーションを図で確認できます。">
   <link rel="canonical" href="https://www.so-kuma.com/starting-xi/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -92,14 +92,19 @@
     <section id="formations" class="band">
       <div class="band-inner">
         <h2>フォーメーションを図で見る</h2>
-        <p class="section-lead">人数とフォーメーションを選ぶと、選手の並びを図で確認できます。</p>
+        <p class="section-lead">人数とフォーメーションを選ぶと、選手の並びを図で確認できます。5人制から11人制、フットサルまで、アプリに入っているフォーメーションをすべて載せています。</p>
 
         <div class="fm">
           <div class="fm-controls">
             <div class="fm-tabs" role="group" aria-label="人数">
               <button type="button" data-size="11" aria-pressed="true">11人制</button>
+              <button type="button" data-size="10" aria-pressed="false">10人制</button>
+              <button type="button" data-size="9" aria-pressed="false">9人制</button>
               <button type="button" data-size="8" aria-pressed="false">8人制</button>
-              <button type="button" data-size="5" aria-pressed="false">フットサル</button>
+              <button type="button" data-size="7" aria-pressed="false">7人制</button>
+              <button type="button" data-size="6" aria-pressed="false">6人制</button>
+              <button type="button" data-size="5" aria-pressed="false">5人制</button>
+              <button type="button" data-size="futsal" aria-pressed="false">フットサル</button>
             </div>
             <div class="fm-list" id="fm-list" role="group" aria-label="フォーメーション"></div>
             <p class="fm-caption" id="fm-caption" aria-live="polite"></p>
@@ -124,6 +129,7 @@
             数字は、自陣のゴールに近い側から順に、守備（DF）・中盤（MF）・攻撃（FW）の人数を表します。
             ゴールキーパーは数字に含めません。たとえば 4-3-3 は、DF 4人・MF 3人・FW 3人です。
             8人制は少年サッカーで広く使われる形式で、フットサルはゴールキーパーを含めて5人で行います。
+            数字が4つあるもの（4-2-3-1 など）は、中盤を2列に分けて表しています。
           </p>
         </div>
 
@@ -145,8 +151,11 @@
         <li><h3>試合の前日から試合のあとまで</h3><p>前日の通知、当日の記録、試合後のマッチレポートまで、ひとつのアプリで扱えます。</p></li>
         <li><h3>ユニフォームもチーム仕様に</h3><p>色・柄・背番号を選んで、自分のチームのユニフォームで表示できます。</p></li>
       </ul>
+    </section>
 
-      <div class="shots" aria-label="アプリの画面">
+    <!-- 画面の一覧。ゆっくり横に流れ続ける（lp.js）。動きを減らす設定の端末では流さず、手で横にスクロールできる -->
+    <div class="shots" data-marquee aria-label="アプリの画面">
+      <div class="shots-track">
         <img loading="lazy" src="../apps/assets/starting-xi/ja/screen-2.webp" width="640" height="1138" alt="5人制から11人制、フットサルまで選べるフォーメーション作成画面">
         <img loading="lazy" src="../apps/assets/starting-xi/ja/screen-3.webp" width="640" height="1138" alt="名簿の選手を並べて矢印を引ける戦術ボード">
         <img loading="lazy" src="../apps/assets/starting-xi/ja/screen-4.webp" width="640" height="1138" alt="試合の記録と得点ランキングの画面">
@@ -154,7 +163,7 @@
         <img loading="lazy" src="../apps/assets/starting-xi/ja/screen-6.webp" width="640" height="1138" alt="選手ごとの出場時間をまとめた一覧">
         <img loading="lazy" src="../apps/assets/starting-xi/ja/screen-7.webp" width="640" height="1138" alt="5レーンやゾーンを重ねて表示した戦術ボード">
       </div>
-    </section>
+    </div>
 
     <section id="faq" class="faq">
       <h2>よくある質問</h2>
@@ -206,10 +215,17 @@
   <script>
     // フォーメーションの図。数字（DF-MF-FW の人数）から選手の位置を計算して描く。
     (function () {
+      // アプリに入っているフォーメーションと同じ一覧（soccer_lineup_board の FormationPresets）
+      var FUTSAL = ['2-2', '1-2-1', '2-1-1', '1-1-2', '3-1', '1-3'];
       var FORMATIONS = {
-        '11': ['4-4-2', '4-3-3', '4-2-3-1', '3-5-2', '3-4-3', '5-3-2', '4-1-4-1'],
-        '8': ['3-3-1', '2-3-2', '2-4-1', '3-2-2', '4-2-1'],
-        '5': ['2-2', '1-2-1', '3-1', '4-0']
+        '11': ['4-4-2', '4-3-3', '4-2-3-1', '3-5-2', '3-4-3', '4-1-4-1', '4-3-1-2', '4-4-1-1', '5-3-2', '5-4-1', '3-4-2-1', '4-5-1'],
+        '10': ['3-4-2', '4-3-2', '3-3-3', '4-4-1'],
+        '9': ['3-3-2', '3-2-3', '2-3-3', '3-4-1', '2-4-2', '4-3-1'],
+        '8': ['3-3-1', '2-3-2', '3-2-2', '2-4-1', '3-1-3', '2-1-3-1', '4-2-1', '2-2-3'],
+        '7': ['2-3-1', '3-2-1', '2-2-2', '1-3-2'],
+        '6': ['2-2-1', '1-2-2', '2-1-2'],
+        '5': FUTSAL,
+        'futsal': FUTSAL
       };
       var NS = 'http://www.w3.org/2000/svg';
       var list = document.getElementById('fm-list');
@@ -220,7 +236,7 @@
 
       function rows(name) { return name.split('-').map(Number).filter(function (n) { return n > 0; }); }
       function label(index, total) {
-        if (size === '5') return 'FP';
+        if (size === 'futsal') return 'FP';
         if (index === 0) return 'DF';
         return index === total - 1 ? 'FW' : 'MF';
       }
@@ -249,7 +265,7 @@
         });
         var parts = current.split('-');
         var text;
-        if (size === '5') {
+        if (size === 'futsal') {
           text = current + '：ゴールキーパーと、フィールドプレーヤー4人の並び（自陣側から ' + parts.join('人・') + '人）';
         } else {
           var names = parts.map(function (n, i) { return label(i, parts.length) + ' ' + n + '人'; });

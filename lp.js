@@ -49,3 +49,41 @@
     window.addEventListener('load', function () { load(slides[1]); });
   });
 })();
+
+// 画面の一覧をゆっくり横に流し続ける（[data-marquee]）。
+// 中身を複製してつなぎ目なく回す。動きを減らす設定の端末では流さない（手で横にスクロールできる）。
+(function () {
+  var SPEED = 32; // 1秒に進む幅（px）
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-marquee]'), function (root) {
+    var track = root.querySelector('.shots-track');
+    if (!track || !track.children.length) return;
+    var originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function (img) { img.loading = 'eager'; });
+
+    function setup() {
+      // 複製を消して作り直す（幅が変わったとき用）
+      Array.prototype.slice.call(track.querySelectorAll('[data-clone]')).forEach(function (n) { n.remove(); });
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var setWidth = originals.reduce(function (sum, el) { return sum + el.getBoundingClientRect().width; }, 0) + gap * originals.length;
+      if (!setWidth) return;
+      // 画面幅を埋めてもう1組ぶん余るまで複製する
+      var copies = Math.max(1, Math.ceil(root.clientWidth / setWidth));
+      for (var c = 0; c < copies; c++) {
+        originals.forEach(function (el) {
+          var clone = el.cloneNode(true);
+          clone.setAttribute('data-clone', ''); clone.setAttribute('aria-hidden', 'true'); clone.alt = '';
+          track.appendChild(clone);
+        });
+      }
+      root.style.setProperty('--marquee-shift', setWidth + 'px');
+      root.style.setProperty('--marquee-duration', (setWidth / SPEED) + 's');
+      root.classList.add('is-marquee');
+    }
+    var timer = null;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(setup, 200); });
+    document.addEventListener('visibilitychange', function () { root.classList.toggle('is-paused', document.hidden); });
+    if (document.readyState === 'complete') setup(); else window.addEventListener('load', setup);
+  });
+})();
