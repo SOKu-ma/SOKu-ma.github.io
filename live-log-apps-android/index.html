@@ -31,9 +31,12 @@
     .art a { color: var(--accent-ink); }
     .art .art-table { margin-top: 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
     .art .art-table:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .art table { border-collapse: separate; border-spacing: 0; min-width: 900px; width: 100%; font-size: 14px; line-height: 1.6; }
+    .art table { border-collapse: separate; border-spacing: 0; min-width: 960px; width: 100%; font-size: 14px; line-height: 1.6; }
     .art th, .art td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
     .art tbody tr:last-child > * { border-bottom: 0; }
+    .art td { min-width: 96px; }
+    .art td:nth-child(2), .art td:nth-child(3) { min-width: 170px; }
+    .art td:nth-child(4), .art td:nth-child(5) { min-width: 76px; }
     .art thead th { background: var(--soft); font-size: 13px; white-space: nowrap; }
     .art tbody th, .art thead th:first-child { position: sticky; left: 0; background: var(--paper); min-width: 118px; border-right: 1px solid var(--line); }
     .art thead th:first-child { background: var(--soft); }
