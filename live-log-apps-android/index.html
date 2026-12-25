@@ -18,32 +18,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../lp.css?v=3adb1087c2">
-  <!-- 記事だけで使うスタイル。共通の lp.css は変えない -->
-  <style>
-    .art { max-width: 860px; margin: 0 auto; padding: 48px 20px 56px; }
-    .art .art-date { color: var(--muted); font-size: 14px; margin-top: 14px; }
-    .art .art-owner { margin-top: 20px; padding: 14px 18px; background: var(--soft); border-radius: 12px; font-size: 15px; }
-    .art h2 { margin-top: 56px; }
-    .art h3 { margin-top: 32px; font-size: 19px; }
-    .art p, .art ul, .art ol { margin-top: 14px; }
-    .art ul, .art ol { padding-left: 1.4em; }
-    .art li + li { margin-top: 8px; }
-    .art a { color: var(--accent-ink); }
-    .art .art-table { margin-top: 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
-    .art .art-table:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .art table { border-collapse: separate; border-spacing: 0; min-width: 960px; width: 100%; font-size: 14px; line-height: 1.6; }
-    .art th, .art td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-    .art tbody tr:last-child > * { border-bottom: 0; }
-    .art td { min-width: 96px; }
-    .art td:nth-child(2), .art td:nth-child(3) { min-width: 170px; }
-    .art td:nth-child(4), .art td:nth-child(5) { min-width: 76px; }
-    .art thead th { background: var(--soft); font-size: 13px; white-space: nowrap; }
-    .art tbody th, .art thead th:first-child { position: sticky; left: 0; background: var(--paper); min-width: 118px; border-right: 1px solid var(--line); }
-    .art thead th:first-child { background: var(--soft); }
-    .art tbody th small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
-    .art .art-note { font-size: 13px; color: var(--muted); }
-    .art .stores { margin-top: 22px; }
-  </style>
+  <link rel="stylesheet" href="../article.css?v=8c2c02a9e0">
   <!-- Cookie を使わないアクセス解析（Umami）。本番のドメインでだけ送る -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f3c522c4-7592-46c8-b0a9-883d2367c4b2" data-domains="www.so-kuma.com"></script>
   <script type="application/ld+json">
@@ -110,7 +85,22 @@
 }
   </script>
 </head>
-<body class="lp lp-light">
+<body class="lp lp-light article">
+  <!-- この記事で使う図の部品（すべて自作） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="m-yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+    <symbol id="m-part" viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/></symbol>
+    <symbol id="m-no" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="m-none" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14c1.9.8 3 2.6 3 5"/></symbol>
+    <symbol id="i-stage" viewBox="0 0 24 24"><path d="M3 4h18M5 4c0 6-1 10-2 12M19 4c0 6 1 10 2 12M9 4c0 4-1 7-4 9M15 4c0 4 1 7 4 9M4 20h16"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3 2.5 4-4.5 4.5 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.6 3 14.4 0 17M12 3.5c-3 2.6-3 14.4 0 17"/></symbol>
+  </svg>
   <header class="lp-header">
     <a class="lp-brand" href="../">SO-KUMA Labs</a>
     <nav aria-label="ページ内リンク">
@@ -120,95 +110,153 @@
   </header>
 
   <main>
-    <article class="art">
-      <h1>Androidで使えるライブ参戦記録アプリ5本を比較</h1>
-      <p class="art-date">2026年12月25日に公開。内容は同じ日に Google Play の各ページで確認しました。</p>
-      <p class="art-owner">この記事は、5本のうちの1本「観戦アルバム」を作っている SO-KUMA Labs が書いています。ほかの4本は、Google Play の説明文を読んで比べたもので、実際に使い比べた感想ではありません。</p>
-
-      <p>Android でライブの参戦記録をつけるなら、選ぶ決め手は「これからのライブを残したいか」「昔のライブもまとめて残したいか」です。</p>
-      <ul>
-        <li><b>予定と統計をしっかり管理したい：</b>LiveNote</li>
-        <li><b>セトリを写真から読み取りたい：</b>Live Rock、観戦アルバム</li>
-        <li><b>友だちと参戦予定を共有したい：</b>LIVE x LIFE</li>
-        <li><b>舞台やミュージカルが中心：</b>StageDiary</li>
-        <li><b>昔のライブを、スマホの写真からまとめて残したい：</b>観戦アルバム</li>
-      </ul>
-
-      <h2 id="compare">5本の比較表</h2>
-      <div class="art-table" tabindex="0" role="region" aria-label="5本の比較表。横にスクロールできます">
-          <table>
-            <thead><tr><th scope="col">アプリ</th><th scope="col">昔のライブの入れ方</th><th scope="col">セトリ</th><th scope="col">写真</th><th scope="col">広告</th><th scope="col">料金</th><th scope="col">Google Playの評価</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">LiveNote</th><td>手で入力</td><td>手で入力</td><td>あり</td><td>広告の表示なし※1</td><td>無料＋サブスク</td><td>4.3（63件）</td></tr>
-              <tr><th scope="row">Live Rock</th><td>手で入力</td><td>写真から読み取り可</td><td>あり</td><td>あり</td><td>無料＋アプリ内購入</td><td>4.3（45件）</td></tr>
-              <tr><th scope="row">LIVE x LIFE</th><td>手で入力</td><td>手で入力</td><td>あり</td><td>プレミアムで非表示</td><td>無料＋プレミアム（2週間無料）</td><td>4.8（10件）</td></tr>
-              <tr><th scope="row">StageDiary</th><td>手で入力。チケットなどの写真の読み取りあり</td><td>記載なし</td><td>あり</td><td>あり</td><td>無料＋アプリ内購入</td><td>4.5（45件）</td></tr>
-              <tr class="own"><th scope="row">観戦アルバム<small>当サイトのアプリ</small></th><td>写真の日付と撮影場所から自動。手でも追加できる</td><td>手入力・貼り付け・画像の読み取り</td><td>あり</td><td>なし</td><td>無料＋買い切り</td><td>まだ評価なし</td></tr>
-            </tbody>
-          </table>
-      </div>
-      <p class="art-note">「手で入力」は、説明文に自動で作る機能の記載がなかったものです。※1 Google Play のページに「広告が表示されます」の表示がありませんでした。評価と料金は変わるので、入れる前にストアで確認してください。</p>
-
-      <h2>それぞれの特徴</h2>
-
-      <h3>LiveNote</h3>
-      <p>5本のうち、Google Play のレビュー数が一番多いアプリです。ワンマン、対バン、フェスの種別、セトリ、写真を記録でき、カレンダーでこれからの予定も管理できます。参戦数は年別・種別のグラフになり、アーティストごとの参戦回数も見られます。</p>
-      <p>基本の機能は無料で、サブスクリプションのプレミアムプランがあります。金額は Google Play のページに書かれていません。</p>
-      <p><a href="https://play.google.com/store/apps/details?id=io.github.romu1273x.livenote" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="livenote">Google Play で LiveNote を見る</a></p>
-
-      <h3>Live Rock</h3>
-      <p>セトリを中心に残せるアプリです。セトリは写真から読み取れます。参戦履歴を時系列で並べ、ライブ当日の写真も一緒に保存できます。</p>
-      <p>広告が表示され、アプリ内購入があります。</p>
-      <p><a href="https://play.google.com/store/apps/details?id=com.nisyy.liveparticipation" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="live-rock">Google Play で Live Rock を見る</a></p>
-
-      <h3>LIVE x LIFE</h3>
-      <p>次のライブがチケット風のデザインでホーム画面に出ます。QRコードで友だちとつながり、参戦予定を共有できます。テーマの色やフォントも変えられます。</p>
-      <p>プレミアムは2週間無料で試せます。広告の非表示、写真の登録枚数を増やす、友だちの人数の上限をなくす、といった内容です。</p>
-      <p><a href="https://play.google.com/store/apps/details?id=com.keellab.LiveLife" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="live-x-life">Google Play で LIVE x LIFE を見る</a></p>
-
-      <h3>StageDiary</h3>
-      <p>ミュージカル、演劇、2.5次元、宝塚などの観劇記録が中心で、ライブやコンサートも記録できます。座席、チケット代、感想に加えて、チケットの申込や当落、入金の期限も管理できます。チケットやキャストボードの写真を読み取って、記録に自動で入力する機能もあります。</p>
-      <p>広告が表示され、アプリ内購入があります。</p>
-      <p><a href="https://play.google.com/store/apps/details?id=com.ametiar.stagediary" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="stagediary">Google Play で StageDiary を見る</a></p>
-
-      <h3>観戦アルバム（当サイトのアプリ）</h3>
-      <p>スマホの写真の日付と撮影場所を全国3,700以上の会場と照らし合わせて、行ったライブを自動で見つけます。見つかった日は「半券」になって並びます。ライブのほか、観劇やスポーツ観戦も同じ1冊に残せます。</p>
-      <p>広告はありません。直近1年の半券はすべて無料で、それより前は新しい順に10枚まで無料です。残りは買い切りのプレミアムで開きます。手で追加した記録は、枚数に関係なくいつでも開けます。</p>
-      <p>苦手なこともあります。</p>
-      <ul>
-        <li>位置情報のない写真からは、自動で見つけられません</li>
-        <li>小さなライブハウスなど、会場のデータにない場所があります</li>
-        <li>会場の近くに住んでいると、行っていない日が見つかることがあります（一覧から外せます）</li>
-        <li>リリースから間もないため、Google Play の評価はまだありません</li>
-      </ul>
-      <p><a href="../kansen-album/" data-umami-event="landing_click" data-umami-event-app="kansen-album" data-umami-event-from="live-log-apps-android">観戦アルバムの紹介ページを見る</a></p>
+    <!-- 上部は紹介ページ（/kansen-album/）と同じ部品（lp.css の .hero） -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="app-id">
+          <img src="../apps/assets/kansen-album/icon.webp" alt="" width="56" height="56">
+          <span>観戦アルバム<small>を作っている SO-KUMA Labs の比較記事</small></span>
+        </p>
+        <h1>Androidで使える<br>ライブ参戦記録アプリ<br>5本を比較</h1>
+        <p class="lead">決め手は、これからのライブを残すか、昔のライブもまとめて残すか。写真の日付と場所から昔のライブを自動で見つけるのは、説明文で見る限り観戦アルバムだけでした。</p>
         <div class="stores">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.kansenAlbum&amp;referrer=utm_source%3Dso-kuma_article%26utm_medium%3Darticle%26utm_campaign%3Darticle_live-log-android" data-umami-event="store_click" data-umami-event-app="kansen-album" data-umami-event-store="android" data-umami-event-lang="ja" data-umami-event-from="article_hero" data-umami-event-region="jp_only"><img src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48"></a>
+          <a class="store" href="https://apps.apple.com/app/id6820014593?pt=122938945&amp;ct=article_live-log-android&amp;mt=8" data-umami-event="store_click" data-umami-event-app="kansen-album" data-umami-event-store="ios" data-umami-event-lang="ja" data-umami-event-from="article_hero" data-umami-event-region="jp_only"><img src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48"></a>
+        </div>
+        <p class="note">ボタンは観戦アルバムのものです。ほかの4本は、2026年12月25日に Google Play の説明文を読んで比べました。使い比べた感想ではありません。</p>
+      </div>
+      <div class="hero-shot">
+        <div class="rotator" data-rotator role="group" aria-roledescription="カルーセル" aria-label="観戦アルバムの画面">
+          <img class="is-active" src="../apps/assets/kansen-album/ja/screen-2.webp" width="640" height="1138" alt="半券が並ぶアルバムの画面">
+          <img data-src="../apps/assets/kansen-album/ja/screen-1.webp" width="640" height="1138" alt="過去の参戦・観戦の回数を表示する画面" aria-hidden="true">
+          <img data-src="../apps/assets/kansen-album/ja/screen-4.webp" width="640" height="1138" alt="ライブのセットリストをシェアする画面" aria-hidden="true">
+          <img data-src="../apps/assets/kansen-album/ja/screen-6.webp" width="640" height="1138" alt="行った会場を地図で表示する画面" aria-hidden="true">
+          <img data-src="../apps/assets/kansen-album/ja/screen-7.webp" width="640" height="1138" alt="年間まとめをシェアする画面" aria-hidden="true">
+          <div class="rotator-ui">
+            <button type="button" class="rotator-toggle" aria-label="切り替えを止める" aria-pressed="false"></button>
+            <div class="rotator-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band"><div class="band-inner">
+      <h2>目的別のおすすめ</h2>
+      <ul class="ar-picks">
+        <li><a href="#livenote" data-umami-event="lp_nav" data-umami-event-app="live-log-apps-android" data-umami-event-to="livenote"><span class="ar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span><span>予定と参戦数のグラフを見たい</span><b>LiveNote</b></span></a></li>
+        <li><a href="#live-rock" data-umami-event="lp_nav" data-umami-event-app="live-log-apps-android" data-umami-event-to="live-rock"><span class="ar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scan"/></svg></span><span><span>セトリを写真から読み取りたい</span><b>Live Rock</b></span></a></li>
+        <li><a href="#live-x-life" data-umami-event="lp_nav" data-umami-event-app="live-log-apps-android" data-umami-event-to="live-x-life"><span class="ar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-people"/></svg></span><span><span>友だちと参戦予定を共有したい</span><b>LIVE x LIFE</b></span></a></li>
+        <li><a href="#stagediary" data-umami-event="lp_nav" data-umami-event-app="live-log-apps-android" data-umami-event-to="stagediary"><span class="ar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stage"/></svg></span><span><span>舞台やミュージカルが中心</span><b>StageDiary</b></span></a></li>
+        <li><a href="#kansen-album" data-umami-event="lp_nav" data-umami-event-app="live-log-apps-android" data-umami-event-to="kansen-album"><span class="ar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photo"/></svg></span><span><span>昔のライブを写真からまとめて残したい</span><b>観戦アルバム</b></span></a></li>
+      </ul>
+    </div></section>
+
+    <section id="compare" class="features">
+      <h2>5本の比較表</h2>
+      <table class="ar-matrix">
+        <thead><tr><th scope="col">アプリ</th><th scope="col">昔の分を<br>自動で</th><th scope="col">セトリ</th><th scope="col">セトリ<br>読取</th><th scope="col">予定<br>管理</th><th scope="col">友だち<br>共有</th><th scope="col">広告<br>なし</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">LiveNote</th><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="広告なし"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td></tr>
+          <tr><th scope="row">Live Rock</th><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-no" role="img" aria-label="広告あり"><svg viewBox="0 0 24 24"><use href="#m-no"/></svg></span></td></tr>
+          <tr><th scope="row">LIVE x LIFE</th><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-part" role="img" aria-label="有料プランで広告なし"><svg viewBox="0 0 24 24"><use href="#m-part"/></svg></span></td></tr>
+          <tr><th scope="row">StageDiary</th><td><span class="ar-mark is-part" role="img" aria-label="一部。チケットの写真から入力"><svg viewBox="0 0 24 24"><use href="#m-part"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-no" role="img" aria-label="広告あり"><svg viewBox="0 0 24 24"><use href="#m-no"/></svg></span></td></tr>
+          <tr class="is-own"><th scope="row">観戦アルバム<small>当サイトのアプリ</small></th><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="あり"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td><td><span class="ar-mark is-none" role="img" aria-label="記載なし"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span></td><td><span class="ar-mark is-yes" role="img" aria-label="広告なし"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span></td></tr>
+        </tbody>
+      </table>
+      <ul class="ar-legend">
+        <li><span class="ar-mark is-yes" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span>あり</li><li><span class="ar-mark is-part" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#m-part"/></svg></span>一部</li><li><span class="ar-mark is-no" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#m-no"/></svg></span>広告が出る</li><li><span class="ar-mark is-none" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#m-none"/></svg></span>説明文に記載なし</li>
+      </ul>
+      <p class="ar-small">写真は5本とも残せます。△は、StageDiary がチケットなどの写真からの入力、LIVE x LIFE が有料プランで広告なし。LiveNote は、Google Play のページに広告の表示がありませんでした。</p>
+    </section>
+
+    <section class="band"><div class="band-inner">
+      <h2>それぞれの特徴</h2>
+      <ul class="ar-cards">
+        <li class="ar-card" id="livenote">
+          <h3>LiveNote</h3>
+          <ul class="ar-chips"><li class="is-star">★4.3（63件）</li><li>無料＋サブスク</li></ul>
+          <p>ワンマン・対バン・フェスを分けて記録でき、参戦数が年別・種別のグラフになります。これからの予定もカレンダーで管理できます。</p>
+          <p class="ar-go"><a href="https://play.google.com/store/apps/details?id=io.github.romu1273x.livenote" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="livenote">Google Play で LiveNote を見る</a></p>
+        </li>
+        <li class="ar-card" id="live-rock">
+          <h3>Live Rock</h3>
+          <ul class="ar-chips"><li class="is-star">★4.3（45件）</li><li>無料＋アプリ内購入</li><li>広告あり</li></ul>
+          <p>セトリが中心のアプリです。写真からセトリを読み取れて、当日の写真と一緒に時系列で並びます。</p>
+          <p class="ar-go"><a href="https://play.google.com/store/apps/details?id=com.nisyy.liveparticipation" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="live-rock">Google Play で Live Rock を見る</a></p>
+        </li>
+        <li class="ar-card" id="live-x-life">
+          <h3>LIVE x LIFE</h3>
+          <ul class="ar-chips"><li class="is-star">★4.8（10件）</li><li>無料＋プレミアム</li><li>2週間無料</li></ul>
+          <p>次のライブがチケット風のデザインで出ます。QRコードで友だちとつながり、参戦予定を共有できます。</p>
+          <p class="ar-go"><a href="https://play.google.com/store/apps/details?id=com.keellab.LiveLife" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="live-x-life">Google Play で LIVE x LIFE を見る</a></p>
+        </li>
+        <li class="ar-card" id="stagediary">
+          <h3>StageDiary</h3>
+          <ul class="ar-chips"><li class="is-star">★4.5（45件）</li><li>無料＋アプリ内購入</li><li>広告あり</li></ul>
+          <p>観劇が中心で、ライブも記録できます。座席、チケット代、申込の当落や入金の期限まで管理できます。</p>
+          <p class="ar-go"><a href="https://play.google.com/store/apps/details?id=com.ametiar.stagediary" rel="noopener" data-umami-event="article_app_click" data-umami-event-article="live-log-apps-android" data-umami-event-to="stagediary">Google Play で StageDiary を見る</a></p>
+        </li>
+      </ul>
+      <div class="ar-own" id="kansen-album">
+        <img loading="lazy" src="img/album.webp" width="549" height="812" alt="観戦アルバムで、行った日の半券が並ぶ画面">
+        <div class="ar-own-copy">
+          <h3>観戦アルバム<small>当サイトのアプリ</small></h3>
+          <ul class="ar-chips"><li>まだ評価なし</li><li>無料＋買い切り</li><li>広告なし</li></ul>
+          <ul class="ar-points">
+            <li><span class="ar-mark is-yes" role="img" aria-label="できること"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span><span>写真の日付と場所を全国3,700以上の会場と照らし合わせ、行ったライブを自動で見つける</span></li>
+            <li><span class="ar-mark is-yes" role="img" aria-label="できること"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span><span>ライブ、観劇、スポーツ観戦を1冊に残せる</span></li>
+            <li><span class="ar-mark is-yes" role="img" aria-label="できること"><svg viewBox="0 0 24 24"><use href="#m-yes"/></svg></span><span>直近1年の半券は無料。それより前は新しい順に10枚まで無料で、残りは買い切りで開く</span></li>
+            <li><span class="ar-mark is-no" role="img" aria-label="苦手なこと"><svg viewBox="0 0 24 24"><use href="#m-no"/></svg></span><span>位置情報のない写真からは見つけられない</span></li>
+            <li><span class="ar-mark is-no" role="img" aria-label="苦手なこと"><svg viewBox="0 0 24 24"><use href="#m-no"/></svg></span><span>小さなライブハウスなど、データにない会場がある</span></li>
+            <li><span class="ar-mark is-no" role="img" aria-label="苦手なこと"><svg viewBox="0 0 24 24"><use href="#m-no"/></svg></span><span>会場の近くに住んでいると、行っていない日も見つかることがある（一覧から外せる）</span></li>
+          </ul>
+          <div class="stores">
           <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.kansenAlbum&amp;referrer=utm_source%3Dso-kuma_article%26utm_medium%3Darticle%26utm_campaign%3Darticle_live-log-android" data-umami-event="store_click" data-umami-event-app="kansen-album" data-umami-event-store="android" data-umami-event-lang="ja" data-umami-event-from="article_middle" data-umami-event-region="jp_only"><img loading="lazy" src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48"></a>
           <a class="store" href="https://apps.apple.com/app/id6820014593?pt=122938945&amp;ct=article_live-log-android&amp;mt=8" data-umami-event="store_click" data-umami-event-app="kansen-album" data-umami-event-store="ios" data-umami-event-lang="ja" data-umami-event-from="article_middle" data-umami-event-region="jp_only"><img loading="lazy" src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48"></a>
         </div>
+          <p class="note"><a href="../kansen-album/" data-umami-event="landing_click" data-umami-event-app="kansen-album" data-umami-event-from="live-log-apps-android">観戦アルバムの紹介ページを見る</a></p>
+        </div>
+      </div>
+      <p class="ar-small">評価と料金は2026年12月25日の Google Play のものです。入れる前にストアで確認してください。</p>
+    </div></section>
 
-      <h2 id="past">昔のライブをまとめて残す手順</h2>
-      <h3>写真に位置情報があるとき</h3>
-      <p>観戦アルバムなら、次の手順で自動で作れます。</p>
-      <ol>
-        <li>アプリを開き、写真へのアクセスを「常にすべて許可」にする</li>
-        <li>見つかった日が半券になって並ぶのを待つ</li>
-        <li>「この日も行った？」と聞かれた日だけ答える</li>
-        <li>アーティスト名やセトリを書き足す</li>
+    <section id="past" class="features">
+      <h2>昔のライブをまとめて残す手順</h2>
+      <p class="section-lead">写真に位置情報があれば、観戦アルバムが自動で作ります。</p>
+      <ol class="ar-steps">
+        <li>
+          <div class="ar-shot">
+            <svg viewBox="0 0 230 240" role="img" aria-label="写真の日付と場所から半券ができる図">
+              <g transform="rotate(-7 80 62)"><rect x="22" y="18" width="116" height="88" rx="10" fill="#fff"/><rect x="29" y="25" width="102" height="62" rx="5" fill="#4b2a86"/><path d="M29 87V72c12-10 20-4 26 0 8-12 18-10 24 0 8-8 18-6 24 0 8-8 18-6 28 2v13Z" fill="#1c1038"/><path d="M52 25l-14 40M80 25v36M108 25l14 40" stroke="#ffd36b" stroke-width="4" opacity=".75"/></g>
+              <g font-family="sans-serif" font-size="13" font-weight="700" fill="#101828"><rect x="122" y="58" width="96" height="30" rx="15" fill="#fff"/><text x="170" y="78" text-anchor="middle">撮影した日</text><rect x="122" y="96" width="96" height="30" rx="15" fill="#fff"/><text x="170" y="116" text-anchor="middle">撮影場所</text></g>
+              <path d="M115 134v24m-10-10 10 11 10-11" fill="none" stroke="#2f5fd0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 172h134a8 8 0 0 0 16 0h36a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6h-36a8 8 0 0 0-16 0H22a6 6 0 0 1-6-6v-46a6 6 0 0 1 6-6Z" fill="#fffaf0" stroke="#e4d9bf"/><path d="M164 184v34" stroke="#cbbf9f" stroke-width="2" stroke-dasharray="4 4"/><rect x="26" y="182" width="40" height="38" rx="5" fill="#4b2a86"/><path d="M76 190h70M76 203h52M76 215h38" stroke="#8a93a5" stroke-width="5" stroke-linecap="round"/><path d="M182 194h18M178 208h26" stroke="#8b3fd1" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>写真を許可</h3>
+          <p>「常にすべて許可」を選びます。写真は端末の中だけで読み取ります。</p>
+        </li>
+        <li>
+          <div class="ar-shot"><img loading="lazy" src="img/step-found.webp" width="549" height="812" alt="過去に行った回数と、見つかった半券が並ぶ画面"></div>
+          <h3>半券ができる</h3>
+          <p>「この日も行った？」と聞かれた日だけ答えます。</p>
+        </li>
+        <li>
+          <div class="ar-shot"><img loading="lazy" src="img/setlist.webp" width="549" height="812" alt="ライブのセットリストをまとめた画面"></div>
+          <h3>セトリを足す</h3>
+          <p>画像の読み取りか貼り付けで入れられます。</p>
+        </li>
       </ol>
-      <p>写真は端末の中だけで読み取り、開発者のサーバーには送りません。</p>
 
-      <h3>位置情報がないとき、写真がないとき</h3>
-      <p>どのアプリでも、日付と会場を手で入れれば残せます。観戦アルバムでは、右上の＋から「記録を手で追加」を選びます。</p>
-      <p>日付を思い出せないときは、次のものが手がかりになります。</p>
-      <ul>
-        <li>スマホの写真の撮影日</li>
-        <li>チケットの購入完了メールや、電子チケットの履歴</li>
-        <li>チケット代や交通費のカード明細</li>
-        <li>アーティスト公式サイトの過去の公演情報</li>
+      <h3 class="ar-sub">写真や位置情報がないとき</h3>
+      <p class="section-lead">どのアプリでも、日付と会場を手で入れれば残せます。日付を忘れたときの手がかりはこの4つです。</p>
+      <ul class="ar-hints">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photo"/></svg><span>スマホの写真の撮影日</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span>チケットの購入メールや電子チケットの履歴</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-card"/></svg><span>カードの明細</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-web"/></svg><span>公式サイトの過去の公演情報</span></li>
       </ul>
-      <p>全部を一度に入れようとせず、よく覚えているライブから始めると続けやすいです。</p>
-    </article>
+    </section>
 
     <section id="faq" class="faq">
       <h2>よくある質問</h2>

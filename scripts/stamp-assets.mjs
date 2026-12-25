@@ -1,11 +1,11 @@
-// 紹介ページが読み込む lp.css / lp.js に、中身から作った版の印（?v=…）を付ける。
+// 紹介ページと記事が読み込む lp.css / lp.js / article.css に、中身から作った版の印（?v=…）を付ける。
 // GitHub Pages はファイルを10分ほどブラウザに覚えさせるので、印がないと
 // 「新しいHTML＋古いCSS/JS」の組み合わせになって表示が崩れる。
-// 使い方: lp.css か lp.js を変えたら `npm run stamp`。`--check` を付けると確認だけする。
+// 使い方: どれかを変えたら `npm run stamp`。`--check` を付けると確認だけする。
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-const ASSETS = ['lp.css', 'lp.js'];
+const ASSETS = ['lp.css', 'lp.js', 'article.css'];
 const check = process.argv.includes('--check');
 const versions = {};
 for (const name of ASSETS) versions[name] = createHash('sha256').update(await readFile(name)).digest('hex').slice(0, 10);
