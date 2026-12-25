@@ -1,4 +1,4 @@
-/* 記事ページ（/live-log-apps-android/ など）だけで使う部品。
+/* 記事ページ（/past-live-record/ など）だけで使う部品。
    上部（.hero）・よくある質問（.faq）・最後の案内（.cta）は lp.css の部品をそのまま使い、紹介ページと同じ見た目にする。
    色は lp.css の変数を使うので、body のクラス（.lp-light など）で変わる。 */
 
@@ -68,6 +68,8 @@
 .lp .ar-sub { margin-top: 44px; font-size: 20px; }
 .lp .ar-hints { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .lp .ar-hints li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 18px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-align: center; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.lp .ar-hints.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp .ar-hints b { font-size: 20px; line-height: 1.35; color: var(--accent-ink); }
 .lp .ar-hints svg { width: 34px; height: 34px; color: var(--accent-ink); }
 
 @media (max-width: 820px) {
@@ -87,4 +89,7 @@
   .lp .ar-shot img { border-radius: 10px 10px 0 0; }
   .lp .ar-steps h3 { align-self: end; margin-top: 0; font-size: 17px; }
   .lp .ar-hints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp .ar-hints.is-3 { gap: 8px; }
+  .lp .ar-hints.is-3 li { padding: 14px 6px; font-size: 13px; }
+  .lp .ar-hints b { font-size: 16px; }
 }
