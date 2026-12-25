@@ -101,7 +101,8 @@
     .cols b { font-size: 24px; line-height: 1.25; }
     .cols b small { font: 700 12px/1 var(--font); }
     .cols i { display: block; height: calc(var(--h) * 1%); background: var(--c, #b9c3d3); border-radius: 4px 4px 0 0; }
-    .cols.is-in b { display: block; padding-top: 5px; font-style: normal; color: var(--ink); }
+    .cols.is-in i { display: flex; align-items: flex-end; justify-content: center; }
+    .cols.is-in b { padding-bottom: 6px; font-style: normal; color: var(--ink); }
     .cols-x { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(6px, 2vw, 16px); margin-top: 8px !important; font-size: 12px; line-height: 1.35; text-align: center; }
     .cols .line100 { display: block; height: 0; position: absolute; left: 0; right: 0; bottom: calc(100 / 200 * 100%); border-top: 2px dashed #c2410c; }
     .line100 span { position: absolute; left: 0; bottom: 3px; font-size: 12px; font-weight: 700; color: #c2410c; }
@@ -230,7 +231,7 @@
               <h3>男性<span class="num">173.9</span>点</h3>
               <div class="track"><span class="box" style="--a:56;--z:97"></span><span class="mid" style="--x:78"></span><span class="at" style="--x:56">156</span><span class="at" style="--x:78">178</span><span class="at" style="--x:97">197</span></div>
             </div>
-            <div class="c-survey">
+            <div style="--c:#7aa5e6">
               <h3>女性<span class="num">137.9</span>点</h3>
               <div class="track"><span class="box" style="--a:20;--z:56"></span><span class="mid" style="--x:37"></span><span class="at" style="--x:20">120</span><span class="at" style="--x:37">137</span><span class="at" style="--x:56">156</span></div>
             </div>
