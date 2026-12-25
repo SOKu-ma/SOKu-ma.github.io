@@ -22,7 +22,9 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - `/starting-xi/`：Starting XI（2026-12-14 追加）。5人制〜11人制・フットサルのフォーメーションを図で見られるツール付き（一覧はアプリの FormationPresets と同じ。アプリ側を変えたらここも直す）（Umami には最初に使ったときの `formation_used` を送ります）
 - `/baseball-order/`：野球オーダー表（2026-12-14 追加）。オーダー表を作って A4 で印刷できるツール付き。入力はどこにも送らず、保存もしません（Umami には最初に入力したときの `order_tool_used` と、印刷を押したときの `order_print` を送ります）
 - `/bowling-note/`（スコア計算ツール付き）、`/volley-scoreboard/`（ブラウザで使える得点板付き）、`/dartlog/`（ダブルアウトのアレンジ表付き）、`/motiontag/`、`/kansen-album/`（2026-12-14 追加）。機能の説明はストアのスクリーンショットに書いてある範囲だけ。ツールの入力は送信も保存もしません
-- 記事：`/live-log-apps-android/`（Androidで使えるライブ参戦記録アプリの比較、2026-12-25 追加）。他社アプリの内容は Google Play で確かめた日を本文に書き、直したら日付も更新します。ストアのリンクの流入元は `ct=article_live-log-android` / `utm_campaign=article_live-log-android`、Umami の `store_click` の `from` は `article_middle` / `article_footer`、他社アプリへのリンクは `article_app_click` です
+- `/live-log-apps-android/`：2026-12-25 に取り下げた記事のアドレス。`/kansen-album/` へ送るだけのページです
+- **他社のアプリの名前・機能・評価・料金を並べた比較は、サイトのどこにも載せません**（2026-12-25）。記事は自分のアプリと使い方の話だけで書きます
+- 記事の見た目：上部は紹介ページと同じ `lp.css` の `.hero`（アイコン・見出し・短い説明・ストアボタン・画面の切り替え）を使います。目的別カード・○△×の比較表・画面つきの手順など記事だけの部品は `article.css` に置き、記事どうしで共有します。他社アプリの画面やアイコンは使いません
 - 記事：`/bowling-average-score/`（ボウリングの平均スコアの目安、2026-12-25 追加）。数字は出典のあるものだけを使い、出典を記事の最後に載せます。ボウリング場などの店名は書きません。ストアのリンクの流入元は `ct=article_bowling-average` / `utm_campaign=article_bowling-average`、Umami の `store_click` の `from` は `article_hero` / `article_footer`、紹介ページへのリンクは `article_link` です。上部・よくある質問・最後の案内は紹介ページと同じ `lp.css` の部品、図はページの中のスタイルで作っています
 - Starting XI の外国語ページ：`/soccer-lineup-maker/`（英語）、`/escalacao-futebol/`（ポルトガル語・ブラジル）、`/alineacion-futbol/`（スペイン語）、`/composition-foot/`（フランス語）、`/fussball-aufstellung/`（ドイツ語）、`/formazione-calcio/`（イタリア語）。日本語の `/starting-xi/` を元に作った訳で、4ページを hreflang でつないでいます。日本語ページを直したら、この3ページも合わせて直すこと（2026-12-14 追加）
 - 野球打率ノートの外国語ページ：`/batting-average-calculator/`（英語）、`/batting-log-ko/`（韓国語）。日本語の `/batting-log/` の訳で、3ページを hreflang でつないでいます（2026-12-15 追加）
@@ -34,7 +36,7 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - Umami には `store_click`（`from` は `lp_hero` / `lp_footer`）と、計算ツールを最初に使ったときの `calc_used` を送ります
 - 入力の動画は `batting-log/input-demo.mp4`（あれば `input-demo.webm` も）を置くと、画像と入れ替わって自動再生されます（無音・ループ、画面に入ったときだけ再生）。ファイルがなければ画像のままです
 - ページを足したら `sitemap.xml` と `scripts/build.mjs` のコピー対象にも足します
-- `lp.css` か `lp.js` を変えたら `npm run stamp` を実行します。ページ側の読み込みに、中身から作った版の印（`?v=…`）が付きます。印がないと、ブラウザに残った古いファイルと新しいページが混ざって表示が崩れます。`npm run build` は印が古いと失敗します
+- `lp.css`・`lp.js`・`article.css` を変えたら `npm run stamp` を実行します。ページ側の読み込みに、中身から作った版の印（`?v=…`）が付きます。印がないと、ブラウザに残った古いファイルと新しいページが混ざって表示が崩れます。`npm run build` は印が古いと失敗します
 - アプリ一覧のカードから紹介ページへリンクするには、`catalog.json` のアプリに `landing: {"ja": "../batting-log/"}` のように言語ごとのパスを入れます（その言語の表示のときだけ「くわしく見る」が出ます）
 - SNSやLINEで共有したときの画像は `batting-log/og.jpg`（1200×630）。WebP は表示されない場合があるので JPEG にしています
 - Umami には、ページ内リンクの `lp_nav`、よくある質問を開いたときの `faq_open`、一覧からの `landing_click` も送ります

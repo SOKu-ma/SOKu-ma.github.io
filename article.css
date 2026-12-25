@@ -1,0 +1,90 @@
+/* 記事ページ（/live-log-apps-android/ など）だけで使う部品。
+   上部（.hero）・よくある質問（.faq）・最後の案内（.cta）は lp.css の部品をそのまま使い、紹介ページと同じ見た目にする。
+   色は lp.css の変数を使うので、body のクラス（.lp-light など）で変わる。 */
+
+/* 上部：アプリ名の下に「だれが書いたか」、下に確認日と比べ方 */
+.lp.article .hero .note b { font-weight: 700; }
+.lp.article section > .section-lead:first-of-type { max-width: 44em; }
+
+/* 目的 → 答え のカード */
+.lp .ar-picks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.lp .ar-picks a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; height: 100%; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; }
+.lp .ar-picks a:hover { border-color: var(--accent); }
+.lp .ar-picks a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lp .ar-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--bg); color: var(--accent-ink); display: grid; place-items: center; }
+.lp .ar-icon svg, .lp .ar-hints svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lp .ar-picks span span { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.lp .ar-picks b { display: block; font-size: 18px; line-height: 1.4; }
+
+/* ○△× の比較表。スマホの幅でも横に切れない */
+.lp .ar-matrix { width: 100%; margin-top: 24px; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--paper); }
+.lp .ar-matrix th, .lp .ar-matrix td { padding: 14px 6px; text-align: center; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.lp .ar-matrix tr:last-child > * { border-bottom: 0; }
+.lp .ar-matrix thead th { background: var(--bg); font-size: 14px; line-height: 1.4; }
+.lp .ar-matrix th:first-child { width: 23%; text-align: left; padding-left: 16px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.lp .ar-matrix th small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.lp .ar-matrix .is-own > * { background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
+.lp .ar-mark { display: inline-block; width: 26px; height: 26px; vertical-align: middle; }
+.lp .ar-mark svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.lp .ar-mark.is-yes { color: var(--accent); }
+.lp .ar-mark.is-part { color: #b7791f; }
+.lp .ar-mark.is-no { color: #b42318; }
+.lp .ar-mark.is-none { color: #a9b2c1; }
+.lp .ar-mark svg { stroke: currentColor; }
+.lp .ar-legend { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.lp .ar-legend .ar-mark { width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; }
+.lp .ar-small { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* 1つずつの紹介カード */
+.lp .ar-cards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lp .ar-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); display: flex; flex-direction: column; scroll-margin-top: 16px; }
+.lp .ar-card h3 { font-size: 20px; }
+.lp .ar-chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lp .ar-chips li { font-size: 12px; font-weight: 700; line-height: 1.4; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.lp .ar-chips .is-star { background: #fff4d6; color: #7a5206; }
+.lp .ar-card p { margin-top: 12px; font-size: 15px; }
+.lp .ar-card .ar-go { margin-top: auto; padding-top: 14px; font-weight: 700; color: var(--accent-ink); }
+.lp .ar-own { margin-top: 16px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 36px; align-items: center; padding: 28px 28px 0; border-radius: 20px; background: linear-gradient(180deg, var(--bg-deep), var(--bg)); color: var(--on-dark); overflow: hidden; scroll-margin-top: 16px; }
+.lp .ar-own h3 { font-size: 24px; }
+.lp .ar-own h3 small { display: block; font-size: 13px; font-weight: 500; color: var(--on-dark-muted); }
+.lp .ar-own > img { align-self: end; width: 100%; border-radius: 22px 22px 0 0; }
+.lp .ar-own-copy { padding-bottom: 28px; }
+.lp .ar-own .ar-chips li { background: var(--paper); color: var(--ink); }
+.lp .ar-points { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; }
+.lp .ar-points li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+.lp .ar-points .ar-mark { width: 18px; height: 18px; margin-top: 3px; }
+
+/* 手順：画面つき */
+.lp .ar-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: ar-step; }
+.lp .ar-steps li { counter-increment: ar-step; }
+.lp .ar-shot { aspect-ratio: 1 / 1.1; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, var(--bg-deep), var(--bg)); padding: 20px 20px 0; display: flex; justify-content: center; }
+.lp .ar-shot img { width: 100%; max-width: 230px; height: auto; align-self: flex-start; border-radius: 16px 16px 0 0; }
+.lp .ar-shot svg { width: 100%; max-width: 230px; height: auto; align-self: center; margin-bottom: 20px; }
+.lp .ar-steps h3 { margin-top: 16px; font-size: 18px; display: flex; gap: 10px; align-items: center; }
+.lp .ar-steps h3::before { content: counter(ar-step); flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 16px/30px var(--num); text-align: center; }
+.lp .ar-steps p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+/* 手がかりの一覧 */
+.lp .ar-sub { margin-top: 44px; font-size: 20px; }
+.lp .ar-hints { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.lp .ar-hints li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 18px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-align: center; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.lp .ar-hints svg { width: 34px; height: 34px; color: var(--accent-ink); }
+
+@media (max-width: 820px) {
+  .lp .ar-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lp .ar-picks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lp .ar-matrix th, .lp .ar-matrix td { padding: 12px 2px; }
+  .lp .ar-matrix thead th { font-size: 11px; font-weight: 700; }
+  .lp .ar-matrix th:first-child { width: 27%; padding-left: 10px; font-size: 13px; }
+  .lp .ar-matrix th small { font-size: 10px; }
+  .lp .ar-mark { width: 22px; height: 22px; }
+  .lp .ar-own { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 22px 20px 0; }
+  .lp .ar-own > img { order: 2; max-width: 240px; justify-self: center; }
+  .lp .ar-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lp .ar-steps li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 16px; align-content: center; }
+  .lp .ar-shot { grid-row: 1 / span 2; aspect-ratio: 1 / 1.25; padding: 12px 12px 0; }
+  .lp .ar-shot svg { margin-bottom: 12px; }
+  .lp .ar-shot img { border-radius: 10px 10px 0 0; }
+  .lp .ar-steps h3 { align-self: end; margin-top: 0; font-size: 17px; }
+  .lp .ar-hints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
