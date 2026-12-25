@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ボウリングの平均スコアは何点？レベル別・男女別の目安を出典つきで紹介｜SO-KUMA Labs</title>
-  <meta name="description" content="一般の人なら100点前後が目安です。100人アンケートの分布、公認リーグ約133万件の男女別の平均（男性174・女性138）、プロテストの合格ラインを、出典とあわせてまとめました。100点に必要なスペアの数もわかります。">
+  <meta name="description" content="アメリカの公認リーグ約133万件の集計では、平均は男性174点・女性138点。プロテストの合格ラインや、100点を超えるのに必要なスペアの数も、出典つきの図でまとめました。">
   <link rel="canonical" href="https://www.so-kuma.com/bowling-average-score/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="SO-KUMA Labs">
   <meta property="og:title" content="ボウリングの平均スコアは何点？レベル別・男女別の目安">
-  <meta property="og:description" content="一般の人なら100点前後が目安。レベル別・男女別の数字を出典つきでまとめました。">
+  <meta property="og:description" content="公認リーグの平均は男性174点・女性138点。レベル別・男女別の目安を出典つきの図でまとめました。">
   <meta property="og:url" content="https://www.so-kuma.com/bowling-average-score/">
   <meta property="og:image" content="https://www.so-kuma.com/bowling-note/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "ボウリングの平均スコアは何点？レベル別・男女別の目安",
-    "description": "一般の人なら100点前後が目安。レベル別・男女別の数字を出典つきでまとめました。",
+    "description": "公認リーグの平均は男性174点・女性138点。レベル別・男女別の目安を出典つきの図でまとめました。",
     "image": "https://www.so-kuma.com/bowling-note/og.jpg",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
@@ -45,7 +45,7 @@
       "name": "100点に届かないのは低いですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "低すぎることはありません。100人へのアンケートでは、平均が100点未満の人が41%いました。"
+        "text": "ストライクもスペアもないと90点が上限なので、100点を超えるにはスペアかストライクが必要です。毎回7本と1本を倒す人なら、スペア3回で107点になります。"
       }
     },
     {
@@ -61,7 +61,7 @@
       "name": "何点からすごいと言えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はっきりした決まりはありません。100人へのアンケートでは、平均140点以上は9人でした。平均200点は、男子プロテストの実技の合格ラインと同じです。"
+        "text": "はっきりした決まりはありません。アメリカの公認リーグの平均は、男性174点・女性138点です。平均200点は、男子プロテストの実技の合格ラインと同じです。"
       }
     },
     {
@@ -79,7 +79,7 @@
     /* この記事だけの図。上部・よくある質問・最後の案内は、紹介ページと同じ lp.css の部品を使う */
     .lp .hero .lead b { color: #ffb866; }
     .lp h1, .lp h2 { word-break: auto-phrase; }
-    .fig { --survey: #e08a2e; --league: #4a78c2; --pro: #0c1d38; margin: 28px 0 0; max-width: 760px; }
+    .fig { --calc: #e08a2e; --league: #4a78c2; --pro: #0c1d38; margin: 28px 0 0; max-width: 760px; }
     .band .fig { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; }
     .fig ul, .fig ol { list-style: none; margin: 0; padding: 0; }
     .fig figcaption { margin-top: 16px; font-size: 13px; line-height: 1.7; color: var(--muted); }
@@ -93,9 +93,9 @@
     .scale i { display: block; height: 14px; margin-top: 5px; border-radius: 3px; width: calc(var(--v) / 200 * 100%); background: var(--c); }
     .keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 20px !important; font-size: 13px; }
     .keys li::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
-    .c-survey { --c: var(--survey); } .c-league { --c: var(--league); } .c-pro { --c: var(--pro); }
+    .c-calc { --c: var(--calc); } .c-league { --c: var(--league); } .c-pro { --c: var(--pro); }
 
-    /* 縦棒（分布・スペアの数） */
+    /* 縦棒（スペアの数） */
     .cols { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 100%; gap: clamp(6px, 2vw, 16px); height: 220px; align-items: end; border-bottom: 2px solid var(--ink); }
     .cols li { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
     .cols b { font-size: 24px; line-height: 1.25; }
@@ -164,7 +164,7 @@
           <span>ボウリングノート</span>
         </p>
         <h1>ボウリングの<br>平均スコアは何点？</h1>
-        <p class="lead">一般の人なら<b>100点前後</b>が目安です。100人アンケートでは、平均120点で上位31人、140点で上位9人に入ります。</p>
+        <p class="lead">アメリカの公認リーグに出る人の平均は、<b>男性174点、女性138点</b>です。たまに投げる人なら、まずは<b>100点</b>が目標です。</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/id6832171984?pt=122938945&amp;ct=article_bowling-average&amp;mt=8" data-umami-event="store_click" data-umami-event-app="bowling-note" data-umami-event-store="ios" data-umami-event-lang="ja" data-umami-event-from="article_hero" data-umami-event-region="global"><img src="../apps/assets/badges/app-store/ja.svg" alt="App Store からダウンロード" height="48"></a>
           <a class="store" href="https://play.google.com/store/apps/details?id=com.sokuma.bowlingnote&amp;referrer=utm_source%3Dso-kuma_article%26utm_medium%3Darticle%26utm_campaign%3Darticle_bowling-average" data-umami-event="store_click" data-umami-event-app="bowling-note" data-umami-event-store="android" data-umami-event-lang="ja" data-umami-event-from="article_hero" data-umami-event-region="global"><img src="../apps/assets/badges/google-play/ja.png" alt="Google Play で手に入れよう" height="48"></a>
@@ -189,40 +189,20 @@
       <div class="band-inner">
         <h2>平均スコアの目安</h2>
         <figure class="fig">
-          <ul class="keys"><li class="c-survey">100人アンケート</li><li class="c-league">アメリカの公認リーグ</li><li class="c-pro">日本のプロテスト</li></ul>
+          <ul class="keys"><li class="c-calc">得点の計算</li><li class="c-league">アメリカの公認リーグ</li><li class="c-pro">日本のプロテスト</li></ul>
           <ol class="scale">
-            <li class="c-survey"><b>100</b><div><p>一般の人の真ん中あたり</p><i style="--v:100"></i></div></li>
-            <li class="c-survey"><b>120</b><div><p>一般の人の上位3割</p><i style="--v:120"></i></div></li>
+            <li class="c-calc"><b>90</b><div><p>ストライクもスペアもないときの上限</p><i style="--v:90"></i></div></li>
+            <li class="c-calc"><b>107</b><div><p>毎回7本と1本で、スペア3回</p><i style="--v:107"></i></div></li>
             <li class="c-league"><b>138</b><div><p>リーグに出る女性の平均</p><i style="--v:138"></i></div></li>
-            <li class="c-survey"><b>140</b><div><p>一般の人の上位1割</p><i style="--v:140"></i></div></li>
             <li class="c-league"><b>174</b><div><p>リーグに出る男性の平均</p><i style="--v:174"></i></div></li>
             <li class="c-pro"><b>190</b><div><p>女子プロテストの合格ライン</p><i style="--v:190"></i></div></li>
             <li class="c-pro"><b>200</b><div><p>男子プロテストの合格ライン</p><i style="--v:200"></i></div></li>
           </ol>
-          <figcaption>順位は、それぞれの調査の中での位置です。</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="distribution">
-      <div class="band-inner">
-        <h2>100人に聞くと、59人が80〜119点</h2>
-        <figure class="fig">
-          <ul class="cols">
-            <li><b>2<small>人</small></b><i style="--h:5.3"></i></li>
-            <li><b>8<small>人</small></b><i style="--h:21.2"></i></li>
-            <li class="c-survey"><b>31<small>人</small></b><i style="--h:82.0"></i></li>
-            <li class="c-survey"><b>28<small>人</small></b><i style="--h:74.1"></i></li>
-            <li><b>22<small>人</small></b><i style="--h:58.2"></i></li>
-            <li><b>9<small>人</small></b><i style="--h:23.8"></i></li>
-          </ul>
-          <ul class="cols-x"><li>59点<br>以下</li><li>60〜<br>79点</li><li>80〜<br>99点</li><li>100〜<br>119点</li><li>120〜<br>139点</li><li>140点<br>以上</li></ul>
-          <figcaption>2023年7月のネット調査（10代以上の100人、自己申告）。投げる頻度と男女別の数字は発表されていません。</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="gender" class="band">
+    <section id="gender">
       <div class="band-inner">
         <h2>リーグに出る人の平均は、男性174点・女性138点</h2>
         <figure class="fig">
@@ -237,12 +217,12 @@
             </div>
           </div>
           <div class="axis" aria-hidden="true"><span style="--x:0">100点</span><span style="--x:50">150点</span><span style="--x:100">200点</span></div>
-          <figcaption>色の帯に、真ん中の半分の人が入ります。白い線がちょうど真ん中です。全米ボウリング協会（USBC）の2022〜23年の集計で、続けて投げている人の数字です。日本で同じ規模の男女別の統計は見つけられませんでした。</figcaption>
+          <figcaption>色の帯に、真ん中の半分の人が入ります。白い線がちょうど真ん中です。全米ボウリング協会（USBC）の2022〜23年の集計で、続けて投げている人の数字です。たまに投げる人も含めた統計や、日本の同じ規模の統計は見つけられませんでした。</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="pro">
+    <section id="pro" class="band">
       <div class="band-inner">
         <h2>平均200点は、<span style="display:inline-block">プロテストの合格ライン</span></h2>
         <div class="fig">
@@ -255,7 +235,7 @@
       </div>
     </section>
 
-    <section id="spare" class="band">
+    <section id="spare">
       <div class="band-inner">
         <h2>スペア3回で、100点を超える</h2>
         <p class="section-lead">毎回1投目に7本、2投目に1本倒す人の場合です。</p>
@@ -267,10 +247,10 @@
           </div>
           <ul class="cols is-in">
             <li class="c-none"><i style="--h:40.0"><b>80</b></i></li>
-            <li class="c-survey"><i style="--h:53.5"><b>107</b></i></li>
-            <li class="c-survey"><i style="--h:62.5"><b>125</b></i></li>
-            <li class="c-survey"><i style="--h:71.5"><b>143</b></i></li>
-            <li class="c-survey"><i style="--h:85.0"><b>170</b></i></li>
+            <li class="c-calc"><i style="--h:53.5"><b>107</b></i></li>
+            <li class="c-calc"><i style="--h:62.5"><b>125</b></i></li>
+            <li class="c-calc"><i style="--h:71.5"><b>143</b></i></li>
+            <li class="c-calc"><i style="--h:85.0"><b>170</b></i></li>
             <li class="line100" aria-hidden="true"><span>100点</span></li>
           </ul>
           <ul class="cols-x"><li>スペア<br>0回</li><li>スペア<br>3回</li><li>スペア<br>5回</li><li>スペア<br>7回</li><li>スペア<br>10回</li></ul>
@@ -280,7 +260,7 @@
       </div>
     </section>
 
-    <section id="how">
+    <section id="how" class="band">
       <div class="band-inner">
         <h2>平均スコアの出し方</h2>
         <p class="section-lead">合計点を、投げたゲーム数で割ります。</p>
@@ -307,7 +287,7 @@
       <h2>よくある質問</h2>
       <details>
         <summary data-umami-event="faq_open" data-umami-event-app="bowling-average-score" data-umami-event-q="low">100点に届かないのは低いですか？</summary>
-        <p>低すぎることはありません。100人へのアンケートでは、平均が100点未満の人が41%いました。</p>
+        <p>ストライクもスペアもないと90点が上限なので、100点を超えるにはスペアかストライクが必要です。毎回7本と1本を倒す人なら、スペア3回で107点になります。</p>
       </details>
       <details>
         <summary data-umami-event="faq_open" data-umami-event-app="bowling-average-score" data-umami-event-q="average">アベレージとは何ですか？</summary>
@@ -315,7 +295,7 @@
       </details>
       <details>
         <summary data-umami-event="faq_open" data-umami-event-app="bowling-average-score" data-umami-event-q="great">何点からすごいと言えますか？</summary>
-        <p>はっきりした決まりはありません。100人へのアンケートでは、平均140点以上は9人でした。平均200点は、男子プロテストの実技の合格ラインと同じです。</p>
+        <p>はっきりした決まりはありません。アメリカの公認リーグの平均は、男性174点・女性138点です。平均200点は、男子プロテストの実技の合格ラインと同じです。</p>
       </details>
       <details>
         <summary data-umami-event="faq_open" data-umami-event-app="bowling-average-score" data-umami-event-q="age">年代別の平均はありますか？</summary>
@@ -327,7 +307,6 @@
       <div class="band-inner">
         <h2>出典</h2>
         <ul class="src">
-          <li>100人へのネット調査（2023年7月、10代以上、任意回答）：<a href="https://prtimes.com/main/html/rd/p/000000105.000116068.html" rel="noopener">調査の発表</a>、<a href="https://www.daily.co.jp/gossip/subculture/2023/08/06/0016669605.shtml" rel="noopener">点数ごとの人数を載せた記事</a></li>
           <li>公認リーグの男女別の平均：<a href="https://bowl.com/getmedia/e7885b5f-690b-449d-ade0-5b5a13f2033e/101724-Three-Unit-Rule-Scoring-Research-Report-v2-(PROOFED).pdf" rel="noopener">全米ボウリング協会（USBC）の調査報告（2024年9月、英語PDF）</a></li>
           <li>プロテストの合格ライン：<a href="https://www.jpba1.jp/protest/2026/2026_Protest_Overview.pdf" rel="noopener">日本プロボウリング協会 2026年プロテスト要項（PDF）</a></li>
           <li>プロの平均：<a href="https://www.jpba1.jp/tournament/rank_avg.html?year=2024" rel="noopener">日本プロボウリング協会 2024年度アベレージランキング</a></li>

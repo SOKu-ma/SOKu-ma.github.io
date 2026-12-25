@@ -13,7 +13,7 @@
 - [モーションタグ](https://www.so-kuma.com/motiontag/): 動画をコマ送りし、2つの動画を上下に並べてフォームを比較するアプリ。
 - [観戦アルバム](https://www.so-kuma.com/kansen-album/): 写真の日付と撮影場所から、過去のスポーツ観戦やライブ、観劇の記録を自動でアルバムにするアプリ。
 - [Androidで使えるライブ参戦記録アプリ5本の比較](https://www.so-kuma.com/live-log-apps-android/): 昔のライブの入れ方、セトリ、広告、料金を比べた記事（2026年12月25日にGoogle Playで確認）。
-- [ボウリングの平均スコアの目安](https://www.so-kuma.com/bowling-average-score/): 100人アンケートの分布、公認リーグの男女別の平均、プロテストの合格ラインを出典つきでまとめた記事（2026年12月25日に確認）。
+- [ボウリングの平均スコアの目安](https://www.so-kuma.com/bowling-average-score/): 公認リーグの男女別の平均、プロテストの合格ライン、スペアの数と点数の関係を出典つきでまとめた記事（2026年12月25日に確認）。
 
 ## Other languages
 
