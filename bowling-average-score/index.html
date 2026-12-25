@@ -101,6 +101,7 @@
     .cols b { font-size: 24px; line-height: 1.25; }
     .cols b small { font: 700 12px/1 var(--font); }
     .cols i { display: block; height: calc(var(--h) * 1%); background: var(--c, #b9c3d3); border-radius: 4px 4px 0 0; }
+    .cols.is-in b { display: block; padding-top: 5px; font-style: normal; color: var(--ink); }
     .cols-x { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(6px, 2vw, 16px); margin-top: 8px !important; font-size: 12px; line-height: 1.35; text-align: center; }
     .cols .line100 { display: block; height: 0; position: absolute; left: 0; right: 0; bottom: calc(100 / 200 * 100%); border-top: 2px dashed #c2410c; }
     .line100 span { position: absolute; left: 0; bottom: 3px; font-size: 12px; font-weight: 700; color: #c2410c; }
@@ -130,11 +131,12 @@
     .frame div span + span { border-left: 2px solid var(--ink); }
     .frame strong { display: block; font-size: 34px; line-height: 52px; }
     .frame.is-spare { background: #fff3e2; }
-    .plus { font: 800 26px/1.2 var(--num); color: #c2410c; text-align: center; }
+    .plus { white-space: nowrap; font: 800 26px/1.2 var(--num); color: #c2410c; text-align: center; }
     .plus::after { content: ""; display: block; margin: 6px auto 0; width: 34px; height: 12px; background: #c2410c; clip-path: polygon(0 35%, 65% 35%, 65% 0, 100% 50%, 65% 100%, 65% 65%, 0 65%); }
 
     /* 平均の出し方 */
     .calcline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 700 22px/1 var(--num); }
+    .calcline > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
     .calcline .g { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
     .calcline .a { background: var(--bg); color: #ffb866; border-radius: 10px; padding: 10px 16px; font-size: 32px; }
 
@@ -262,12 +264,12 @@
             <div class="plus">+9点</div>
             <div class="frame is-spare" role="img" aria-label="7本とスペアで17点"><div><span>7</span><span>/</span></div><strong>17</strong></div>
           </div>
-          <ul class="cols">
-            <li class="c-none"><b>80</b><i style="--h:40.0"></i></li>
-            <li class="c-survey"><b>107</b><i style="--h:53.5"></i></li>
-            <li class="c-survey"><b>125</b><i style="--h:62.5"></i></li>
-            <li class="c-survey"><b>143</b><i style="--h:71.5"></i></li>
-            <li class="c-survey"><b>170</b><i style="--h:85.0"></i></li>
+          <ul class="cols is-in">
+            <li class="c-none"><i style="--h:40.0"><b>80</b></i></li>
+            <li class="c-survey"><i style="--h:53.5"><b>107</b></i></li>
+            <li class="c-survey"><i style="--h:62.5"><b>125</b></i></li>
+            <li class="c-survey"><i style="--h:71.5"><b>143</b></i></li>
+            <li class="c-survey"><i style="--h:85.0"><b>170</b></i></li>
             <li class="line100" aria-hidden="true"><span>100点</span></li>
           </ul>
           <ul class="cols-x"><li>スペア<br>0回</li><li>スペア<br>3回</li><li>スペア<br>5回</li><li>スペア<br>7回</li><li>スペア<br>10回</li></ul>
@@ -281,7 +283,7 @@
       <div class="band-inner">
         <h2>平均スコアの出し方</h2>
         <p class="section-lead">合計点を、投げたゲーム数で割ります。</p>
-        <div class="fig calcline"><span>(</span><span class="g">95</span><span>+</span><span class="g">120</span><span>+</span><span class="g">112</span><span>)</span><span>÷</span><span class="g">3</span><span>=</span><span class="a">109</span></div>
+        <div class="fig calcline"><span>(<span class="g">95</span>+<span class="g">120</span>+<span class="g">112</span>)</span><span>÷<span class="g">3</span>=<span class="a">109</span></span></div>
       </div>
     </section>
 
