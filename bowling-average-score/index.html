@@ -78,6 +78,7 @@
   <style>
     /* この記事だけの図。上部・よくある質問・最後の案内は、紹介ページと同じ lp.css の部品を使う */
     .lp .hero .lead b { color: #ffb866; }
+    .lp h1, .lp h2 { word-break: auto-phrase; }
     .fig { --survey: #e08a2e; --league: #4a78c2; --pro: #0c1d38; margin: 28px 0 0; max-width: 760px; }
     .band .fig { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; }
     .fig ul, .fig ol { list-style: none; margin: 0; padding: 0; }
@@ -113,7 +114,7 @@
     .range .at { position: absolute; bottom: 100%; left: calc(var(--x) * 1%); transform: translateX(-50%); font: 700 16px/1.7 var(--num); }
     .range .mid { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 3px; margin-left: -1px; background: #fff; }
     .axis { position: relative; height: 18px; margin-top: 8px; font: 500 12px/1.5 var(--num); color: var(--muted); }
-    .axis span { position: absolute; left: calc(var(--x) * 1%); transform: translateX(-50%); }
+    .axis span { position: absolute; white-space: nowrap; left: calc(var(--x) * 1%); transform: translateX(-50%); }
     .axis span:first-child { transform: none; } .axis span:last-child { transform: translateX(-100%); }
 
     /* プロテストの2枚 */
@@ -240,7 +241,7 @@
 
     <section id="pro">
       <div class="band-inner">
-        <h2>平均200点は、プロテストの合格ライン</h2>
+        <h2>平均200点は、<span style="display:inline-block">プロテストの合格ライン</span></h2>
         <div class="fig">
           <ul class="pro">
             <li><span>男子</span><b>200</b><span>60ゲームの平均</span></li>
