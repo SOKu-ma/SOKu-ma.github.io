@@ -22,7 +22,8 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - `/starting-xi/`：Starting XI（2026-12-14 追加）。5人制〜11人制・フットサルのフォーメーションを図で見られるツール付き（一覧はアプリの FormationPresets と同じ。アプリ側を変えたらここも直す）（Umami には最初に使ったときの `formation_used` を送ります）
 - `/baseball-order/`：野球オーダー表（2026-12-14 追加）。オーダー表を作って A4 で印刷できるツール付き。入力はどこにも送らず、保存もしません（Umami には最初に入力したときの `order_tool_used` と、印刷を押したときの `order_print` を送ります）
 - `/bowling-note/`（スコア計算ツール付き）、`/volley-scoreboard/`（ブラウザで使える得点板付き）、`/dartlog/`（ダブルアウトのアレンジ表付き）、`/motiontag/`、`/kansen-album/`（2026-12-14 追加）。機能の説明はストアのスクリーンショットに書いてある範囲だけ。ツールの入力は送信も保存もしません
-- `/live-log-apps-android/`：2026-12-25 に取り下げた記事のアドレス。`/kansen-album/` へ送るだけのページです
+- `/live-log-apps-android/`：2026-12-25 に取り下げた記事のアドレス。`/past-live-record/` へ送るだけのページです
+- 記事：`/past-live-record/`（昔のライブの参戦記録をまとめて残す方法、2026-12-25 追加）。手順・無料の範囲・対応OSは観戦アルバムの実装で確かめた内容だけを書きます。アプリを変えたらここも直します。ストアのリンクの流入元は `ct=article_past-live-record` / `utm_campaign=article_past-live-record`、Umami の `store_click` の `from` は `article_hero` / `article_footer` です
 - **他社のアプリの名前・機能・評価・料金を並べた比較は、サイトのどこにも載せません**（2026-12-25）。記事は自分のアプリと使い方の話だけで書きます
 - 記事の見た目：上部は紹介ページと同じ `lp.css` の `.hero`（アイコン・見出し・短い説明・ストアボタン・画面の切り替え）を使います。目的別カード・○△×の比較表・画面つきの手順など記事だけの部品は `article.css` に置き、記事どうしで共有します。他社アプリの画面やアイコンは使いません
 - 記事：`/bowling-average-score/`（ボウリングの平均スコアの目安、2026-12-25 追加）。数字は出典のあるものだけを使い、出典を記事の最後に載せます。ボウリング場などの店名は書きません。ストアのリンクの流入元は `ct=article_bowling-average` / `utm_campaign=article_bowling-average`、Umami の `store_click` の `from` は `article_hero` / `article_footer`、紹介ページへのリンクは `article_link` です。上部・よくある質問・最後の案内は紹介ページと同じ `lp.css` の部品、図はページの中のスタイルで作っています
