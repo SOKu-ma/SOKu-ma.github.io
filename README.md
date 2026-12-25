@@ -25,6 +25,7 @@ SO-KUMA Labs の公式サイトを公開するための GitHub Pages リポジ�
 - `/live-log-apps-android/`：2026-12-25 に取り下げた記事のアドレス。`/kansen-album/` へ送るだけのページです
 - **他社のアプリの名前・機能・評価・料金を並べた比較は、サイトのどこにも載せません**（2026-12-25）。記事は自分のアプリと使い方の話だけで書きます
 - 記事の見た目：上部は紹介ページと同じ `lp.css` の `.hero`（アイコン・見出し・短い説明・ストアボタン・画面の切り替え）を使います。目的別カード・○△×の比較表・画面つきの手順など記事だけの部品は `article.css` に置き、記事どうしで共有します。他社アプリの画面やアイコンは使いません
+- 記事：`/bowling-average-score/`（ボウリングの平均スコアの目安、2026-12-25 追加）。数字は出典のあるものだけを使い、出典を記事の最後に載せます。ボウリング場などの店名は書きません。ストアのリンクの流入元は `ct=article_bowling-average` / `utm_campaign=article_bowling-average`、Umami の `store_click` の `from` は `article_hero` / `article_footer`、紹介ページへのリンクは `article_link` です。上部・よくある質問・最後の案内は紹介ページと同じ `lp.css` の部品、図はページの中のスタイルで作っています
 - Starting XI の外国語ページ：`/soccer-lineup-maker/`（英語）、`/escalacao-futebol/`（ポルトガル語・ブラジル）、`/alineacion-futbol/`（スペイン語）、`/composition-foot/`（フランス語）、`/fussball-aufstellung/`（ドイツ語）、`/formazione-calcio/`（イタリア語）。日本語の `/starting-xi/` を元に作った訳で、4ページを hreflang でつないでいます。日本語ページを直したら、この3ページも合わせて直すこと（2026-12-14 追加）
 - 野球打率ノートの外国語ページ：`/batting-average-calculator/`（英語）、`/batting-log-ko/`（韓国語）。日本語の `/batting-log/` の訳で、3ページを hreflang でつないでいます（2026-12-15 追加）
 - そのほかの外国語ページ（2026-12-15 追加）：`/baseball-lineup-card/`・`/baseball-lineup-ko/`（野球オーダー表の英語・韓国語）、`/volleyball-scoreboard/`（バレーボール得点板の英語）、`/darts-checkout-calculator/`（ダーツログの英語）、`/video-form-analysis/`（モーションタグの英語）。どれも日本語ページの訳で、hreflang でつないでいます。日本語ページを直したら訳のページも直すこと
